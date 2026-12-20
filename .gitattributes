@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.sh   text eol=lf
+*.go   text eol=lf
+*.sql  text eol=lf
+*.jsonl text eol=lf
+*.txt -text
+testdata/** -text
+vendor/** linguist-generated=true
+*.pdf binary
+*.png binary

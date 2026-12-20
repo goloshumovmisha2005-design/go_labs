@@ -1,0 +1,13 @@
+/bin/
+/dist/
+/var/
+/tools/bin/
+/tools/downloads/
+*.token
+tokens.json
+.env
+*.pem
+*.key
+*.prof
+*.out
+*.pdf
