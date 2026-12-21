@@ -9,7 +9,16 @@ export XAUTHORITY=/run/user/1000/gdm/Xauthority
 W=$(xdotool search --name alt-workstation | head -1)
 [ -n "$W" ] || { echo "WINDOW NOT FOUND"; exit 1; }
 
-xdotool windowactivate --sync "$W"
+focus() {
+  xdotool windowactivate --sync "$W" 2>/dev/null
+  A=$(xdotool getactivewindow 2>/dev/null)
+  if [ "$A" != "$W" ]; then
+    xdotool windowfocus --sync "$W" 2>/dev/null
+    xdotool windowraise "$W"
+  fi
+}
+
+focus
 xdotool key ctrl+u
 xdotool type --clearmodifiers --delay 25 -- 'clear'
 xdotool key Return
@@ -17,7 +26,7 @@ sleep 0.5
 
 rm -f /tmp/orch_done /tmp/orch_rc /tmp/orch_base.png /tmp/orch_cur.png
 scrot /tmp/orch_base.png
-xdotool windowactivate --sync "$W"
+focus
 xdotool type --clearmodifiers --delay 25 -- "$CMD"
 xdotool key Return
 

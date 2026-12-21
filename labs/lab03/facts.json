@@ -1,0 +1,24 @@
+{
+  "facts": {
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release; echo \"$PRETTY_NAME\""
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr03.cli_subtests": {
+      "value": "12",
+      "status": "measured",
+      "cmd": "go test ./internal/cli -v 2>&1 | grep -c '^--- PASS'"
+    },
+    "lr03.commit": {
+      "value": "806cba172f57eec9fc0005a2f906f5dafd679672",
+      "status": "measured",
+      "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+?   	example.org/auguard/cmd/au-guard	[no test files]
+ok  	example.org/auguard/internal/cli	0.005s
+ok  	example.org/auguard/internal/config	0.002s
+ok  	example.org/auguard/internal/events	0.003s
+ok  	example.org/auguard/internal/pipeline	0.002s
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+[main 806cba1] lab03: add streaming ingest CLI
+ 19 files changed, 440 insertions(+), 99 deletions(-)
+ delete mode 100644 cmd/au-guard/main_test.go
+ delete mode 100644 cmd/au-guard/process.go
+ create mode 100644 evidence/lab03/bad.exitcode
+ create mode 100644 evidence/lab03/bad.stderr
+ create mode 100644 evidence/lab03/bad.stdout
+ create mode 100644 evidence/lab03/check.txt
+ create mode 100644 evidence/lab03/good.jsonl
+ create mode 100644 evidence/lab03/oversize.exitcode
+ create mode 100644 evidence/lab03/oversize.jsonl
+ create mode 100644 evidence/lab03/oversize.stderr
+ create mode 100644 evidence/lab03/oversize.stdout
+ create mode 100644 internal/cli/run.go
+ create mode 100644 internal/cli/run_test.go
+ create mode 100644 internal/events/severity_boundary_test.go
+ create mode 100644 internal/pipeline/jsonl_source.go
+ create mode 100644 testdata/bad.jsonl
+ create mode 100644 testdata/events.jsonl
+ЛР3 готова: тег lab03
+oversize exit code (ожидается 3): 3

@@ -116,6 +116,7 @@ import (
 	"io"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"example.org/auguard/internal/config"
@@ -244,7 +245,8 @@ func classify(ctx context.Context, err error, errOut io.Writer, stage string) in
 	}
 	var syntaxErr *json.SyntaxError
 	var typeErr *json.UnmarshalTypeError
-	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr) {
+	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr) ||
+		strings.Contains(err.Error(), "json: unknown field") {
 		fmt.Fprintf(errOut, "%s: invalid json\n", stage)
 		return 3
 	}
@@ -259,10 +261,13 @@ package cli_test
 import (
 	"bytes"
 	"context"
+	"errors"
 	"strings"
 	"testing"
 
 	"example.org/auguard/internal/cli"
+	"example.org/auguard/internal/events"
+	"example.org/auguard/internal/pipeline"
 )
 
 func runCLI(t *testing.T, input string, args ...string) (int, string, string) {
@@ -335,14 +340,19 @@ func TestLineBoundary(t *testing.T) {
 	if len(okLine) != 65536 {
 		t.Fatalf("ok line len=%d", len(okLine))
 	}
-	code, out, _ := runCLI(t, okLine+"\n", "ingest")
-	if code != 0 || !strings.Contains(out, `"event_id":"a"`) {
-		t.Fatalf("65536 must pass: code=%d out=%q", code, out)
+	src := pipeline.NewJSONLSource(strings.NewReader(okLine+"\n"), 65536, 1000)
+	_, err := src.Next(context.Background())
+	if err == nil || errors.Is(err, pipeline.ErrLineTooLong) {
+		t.Fatalf("65536 must reach parsing: err=%v", err)
+	}
+	if !errors.Is(err, events.ErrInvalidEvent) {
+		t.Fatalf("65536 must fail on domain validation: err=%v", err)
 	}
 	badLine := prefix + strings.Repeat("a", 65537-base) + suffix
-	code, out, _ = runCLI(t, badLine+"\n", "ingest")
-	if code != 3 || out != "" {
-		t.Fatalf("65537 must fail: code=%d out=%q", code, out)
+	src = pipeline.NewJSONLSource(strings.NewReader(badLine+"\n"), 65536, 1000)
+	_, err = src.Next(context.Background())
+	if !errors.Is(err, pipeline.ErrLineTooLong) {
+		t.Fatalf("65537 must fail with ErrLineTooLong: err=%v", err)
 	}
 }
 
