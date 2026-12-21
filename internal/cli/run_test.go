@@ -34,8 +34,8 @@ func TestTwoValidEvents(t *testing.T) {
 	if out != want {
 		t.Fatalf("out=%q want %q", out, want)
 	}
-	if errOut != "" {
-		t.Fatalf("stderr must be empty, got %q", errOut)
+	if errOut != "read=2 succeeded=2 rejected=0 failed=0\n" {
+		t.Fatalf("stderr stats expected, got %q", errOut)
 	}
 }
 

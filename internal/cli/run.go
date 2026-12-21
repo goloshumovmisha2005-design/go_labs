@@ -25,19 +25,18 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	input := "-"
 	for i := 1; i < len(args); i++ {
 		arg := args[i]
-		var val string
 		switch arg {
 		case "--input", "--workers", "--queue", "--max-events", "--timeout":
-			if i+1 >= len(args) {
-				fmt.Fprintf(errOut, "missing value for %s\n", arg)
-				return 2
-			}
-			i++
-			val = args[i]
 		default:
 			fmt.Fprintf(errOut, "unknown flag %s\n", arg)
 			return 2
 		}
+		if i+1 >= len(args) {
+			fmt.Fprintf(errOut, "missing value for %s\n", arg)
+			return 2
+		}
+		i++
+		val := args[i]
 		switch arg {
 		case "--input":
 			input = val
@@ -90,24 +89,16 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	}
 
 	src := pipeline.NewJSONLSource(source, cfg.MaxLineBytes, cfg.MaxEvents)
-	handler := pipeline.RuleHandler{}
 	enc := json.NewEncoder(out)
-	for {
-		event, err := src.Next(runCtx)
-		if errors.Is(err, io.EOF) {
-			return 0
-		}
-		if err != nil {
-			return classify(runCtx, err, errOut, "read event")
-		}
-		decision, err := handler.Handle(runCtx, event)
-		if err != nil {
-			return classify(runCtx, err, errOut, "handle event")
-		}
-		if err := enc.Encode(decision); err != nil {
-			return classify(runCtx, err, errOut, "write decision")
-		}
+	stats, err := pipeline.Process(runCtx, src, pipeline.RuleHandler{},
+		cfg.Workers, cfg.Queue,
+		func(d events.Decision) error { return enc.Encode(d) })
+	fmt.Fprintf(errOut, "read=%d succeeded=%d rejected=%d failed=%d\n",
+		stats.Read, stats.Succeeded, stats.Rejected, stats.Failed)
+	if err != nil {
+		return classify(runCtx, err, errOut, "process")
 	}
+	return 0
 }
 
 func classify(ctx context.Context, err error, errOut io.Writer, stage string) int {
@@ -127,7 +118,12 @@ func classify(ctx context.Context, err error, errOut io.Writer, stage string) in
 		fmt.Fprintln(errOut, "canceled")
 		return 130
 	}
+	if errors.Is(err, pipeline.ErrInvalidPoolConfig) {
+		fmt.Fprintln(errOut, "invalid config")
+		return 2
+	}
 	if errors.Is(err, events.ErrInvalidEvent) ||
+		errors.Is(err, pipeline.ErrRejected) ||
 		errors.Is(err, pipeline.ErrTrailingJSON) ||
 		errors.Is(err, pipeline.ErrLineTooLong) ||
 		errors.Is(err, pipeline.ErrEmptyLine) ||
