@@ -1,0 +1,7 @@
+ok  	example.org/auguard/cmd/au-guard	0.002s
+ok  	example.org/auguard/internal/config	0.002s
+ok  	example.org/auguard/internal/events	0.002s
+ok  	example.org/auguard/internal/pipeline	0.002s
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
