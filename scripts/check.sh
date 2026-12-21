@@ -40,7 +40,7 @@ go build -trimpath -buildvcs=false -o bin/au-guard ./cmd/au-guard
 expected_output=$(printf '%s\n%s' \
   '{"event_id":"demo_1","action":"observe","reason":"low_severity"}' \
   '{"event_id":"demo_2","action":"review","reason":"high_severity"}')
-actual_output=$(./bin/au-guard)
+actual_output=$(./bin/au-guard ingest --input testdata/events.jsonl)
 if [ "$actual_output" != "$expected_output" ]; then
   printf 'Unexpected program output:\n%s\n' "$actual_output" >&2
   exit 1
