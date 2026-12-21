@@ -1,0 +1,7 @@
+# Дата проверки: 2026-12-21
+
+# === /etc/apt/sources.list.d/alt.list ===
+rpm [p11] http://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/x86_64 classic
+rpm [p11] http://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/x86_64-i586 classic
+rpm [p11] http://ftp.altlinux.org/pub/distributions/ALTLinux p11/branch/noarch classic
+
