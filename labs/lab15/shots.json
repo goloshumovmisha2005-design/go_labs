@@ -3,8 +3,8 @@
     "name": "01-registry",
     "ok": true,
     "rc": 0,
-    "size": 410844,
-    "sha256": "b806534d1ac8fdf3",
+    "size": 403513,
+    "sha256": "f6f5a89ab1cf4ad1",
     "why": "—",
     "remote": "/home/user/orch/shots/01-registry.png"
   },
@@ -12,8 +12,8 @@
     "name": "02-positive-cases",
     "ok": true,
     "rc": 0,
-    "size": 410978,
-    "sha256": "a85a3e2e74cb12d1",
+    "size": 404629,
+    "sha256": "9f9c507e8e80559d",
     "why": "—",
     "remote": "/home/user/orch/shots/02-positive-cases.png"
   },
@@ -21,8 +21,8 @@
     "name": "03-denials",
     "ok": true,
     "rc": 0,
-    "size": 410870,
-    "sha256": "00cc79475b6f9709",
+    "size": 404713,
+    "sha256": "5efe58b0b98192cf",
     "why": "—",
     "remote": "/home/user/orch/shots/03-denials.png"
   },
@@ -30,8 +30,8 @@
     "name": "04-resume-limits-trace",
     "ok": true,
     "rc": 0,
-    "size": 411190,
-    "sha256": "dd061b16be2e6f0c",
+    "size": 405013,
+    "sha256": "987ab7e91af652d5",
     "why": "—",
     "remote": "/home/user/orch/shots/04-resume-limits-trace.png"
   }

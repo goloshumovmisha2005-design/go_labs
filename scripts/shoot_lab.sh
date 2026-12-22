@@ -25,8 +25,15 @@ while IFS='|' read -r name want cmd; do
   scrot /tmp/orch_base.png 2>/dev/null
   BASE=$(sha256sum /tmp/orch_base.png 2>/dev/null | cut -c1-12)
   rm -f /tmp/orch_done /tmp/orch_rc
-  # вывод в файл, rc фиксируется до показа: запись tail в pty иногда даёт SIGPIPE (141)
-  printf '{ %s\n} > /tmp/orch_out.txt 2>&1\nrc=$?\ntail -24 /tmp/orch_out.txt\nexit $rc\n' "$cmd" > "$HOME/orch/cmd.sh"
+  # команда печатается в консоль как строка сессии, затем выполняется;
+  # вывод в файл, rc фиксируется до показа (SIGPIPE-141 при записи в pty)
+  esc=${cmd//\'/\'\\\'\'}
+  {
+    printf "trap '' PIPE\n"
+    printf "printf '\$ %%s\\n' '%s'\n" "$esc"
+    printf '{ %s\n} > /tmp/orch_out.txt 2>&1\n' "$cmd"
+    printf 'rc=$?\ntail -24 /tmp/orch_out.txt\nexit $rc\n'
+  } > "$HOME/orch/cmd.sh"
   xdotool windowactivate --sync "$W"
   xdotool type --clearmodifiers --delay 20 -- 'bash /home/user/orch/cmd.sh'
   xdotool key Return

@@ -3,8 +3,8 @@
     "name": "01-tokens",
     "ok": true,
     "rc": 0,
-    "size": 345397,
-    "sha256": "a2d5c7df97ad11f7",
+    "size": 411048,
+    "sha256": "690f9e4636f91ab5",
     "why": "—",
     "remote": "/home/user/orch/shots/01-tokens.png"
   },
@@ -12,8 +12,8 @@
     "name": "02-full-cycle",
     "ok": true,
     "rc": 0,
-    "size": 329934,
-    "sha256": "febb2908c7623e53",
+    "size": 409425,
+    "sha256": "3ed425492aa092aa",
     "why": "—",
     "remote": "/home/user/orch/shots/02-full-cycle.png"
   },
@@ -21,8 +21,8 @@
     "name": "03-negative",
     "ok": true,
     "rc": 0,
-    "size": 389990,
-    "sha256": "a9666b729a0e73ac",
+    "size": 408788,
+    "sha256": "db6d90f42b55a759",
     "why": "—",
     "remote": "/home/user/orch/shots/03-negative.png"
   },
@@ -30,8 +30,8 @@
     "name": "04-race",
     "ok": true,
     "rc": 0,
-    "size": 331456,
-    "sha256": "2033936f29516e48",
+    "size": 404569,
+    "sha256": "a186f9e137e752fa",
     "why": "—",
     "remote": "/home/user/orch/shots/04-race.png"
   }

@@ -3,8 +3,8 @@
     "name": "01-loader",
     "ok": true,
     "rc": 0,
-    "size": 411221,
-    "sha256": "9d412de0cb74fe36",
+    "size": 404595,
+    "sha256": "bd34effcf7319bea",
     "why": "—",
     "remote": "/home/user/orch/shots/01-loader.png"
   },
@@ -12,8 +12,8 @@
     "name": "02-isolation-grader",
     "ok": true,
     "rc": 0,
-    "size": 410528,
-    "sha256": "29df0eecb15da5c7",
+    "size": 403212,
+    "sha256": "6d98c9692b1f32e6",
     "why": "—",
     "remote": "/home/user/orch/shots/02-isolation-grader.png"
   },
@@ -21,8 +21,8 @@
     "name": "03-two-reports",
     "ok": true,
     "rc": 0,
-    "size": 410984,
-    "sha256": "1ac1ecb5b02d87ae",
+    "size": 404658,
+    "sha256": "105faee0557c408f",
     "why": "—",
     "remote": "/home/user/orch/shots/03-two-reports.png"
   },
@@ -30,8 +30,8 @@
     "name": "04-blocked-gate",
     "ok": true,
     "rc": 0,
-    "size": 411512,
-    "sha256": "edeae3ab4cc391dd",
+    "size": 402852,
+    "sha256": "a7f6a4aee8fe3b79",
     "why": "—",
     "remote": "/home/user/orch/shots/04-blocked-gate.png"
   }

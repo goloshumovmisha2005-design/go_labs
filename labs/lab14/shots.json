@@ -3,8 +3,8 @@
     "name": "01-dependency-baseline",
     "ok": true,
     "rc": 0,
-    "size": 406715,
-    "sha256": "9785137930e5664a",
+    "size": 402664,
+    "sha256": "5d3bc014d90ca768",
     "why": "—",
     "remote": "/home/user/orch/shots/01-dependency-baseline.png"
   },
@@ -12,8 +12,8 @@
     "name": "02-replay-tests",
     "ok": true,
     "rc": 0,
-    "size": 406599,
-    "sha256": "a13553b99c9585b6",
+    "size": 403552,
+    "sha256": "3e701f3178706a4b",
     "why": "—",
     "remote": "/home/user/orch/shots/02-replay-tests.png"
   },
@@ -21,8 +21,8 @@
     "name": "03-negative-http",
     "ok": true,
     "rc": 0,
-    "size": 406594,
-    "sha256": "7ca663c4d7c2fe2f",
+    "size": 403520,
+    "sha256": "7698754b30062bf0",
     "why": "—",
     "remote": "/home/user/orch/shots/03-negative-http.png"
   },
@@ -30,8 +30,8 @@
     "name": "04-mandatory-check",
     "ok": true,
     "rc": 0,
-    "size": 406028,
-    "sha256": "131a4204481365df",
+    "size": 403427,
+    "sha256": "39bb4a25f25e7a85",
     "why": "—",
     "remote": "/home/user/orch/shots/04-mandatory-check.png"
   }

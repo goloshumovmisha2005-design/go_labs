@@ -3,8 +3,8 @@
     "name": "01-dependency",
     "ok": true,
     "rc": 0,
-    "size": 324701,
-    "sha256": "d08b3e05cf32f863",
+    "size": 404302,
+    "sha256": "4399dcc7f707d326",
     "why": "—",
     "remote": "/home/user/orch/shots/01-dependency.png"
   },
@@ -12,8 +12,8 @@
     "name": "02-sql-payload",
     "ok": true,
     "rc": 0,
-    "size": 328115,
-    "sha256": "58ff60d48883fd5b",
+    "size": 404257,
+    "sha256": "68665015fad862ee",
     "why": "—",
     "remote": "/home/user/orch/shots/02-sql-payload.png"
   },
@@ -21,8 +21,8 @@
     "name": "03-restart",
     "ok": true,
     "rc": 0,
-    "size": 330876,
-    "sha256": "c00cf1da4659ec24",
+    "size": 402975,
+    "sha256": "73688f9e019168bb",
     "why": "—",
     "remote": "/home/user/orch/shots/03-restart.png"
   },
@@ -30,8 +30,8 @@
     "name": "04-rollback-race",
     "ok": true,
     "rc": 0,
-    "size": 340723,
-    "sha256": "a8c842bf90b9c921",
+    "size": 402768,
+    "sha256": "0e53e9a89b34151e",
     "why": "—",
     "remote": "/home/user/orch/shots/04-rollback-race.png"
   }
