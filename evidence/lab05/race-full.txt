@@ -1,0 +1,6 @@
+ok  	example.org/auguard/cmd/au-guard	1.027s
+ok  	example.org/auguard/internal/cli	1.034s
+ok  	example.org/auguard/internal/config	1.010s
+ok  	example.org/auguard/internal/events	1.008s
+ok  	example.org/auguard/internal/pipeline	1.017s
+?   	example.org/auguard/scripts	[no test files]

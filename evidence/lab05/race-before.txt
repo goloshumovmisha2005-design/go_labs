@@ -1,0 +1,50 @@
+==================
+WARNING: DATA RACE
+Read at 0x000000856728 by goroutine 16:
+  example.org/auguard/internal/pipeline.Process.func5()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool.go:152 +0x21c
+
+Previous write at 0x000000856728 by goroutine 18:
+  example.org/auguard/internal/pipeline.Process.func5()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool.go:152 +0x237
+
+Goroutine 16 (running) created at:
+  example.org/auguard/internal/pipeline.Process()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool.go:142 +0xd6e
+  example.org/auguard/internal/pipeline_test.runPool.func1()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool_test.go:102 +0xe4
+
+Goroutine 18 (running) created at:
+  example.org/auguard/internal/pipeline.Process()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool.go:142 +0xd6e
+  example.org/auguard/internal/pipeline_test.runPool.func1()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool_test.go:102 +0xe4
+==================
+==================
+WARNING: DATA RACE
+Write at 0x000000856728 by goroutine 16:
+  example.org/auguard/internal/pipeline.Process.func5()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool.go:152 +0x237
+
+Previous write at 0x000000856728 by goroutine 11:
+  example.org/auguard/internal/pipeline.Process.func5()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool.go:152 +0x237
+
+Goroutine 16 (running) created at:
+  example.org/auguard/internal/pipeline.Process()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool.go:142 +0xd6e
+  example.org/auguard/internal/pipeline_test.runPool.func1()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool_test.go:102 +0xe4
+
+Goroutine 11 (running) created at:
+  example.org/auguard/internal/pipeline.Process()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool.go:142 +0xd6e
+  example.org/auguard/internal/pipeline_test.runPool.func1()
+      /tmp/.private/user/tmp.w3gc417XBO/race/internal/pipeline/pool_test.go:102 +0xe4
+==================
+--- FAIL: TestPoolStats (0.01s)
+    testing.go:1867: race detected during execution of test
+FAIL
+FAIL	example.org/auguard/internal/pipeline	0.123s
+FAIL
+race exit=1

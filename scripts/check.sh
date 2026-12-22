@@ -10,7 +10,6 @@ export GOFLAGS=
 export GOOS=linux
 export GOARCH=amd64
 export GOAMD64=v1
-export CGO_ENABLED=0
 export GOPROXY=off
 export GOTELEMETRY=off
 unset GOROOT GOEXPERIMENT
@@ -32,10 +31,12 @@ if [ -n "$unformatted" ]; then
   exit 1
 fi
 
-go vet ./...
-go test -count=1 ./...
+CGO_ENABLED=0 go vet ./...
+CGO_ENABLED=0 go test -count=1 ./...
+CGO_ENABLED=1 go test -race -count=1 ./...
+
 mkdir -p bin
-go build -trimpath -buildvcs=false -o bin/au-guard ./cmd/au-guard
+CGO_ENABLED=0 go build -trimpath -buildvcs=false -o bin/au-guard ./cmd/au-guard
 
 expected_output=$(printf '%s\n%s' \
   '{"event_id":"demo_1","action":"observe","reason":"low_severity"}' \

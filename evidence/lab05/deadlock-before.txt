@@ -1,0 +1,44 @@
+panic: test timed out after 2s
+	running tests:
+		TestPoolTenFast (2s)
+
+goroutine 5 [running]:
+testing.(*M).startAlarm.func1()
+	/usr/lib/golang/src/testing/testing.go:2961 +0x34a
+created by time.goFunc
+	/usr/lib/golang/src/time/sleep.go:182 +0x2d
+
+goroutine 1 [chan receive]:
+testing.(*T).Run(0x2b8458556008, {0x563d62?, 0x2b8458551aa0?}, 0x6eed80)
+	/usr/lib/golang/src/testing/testing.go:2268 +0x4f2
+testing.runTests.func1(0x2b8458556008)
+	/usr/lib/golang/src/testing/testing.go:2744 +0x37
+testing.tRunner(0x2b8458556008, 0x2b8458551bc8)
+	/usr/lib/golang/src/testing/testing.go:2195 +0xea
+testing.runTests({0x5651e2, 0x13}, {0x56af69, 0x25}, 0x2b845851e0a8, {0x70ea50, 0x12, 0x12}, {0xc2c28daea91da17d, 0x77376777, ...})
+	/usr/lib/golang/src/testing/testing.go:2742 +0x510
+testing.(*M).Run(0x2b845850c140)
+	/usr/lib/golang/src/testing/testing.go:2602 +0x6af
+main.main()
+	_testmain.go:82 +0x9b
+
+goroutine 19 [select]:
+example.org/auguard/internal/pipeline_test.runPool(0x2b8458556248, {0x6ee658, 0x7345c0}, {0x6edc48, 0x2b8458504a40}, {0x6edc68, 0x6eee58}, 0x4, 0x2, 0x2b8458518300)
+	/tmp/.private/user/tmp.w3gc417XBO/deadlock/internal/pipeline/pool_test.go:105 +0x205
+example.org/auguard/internal/pipeline_test.TestPoolTenFast(0x2b8458556248)
+	/tmp/.private/user/tmp.w3gc417XBO/deadlock/internal/pipeline/pool_test.go:117 +0x150
+testing.tRunner(0x2b8458556248, 0x6eed80)
+	/usr/lib/golang/src/testing/testing.go:2195 +0xea
+created by testing.(*T).Run in goroutine 1
+	/usr/lib/golang/src/testing/testing.go:2260 +0x4d4
+
+goroutine 20 [select]:
+example.org/auguard/internal/pipeline.Process({0x6ee658, 0x7345c0}, {0x6edc48, 0x2b8458504a40}, {0x6edc68, 0x6eee58}, 0x4, 0x2, 0x2b8458518300)
+	/tmp/.private/user/tmp.w3gc417XBO/deadlock/internal/pipeline/pool.go:185 +0x9b4
+example.org/auguard/internal/pipeline_test.runPool.func1()
+	/tmp/.private/user/tmp.w3gc417XBO/deadlock/internal/pipeline/pool_test.go:102 +0x4f
+created by example.org/auguard/internal/pipeline_test.runPool in goroutine 19
+	/tmp/.private/user/tmp.w3gc417XBO/deadlock/internal/pipeline/pool_test.go:101 +0x177
+FAIL	example.org/auguard/internal/pipeline	2.005s
+FAIL
+deadlock exit=1
