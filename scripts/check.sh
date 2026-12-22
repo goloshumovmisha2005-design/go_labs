@@ -37,6 +37,7 @@ CGO_ENABLED=1 go test -race -count=1 ./...
 
 mkdir -p bin
 CGO_ENABLED=0 go build -trimpath -buildvcs=false -o bin/au-guard ./cmd/au-guard
+CGO_ENABLED=0 go build -trimpath -buildvcs=false -o bin/artifact-demo ./cmd/artifact-demo
 
 expected_output=$(printf '%s\n%s' \
   '{"event_id":"demo_1","action":"observe","reason":"low_severity"}' \

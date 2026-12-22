@@ -1,0 +1,5 @@
+# example.org/auguard/internal/tools
+internal/tools/artifacts.go:14:2: "syscall" imported and not used
+FAIL	example.org/auguard/internal/tools [build failed]
+FAIL
+naive exit=1
