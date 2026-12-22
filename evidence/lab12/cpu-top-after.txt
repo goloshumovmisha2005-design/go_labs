@@ -1,0 +1,23 @@
+File: httpapi.test
+Build ID: fc01541deab82a872df5fbcead83d4f2eefe4f5b
+Type: cpu
+Time: 2026-12-22 13:59:21 MSK
+Duration: 1.28s, Total samples = 1520ms (118.98%)
+Showing nodes accounting for 820ms, 53.95% of 1520ms total
+Showing top 15 nodes out of 199
+      flat  flat%   sum%        cum   cum%
+     230ms 15.13% 15.13%      230ms 15.13%  encoding/json/internal/jsonwire.ConsumeSimpleString (inline)
+     120ms  7.89% 23.03%      130ms  8.55%  encoding/json/internal/jsonwire.ConsumeStringResumable.func1 (inline)
+     100ms  6.58% 29.61%      230ms 15.13%  encoding/json/internal/jsonwire.ConsumeStringResumable
+      70ms  4.61% 34.21%       70ms  4.61%  runtime.futex
+      40ms  2.63% 36.84%       40ms  2.63%  runtime.nextFreeFast (inline)
+      30ms  1.97% 38.82%       30ms  1.97%  encoding/json/internal/jsonwire.ConsumeWhitespace (inline)
+      30ms  1.97% 40.79%       30ms  1.97%  runtime.(*spanInlineMarkBits).init
+      30ms  1.97% 42.76%       30ms  1.97%  runtime.acquirem (inline)
+      30ms  1.97% 44.74%       30ms  1.97%  runtime.asyncPreempt
+      30ms  1.97% 46.71%       30ms  1.97%  runtime.memmove
+      30ms  1.97% 48.68%       30ms  1.97%  runtime.tgkill
+      20ms  1.32% 50.00%       30ms  1.97%  encoding/json/jsontext.(*decoderState).PeekKind
+      20ms  1.32% 51.32%      720ms 47.37%  encoding/json/jsontext.(*decoderState).ReadValue
+      20ms  1.32% 52.63%      630ms 41.45%  encoding/json/jsontext.(*decoderState).consumeObject
+      20ms  1.32% 53.95%      460ms 30.26%  encoding/json/jsontext.(*decoderState).consumeString

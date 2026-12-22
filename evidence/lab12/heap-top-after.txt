@@ -1,0 +1,23 @@
+File: httpapi.test
+Build ID: fc01541deab82a872df5fbcead83d4f2eefe4f5b
+Type: alloc_space
+Time: 2026-12-22 13:59:20 MSK
+Showing nodes accounting for 1347.94MB, 99.41% of 1355.94MB total
+Dropped 21 nodes (cum <= 6.78MB)
+Showing top 15 nodes out of 21
+      flat  flat%   sum%        cum   cum%
+  686.24MB 50.61% 50.61%   686.24MB 50.61%  encoding/json/jsontext.(*decoderState).fetch
+  284.61MB 20.99% 71.60%   284.61MB 20.99%  encoding/json/v2.makeString
+  213.07MB 15.71% 87.31%   213.07MB 15.71%  encoding/json/jsontext.NewDecoder (inline)
+   64.01MB  4.72% 92.03%    64.01MB  4.72%  encoding/json/v2.JoinOptions (inline)
+      59MB  4.35% 96.39%  1354.44MB 99.89%  example.org/auguard/internal/httpapi.decodeEvent
+      40MB  2.95% 99.34%   253.07MB 18.66%  encoding/json.NewDecoder
+       1MB 0.074% 99.41%   285.62MB 21.06%  encoding/json/v2.makeStringArshaler.func2
+         0     0% 99.41%   978.36MB 72.15%  encoding/json.(*Decoder).Decode
+         0     0% 99.41%    64.01MB  4.72%  encoding/json.(*Decoder).DisallowUnknownFields
+         0     0% 99.41%   692.74MB 51.09%  encoding/json/jsontext.(*Decoder).ReadValue (inline)
+         0     0% 99.41%   692.74MB 51.09%  encoding/json/jsontext.(*decoderState).ReadValue
+         0     0% 99.41%   638.74MB 47.11%  encoding/json/jsontext.(*decoderState).consumeObject
+         0     0% 99.41%   638.74MB 47.11%  encoding/json/jsontext.(*decoderState).consumeString
+         0     0% 99.41%   638.74MB 47.11%  encoding/json/jsontext.(*decoderState).consumeValue
+         0     0% 99.41%    47.50MB  3.50%  encoding/json/jsontext.(*decoderState).consumeWhitespace

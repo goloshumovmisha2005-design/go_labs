@@ -1,0 +1,8 @@
+=== RUN   TestLogHasCorrelationAndNoSecrets
+--- PASS: TestLogHasCorrelationAndNoSecrets (0.00s)
+=== RUN   TestRequestIDsAreUniquePerRequest
+--- PASS: TestRequestIDsAreUniquePerRequest (0.00s)
+=== RUN   TestPprofNotOnAPIRouter
+--- PASS: TestPprofNotOnAPIRouter (0.00s)
+PASS
+ok  	example.org/auguard/internal/httpapi	0.007s

@@ -17,6 +17,7 @@ import (
 	"example.org/auguard/internal/config"
 	"example.org/auguard/internal/events"
 	"example.org/auguard/internal/httpapi"
+	"example.org/auguard/internal/observe"
 	"example.org/auguard/internal/pipeline"
 	"example.org/auguard/internal/store"
 	"example.org/auguard/internal/tools"
@@ -42,7 +43,7 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 
 func usage(errOut io.Writer) {
 	fmt.Fprintln(errOut, "usage: au-guard ingest [--input -|FILE] [--workers N] [--queue N] [--max-events N] [--timeout D] [--hash-timeout D]")
-	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT] --tokens-file PATH [--artifact-root DIR] [--db PATH]")
+	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT] --tokens-file PATH [--artifact-root DIR] [--db PATH] [--debug-addr 127.0.0.1:6060]")
 	fmt.Fprintln(errOut, "usage: au-guard token init --out-dir DIR")
 }
 
@@ -145,9 +146,10 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 	tokensFile := ""
 	artifactRoot := "var/artifacts"
 	dbPath := "var/state.db"
+	debugAddr := ""
 	for i := 0; i < len(args); i++ {
 		switch args[i] {
-		case "--addr", "--tokens-file", "--artifact-root", "--db":
+		case "--addr", "--tokens-file", "--artifact-root", "--db", "--debug-addr":
 		default:
 			fmt.Fprintf(errOut, "unknown flag %s\n", args[i])
 			return 2
@@ -166,11 +168,17 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 			artifactRoot = args[i]
 		case "--db":
 			dbPath = args[i]
+		case "--debug-addr":
+			debugAddr = args[i]
 		}
 	}
 	host, _, err := net.SplitHostPort(addr)
 	if err != nil || host != "127.0.0.1" {
 		fmt.Fprintln(errOut, "serve addr must be 127.0.0.1:PORT")
+		return 2
+	}
+	if err := observe.ValidateDebugAddr(debugAddr); err != nil {
+		fmt.Fprintln(errOut, "debug addr must be 127.0.0.1:6060 or empty")
 		return 2
 	}
 	if tokensFile == "" {
@@ -213,6 +221,7 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 	defer st.Close()
 
 	server := httpapi.NewServer(ruleIngestor{}, st, httpapi.Deps{
+		Logger:    observe.NewLogger(os.Stderr),
 		Records:   records,
 		Artifacts: artifacts,
 		Hasher:    hasher,
@@ -230,24 +239,49 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 			return ctx
 		},
 	}
+	var debugServer *http.Server
+	debugErrCh := make(chan error, 1)
+	if debugAddr != "" {
+		debugServer = &http.Server{
+			Addr:              debugAddr,
+			Handler:           observe.DebugHandler(),
+			ReadHeaderTimeout: 2 * time.Second,
+			ReadTimeout:       5 * time.Second,
+			WriteTimeout:      30 * time.Second,
+			IdleTimeout:       30 * time.Second,
+			MaxHeaderBytes:    8 << 10,
+		}
+		go func() { debugErrCh <- debugServer.ListenAndServe() }()
+	}
+
 	errCh := make(chan error, 1)
 	go func() { errCh <- httpServer.ListenAndServe() }()
+
+	code := 0
 	select {
 	case err := <-errCh:
-		if errors.Is(err, http.ErrServerClosed) {
-			return 0
+		if !errors.Is(err, http.ErrServerClosed) {
+			fmt.Fprintln(errOut, "serve failed")
+			code = 4
 		}
-		fmt.Fprintln(errOut, "serve failed")
-		return 4
+	case err := <-debugErrCh:
+		if !errors.Is(err, http.ErrServerClosed) {
+			fmt.Fprintln(errOut, "debug listener failed")
+			code = 4
+		}
 	case <-ctx.Done():
 	}
-	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-	defer cancel()
-	if err := httpServer.Shutdown(shutdownCtx); err != nil {
-		fmt.Fprintln(errOut, "shutdown failed")
-		return 4
+
+	shutdownCtx, stopShutdown := context.WithTimeout(context.Background(), 5*time.Second)
+	defer stopShutdown()
+	if debugServer != nil {
+		_ = debugServer.Shutdown(shutdownCtx)
 	}
-	return 0
+	if err := httpServer.Shutdown(shutdownCtx); err != nil && code == 0 {
+		fmt.Fprintln(errOut, "shutdown failed")
+		code = 4
+	}
+	return code
 }
 
 func runToken(args []string, out, errOut io.Writer) int {

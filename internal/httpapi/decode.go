@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"sync"
 
 	"example.org/auguard/internal/events"
 )
@@ -19,6 +20,10 @@ var (
 	errEmptyBody    = errors.New("empty body")
 )
 
+// readerPool убирает одну аллокацию bytes.Reader на вызов.
+// Семантика строгого разбора не меняется.
+var readerPool = sync.Pool{New: func() any { return new(bytes.Reader) }}
+
 // decodeEvent — строгий парсер одного события.
 // Один и тот же путь будет использован позже и в fuzz-тесте.
 func decodeEvent(raw []byte, maxBytes int64) (events.Event, error) {
@@ -28,14 +33,24 @@ func decodeEvent(raw []byte, maxBytes int64) (events.Event, error) {
 	if len(raw) == 0 {
 		return events.Event{}, errEmptyBody
 	}
-	dec := json.NewDecoder(bytes.NewReader(raw))
+	reader := readerPool.Get().(*bytes.Reader)
+	reader.Reset(raw)
+	dec := json.NewDecoder(reader)
 	dec.DisallowUnknownFields()
 	var event events.Event
-	if err := dec.Decode(&event); err != nil {
-		return events.Event{}, fmt.Errorf("%w: %v", errBadJSON, err)
+	decErr := dec.Decode(&event)
+	trailing := false
+	if decErr == nil {
+		var extra any
+		if err := dec.Decode(&extra); err != io.EOF {
+			trailing = true
+		}
 	}
-	var extra any
-	if err := dec.Decode(&extra); err != io.EOF {
+	readerPool.Put(reader)
+	if decErr != nil {
+		return events.Event{}, fmt.Errorf("%w: %v", errBadJSON, decErr)
+	}
+	if trailing {
 		return events.Event{}, fmt.Errorf("%w", errTrailing)
 	}
 	if err := event.Validate(); err != nil {

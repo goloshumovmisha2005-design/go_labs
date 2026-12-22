@@ -1,0 +1,7 @@
+goos: linux
+goarch: amd64
+pkg: example.org/auguard/internal/httpapi
+cpu: 13th Gen Intel(R) Core(TM) i7-13620H
+BenchmarkDecodeEvent-4   	  692409	      1659 ns/op	    1962 B/op	      11 allocs/op
+PASS
+ok  	example.org/auguard/internal/httpapi	1.173s

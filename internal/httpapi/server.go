@@ -10,12 +10,14 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/http"
 	"strings"
 	"time"
 
 	"example.org/auguard/internal/authn"
 	"example.org/auguard/internal/events"
+	"example.org/auguard/internal/observe"
 	"example.org/auguard/internal/policy"
 	"example.org/auguard/internal/store"
 	"example.org/auguard/internal/tools"
@@ -37,6 +39,7 @@ type Readiness interface {
 }
 
 type Deps struct {
+	Logger    *slog.Logger
 	Records   []authn.TokenRecord
 	Artifacts *tools.ArtifactReader
 	Hasher    *tools.HashArtifact
@@ -47,10 +50,46 @@ type Server struct {
 	ingestor  Ingestor
 	readiness Readiness
 	deps      Deps
+	logger    *slog.Logger
+}
+
+type correlation struct {
+	RequestID string
+	RunID     string
+	ActorID   string
+	Role      string
+}
+
+type correlationKey struct{}
+
+func correlationFrom(ctx context.Context) *correlation {
+	c, _ := ctx.Value(correlationKey{}).(*correlation)
+	return c
+}
+
+type statusRecorder struct {
+	http.ResponseWriter
+	status int
+}
+
+func (r *statusRecorder) WriteHeader(code int) {
+	r.status = code
+	r.ResponseWriter.WriteHeader(code)
+}
+
+func (r *statusRecorder) Write(p []byte) (int, error) {
+	if r.status == 0 {
+		r.status = http.StatusOK
+	}
+	return r.ResponseWriter.Write(p)
 }
 
 func NewServer(ingestor Ingestor, readiness Readiness, deps Deps) *Server {
-	return &Server{ingestor: ingestor, readiness: readiness, deps: deps}
+	logger := deps.Logger
+	if logger == nil {
+		logger = observe.NewLogger(io.Discard)
+	}
+	return &Server{ingestor: ingestor, readiness: readiness, deps: deps, logger: logger}
 }
 
 func RequestIDFromContext(ctx context.Context) string {
@@ -60,7 +99,7 @@ func RequestIDFromContext(ctx context.Context) string {
 
 func (s *Server) Handler() http.Handler {
 	protected := authn.Middleware(s.deps.Records, http.HandlerFunc(s.protectedRoute))
-	return withRequestID(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	return s.withRequestID(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		path := r.URL.Path
 		switch {
 		case path == "/healthz":
@@ -112,6 +151,10 @@ func (s *Server) protectedRoute(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		writeError(w, http.StatusUnauthorized, "unauthenticated")
 		return
+	}
+	if corr := correlationFrom(r.Context()); corr != nil {
+		corr.ActorID = p.ActorID
+		corr.Role = string(p.Role)
 	}
 	path := r.URL.Path
 	switch {
@@ -206,13 +249,18 @@ func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request, p authn.Pr
 		writeError(w, http.StatusForbidden, "forbidden")
 		return
 	}
-	decision, err := s.ingestor.Ingest(r.Context(), event)
+	runID := observe.NewID()
+	if corr := correlationFrom(r.Context()); corr != nil {
+		corr.RunID = runID
+	}
+	ctx := observe.WithRunID(r.Context(), runID)
+	decision, err := s.ingestor.Ingest(ctx, event)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "processing failed")
 		return
 	}
 	requestID := RequestIDFromContext(r.Context())
-	if err := s.deps.Store.RecordEvent(r.Context(), requestID, p.ActorID, event, decision); err != nil {
+	if err := s.deps.Store.RecordEvent(ctx, requestID, p.ActorID, event, decision); err != nil {
 		if errors.Is(err, store.ErrConflict) {
 			writeError(w, http.StatusConflict, "event already exists")
 			return
@@ -510,13 +558,71 @@ func (s *Server) auditDenial(r *http.Request, p authn.Principal, action, target,
 		p.ActorID, action, target, reason)
 }
 
-func withRequestID(next http.Handler) http.Handler {
+func (s *Server) withRequestID(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		id := newID()
+		corr := &correlation{RequestID: id}
 		w.Header().Set(RequestIDHeader, id)
 		ctx := context.WithValue(r.Context(), requestIDKey{}, id)
-		next.ServeHTTP(w, r.WithContext(ctx))
+		ctx = context.WithValue(ctx, correlationKey{}, corr)
+		rec := &statusRecorder{ResponseWriter: w}
+		start := time.Now()
+		next.ServeHTTP(rec, r.WithContext(ctx))
+		if rec.status == 0 {
+			rec.status = http.StatusOK
+		}
+		s.logRequest(r, corr, rec.status, time.Since(start))
 	})
+}
+
+func outcomeFor(status int) (string, string) {
+	switch {
+	case status >= 200 && status < 300:
+		return "allowed", ""
+	case status == http.StatusUnauthorized, status == http.StatusForbidden:
+		return "denied", observe.CategoryDenied
+	case status == http.StatusBadRequest:
+		return "rejected", observe.CategoryBadJSON
+	case status == http.StatusUnprocessableEntity:
+		return "rejected", observe.CategoryInvalidEvent
+	case status == http.StatusRequestEntityTooLarge:
+		return "rejected", observe.CategoryTooLarge
+	case status == http.StatusNotFound:
+		return "rejected", observe.CategoryNotFound
+	case status == http.StatusMethodNotAllowed:
+		return "rejected", observe.CategoryMethod
+	case status == http.StatusConflict:
+		return "rejected", observe.CategoryConflict
+	case status == http.StatusGone:
+		return "rejected", observe.CategoryExpired
+	case status == http.StatusServiceUnavailable:
+		return "unavailable", observe.CategoryDBUnavailable
+	default:
+		return "error", observe.CategoryInternal
+	}
+}
+
+// logRequest пишет только безопасные поля корреляции.
+func (s *Server) logRequest(r *http.Request, corr *correlation, status int, d time.Duration) {
+	outcome, category := outcomeFor(status)
+	attrs := []any{
+		"request_id", corr.RequestID,
+		"route", r.URL.Path,
+		"method", r.Method,
+		"status", status,
+		"outcome", outcome,
+		"duration_ms", d.Milliseconds(),
+	}
+	if corr.RunID != "" {
+		attrs = append(attrs, "run_id", corr.RunID)
+	}
+	if corr.ActorID != "" {
+		attrs = append(attrs, "actor_id", corr.ActorID, "role", corr.Role)
+	}
+	if category != "" {
+		attrs = append(attrs, "error_category", category)
+	}
+	s.logger.Info("http_request", attrs...)
 }
 
 func newID() string {
