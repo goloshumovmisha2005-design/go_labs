@@ -1,0 +1,42 @@
+ROOT OK
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.019s
+ok  	example.org/auguard/internal/cli	0.005s
+ok  	example.org/auguard/internal/config	0.004s
+ok  	example.org/auguard/internal/events	0.002s
+ok  	example.org/auguard/internal/pipeline	0.004s
+ok  	example.org/auguard/internal/tools	0.004s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.050s
+ok  	example.org/auguard/internal/cli	1.041s
+ok  	example.org/auguard/internal/config	1.011s
+ok  	example.org/auguard/internal/events	1.008s
+ok  	example.org/auguard/internal/pipeline	1.018s
+ok  	example.org/auguard/internal/tools	1.014s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+{"path":"alpha.txt","bytes":20,"sha256":"a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b"}
+{"event_id":"demo_1","artifact":"alpha.txt","bytes":20,"sha256":"a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b","status":"read"}
+[main 34fcbbd] lab06: add root-confined artifact reader
+ 17 files changed, 773 insertions(+)
+ create mode 100644 cmd/artifact-demo/main.go
+ create mode 100644 evidence/lab06/boundaries.txt
+ create mode 100644 evidence/lab06/check.txt
+ create mode 100644 evidence/lab06/demo.jsonl
+ create mode 100644 evidence/lab06/demo.stderr
+ create mode 100644 evidence/lab06/experiments.txt
+ create mode 100644 evidence/lab06/naive-join-escape.txt
+ create mode 100644 evidence/lab06/race-tools.txt
+ create mode 100644 evidence/lab06/root-escape-blocked.txt
+ create mode 100644 internal/tools/artifact_report.go
+ create mode 100644 internal/tools/artifact_report_test.go
+ create mode 100644 internal/tools/artifacts.go
+ create mode 100644 internal/tools/artifacts_test.go
+ create mode 100755 scripts/lab06-experiments.sh
+ create mode 100644 testdata/artifacts/alpha.txt
+ create mode 100644 testdata/artifacts/nested/beta.txt
+ЛР6 готова: тег lab06

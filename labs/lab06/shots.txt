@@ -1,0 +1,4 @@
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-size-boundary|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run TestReadSizeBoundary -v
+02-escape-fifo|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run "TestReadEscapeLinkRejected|TestReadFIFODoesNotHang|TestReadInsideLinkAllowed" -v
+03-report-mode|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run "TestWriteReportParsesAndHasMode0600|TestReportPreservedWhenWriteFails|TestTempRemovedWhenRenameFails" -v
