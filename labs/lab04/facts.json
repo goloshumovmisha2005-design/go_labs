@@ -1,0 +1,49 @@
+{
+  "facts": {
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release; echo \"$PRETTY_NAME\""
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr04.workers": {
+      "value": "4",
+      "status": "measured",
+      "cmd": "go run ./probe04 (config.Default().Workers)"
+    },
+    "lr04.queue": {
+      "value": "8",
+      "status": "measured",
+      "cmd": "go run ./probe04 (config.Default().Queue)"
+    },
+    "lr04.max_inflight": {
+      "value": "5",
+      "status": "measured",
+      "cmd": "go run ./probe04 (backpressure: workers=3 queue=2, успешных Next при заблокированном индексе 0)"
+    },
+    "lr04.max_active": {
+      "value": "4",
+      "status": "measured",
+      "cmd": "go run ./probe04 (Stats.MaxActive, workers=4 queue=8, 50 событий)"
+    },
+    "lr04.rejected_read": {
+      "value": "2",
+      "status": "measured",
+      "cmd": "go run ./probe04 (Stats.Read при ErrRejected на третьей записи)"
+    },
+    "lr04.rejected_succeeded": {
+      "value": "2",
+      "status": "measured",
+      "cmd": "go run ./probe04 (Stats.Succeeded при ErrRejected на третьей записи)"
+    },
+    "lr04.commit": {
+      "value": "5c0d5e403b2d38e9680606846aa2e94b48df24cf",
+      "status": "measured",
+      "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+    }
+  }
+}

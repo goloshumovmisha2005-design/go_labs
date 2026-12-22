@@ -6,7 +6,7 @@ TIMEOUT=${3:-900}
 export DISPLAY=:1
 export XAUTHORITY=/run/user/1000/gdm/Xauthority
 
-W=$(xdotool search --name alt-workstation | head -1)
+W=${ORCH_W:-$(xdotool search --onlyvisible --name alt-workstation | head -1)}
 [ -n "$W" ] || { echo "WINDOW NOT FOUND"; exit 1; }
 
 focus() {

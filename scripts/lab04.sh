@@ -200,6 +200,13 @@ func Process(
 	var errMu sync.Mutex
 	var firstError error
 	var failOnce sync.Once
+	record := func(err error) {
+		failOnce.Do(func() {
+			errMu.Lock()
+			firstError = err
+			errMu.Unlock()
+		})
+	}
 	fail := func(err error) {
 		failOnce.Do(func() {
 			errMu.Lock()
@@ -241,7 +248,7 @@ func Process(
 				if runCtx.Err() != nil {
 					return
 				}
-				fail(err)
+				record(err)
 				return
 			}
 			summary.Read++
@@ -744,6 +751,7 @@ import (
 	"io"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"example.org/auguard/internal/config"
@@ -868,7 +876,8 @@ func classify(ctx context.Context, err error, errOut io.Writer, stage string) in
 	}
 	var syntaxErr *json.SyntaxError
 	var typeErr *json.UnmarshalTypeError
-	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr) {
+	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr) ||
+		strings.Contains(err.Error(), "json: unknown field") {
 		fmt.Fprintf(errOut, "%s: invalid json\n", stage)
 		return 3
 	}
