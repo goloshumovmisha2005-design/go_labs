@@ -1,0 +1,79 @@
+cli agent command added
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.040s
+ok  	example.org/auguard/internal/agent	0.210s
+ok  	example.org/auguard/internal/authn	0.014s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.010s
+ok  	example.org/auguard/internal/config	0.005s
+ok  	example.org/auguard/internal/events	0.004s
+ok  	example.org/auguard/internal/httpapi	0.137s
+ok  	example.org/auguard/internal/observe	0.007s
+ok  	example.org/auguard/internal/pipeline	0.010s
+ok  	example.org/auguard/internal/policy	0.009s
+ok  	example.org/auguard/internal/providers	0.003s
+ok  	example.org/auguard/internal/providers/openaicompatible	0.329s
+ok  	example.org/auguard/internal/providers/replay	0.006s
+ok  	example.org/auguard/internal/store	0.045s
+ok  	example.org/auguard/internal/tools	0.129s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.051s
+ok  	example.org/auguard/internal/agent	1.339s
+ok  	example.org/auguard/internal/authn	1.015s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.037s
+ok  	example.org/auguard/internal/config	1.019s
+ok  	example.org/auguard/internal/events	1.021s
+ok  	example.org/auguard/internal/httpapi	1.421s
+ok  	example.org/auguard/internal/observe	1.016s
+ok  	example.org/auguard/internal/pipeline	1.038s
+ok  	example.org/auguard/internal/policy	1.024s
+ok  	example.org/auguard/internal/providers	1.015s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.375s
+ok  	example.org/auguard/internal/providers/replay	1.018s
+ok  	example.org/auguard/internal/store	1.084s
+ok  	example.org/auguard/internal/tools	1.151s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+run_id=11e211fd46c3a2e52910e6708386c6ef status=final steps=2 model=2 calls=1 bytes=105 error=
+read exit=0
+{"run_id":"11e211fd46c3a2e52910e6708386c6ef","step":1,"model_case":"read_once","kind":"tool_call","duration_ms":0}
+{"run_id":"11e211fd46c3a2e52910e6708386c6ef","step":1,"model_case":"read_once","kind":"tool_result","tool_name":"read_artifact","args_sha256":"ba21f9ba87c2c692008b9f277b97e835d1da6f456710f1cee8e8bba1f6e25e22","policy_decision":"allow","effect_id":"fx-15-1","result_bytes":105,"duration_ms":2}
+{"run_id":"11e211fd46c3a2e52910e6708386c6ef","step":2,"model_case":"read_once","kind":"final","duration_ms":0}
+[main d4a192b] lab15: add bounded agent runtime
+ 35 files changed, 5417 insertions(+), 1 deletion(-)
+ create mode 100644 evidence/lab15/agent-deny.stderr
+ create mode 100644 evidence/lab15/agent-deny.stdout
+ create mode 100644 evidence/lab15/agent-extra.stderr
+ create mode 100644 evidence/lab15/agent-extra.stdout
+ create mode 100644 evidence/lab15/agent-read.stderr
+ create mode 100644 evidence/lab15/agent-read.stdout
+ create mode 100644 evidence/lab15/agent-tests.txt
+ create mode 100644 evidence/lab15/check.txt
+ create mode 100644 evidence/lab15/race.txt
+ create mode 100644 evidence/lab15/trace-deny.jsonl
+ create mode 100644 evidence/lab15/trace-extra.jsonl
+ create mode 100644 evidence/lab15/trace-read.jsonl
+ create mode 100644 internal/agent/exec.go
+ create mode 100644 internal/agent/pending.go
+ create mode 100644 internal/agent/registry.go
+ create mode 100644 internal/agent/runner.go
+ create mode 100644 internal/agent/runner_test.go
+ create mode 100644 internal/agent/tools.go
+ create mode 100644 internal/agent/trace.go
+ create mode 100644 internal/cli/agent.go
+ create mode 100644 testdata/model-responses/lab15.jsonl
+ create mode 100644 vendor/github.com/google/jsonschema-go/LICENSE
+ create mode 100644 vendor/github.com/google/jsonschema-go/jsonschema/annotations.go
+ create mode 100644 vendor/github.com/google/jsonschema-go/jsonschema/doc.go
+ create mode 100644 vendor/github.com/google/jsonschema-go/jsonschema/infer.go
+ create mode 100644 vendor/github.com/google/jsonschema-go/jsonschema/json_pointer.go
+ create mode 100644 vendor/github.com/google/jsonschema-go/jsonschema/resolve.go
+ create mode 100644 vendor/github.com/google/jsonschema-go/jsonschema/schema.go
+ create mode 100644 vendor/github.com/google/jsonschema-go/jsonschema/util.go
+ create mode 100644 vendor/github.com/google/jsonschema-go/jsonschema/validate.go
+ЛР15 готова: тег lab15

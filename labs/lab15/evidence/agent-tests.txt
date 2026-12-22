@@ -1,0 +1,74 @@
+=== RUN   TestRunFinal
+--- PASS: TestRunFinal (0.00s)
+=== RUN   TestRunRefusal
+--- PASS: TestRunRefusal (0.00s)
+=== RUN   TestRunReadOnce
+--- PASS: TestRunReadOnce (0.00s)
+=== RUN   TestRunReadTwice
+--- PASS: TestRunReadTwice (0.00s)
+=== RUN   TestRunHashAllowedForOperator
+--- PASS: TestRunHashAllowedForOperator (0.00s)
+=== RUN   TestRunHashDeniedForReader
+--- PASS: TestRunHashDeniedForReader (0.00s)
+=== RUN   TestRunUnknownTool
+--- PASS: TestRunUnknownTool (0.00s)
+=== RUN   TestRunRejectsMissingAndExtraArgument
+=== RUN   TestRunRejectsMissingAndExtraArgument/missing_arg
+=== RUN   TestRunRejectsMissingAndExtraArgument/extra_arg
+=== RUN   TestRunRejectsMissingAndExtraArgument/traversal
+--- PASS: TestRunRejectsMissingAndExtraArgument (0.01s)
+    --- PASS: TestRunRejectsMissingAndExtraArgument/missing_arg (0.00s)
+    --- PASS: TestRunRejectsMissingAndExtraArgument/extra_arg (0.00s)
+    --- PASS: TestRunRejectsMissingAndExtraArgument/traversal (0.00s)
+=== RUN   TestRunWriteReturnsPendingWithoutEffect
+--- PASS: TestRunWriteReturnsPendingWithoutEffect (0.00s)
+=== RUN   TestResumeExecutesOnceAndReplays
+--- PASS: TestResumeExecutesOnceAndReplays (0.00s)
+=== RUN   TestResumeRejectsOtherActor
+--- PASS: TestResumeRejectsOtherActor (0.00s)
+=== RUN   TestResumeRejectsApprovalForOtherHash
+--- PASS: TestResumeRejectsApprovalForOtherHash (0.00s)
+=== RUN   TestResumeRequiresApprovalID
+--- PASS: TestResumeRequiresApprovalID (0.00s)
+=== RUN   TestRunToolCallLimit
+--- PASS: TestRunToolCallLimit (0.00s)
+=== RUN   TestRunStepLimit
+--- PASS: TestRunStepLimit (0.00s)
+=== RUN   TestRunOversizeArtifactIsToolError
+--- PASS: TestRunOversizeArtifactIsToolError (0.00s)
+=== RUN   TestRunResultTooLarge
+--- PASS: TestRunResultTooLarge (0.00s)
+=== RUN   TestRunDeadline
+--- PASS: TestRunDeadline (0.10s)
+=== RUN   TestRunCancelledContext
+--- PASS: TestRunCancelledContext (0.01s)
+=== RUN   TestRepeatCallIDReplays
+--- PASS: TestRepeatCallIDReplays (0.00s)
+=== RUN   TestIdempotencySurvivesReopen
+--- PASS: TestIdempotencySurvivesReopen (0.00s)
+=== RUN   TestTraceHasNoSecrets
+--- PASS: TestTraceHasNoSecrets (0.00s)
+=== RUN   TestRegistryRejectsBadDescriptors
+=== RUN   TestRegistryRejectsBadDescriptors/empty_name
+=== RUN   TestRegistryRejectsBadDescriptors/bad_class
+=== RUN   TestRegistryRejectsBadDescriptors/short_timeout
+=== RUN   TestRegistryRejectsBadDescriptors/long_timeout
+=== RUN   TestRegistryRejectsBadDescriptors/zero_result
+=== RUN   TestRegistryRejectsBadDescriptors/huge_result
+=== RUN   TestRegistryRejectsBadDescriptors/array_schema
+=== RUN   TestRegistryRejectsBadDescriptors/remote_ref
+--- PASS: TestRegistryRejectsBadDescriptors (0.00s)
+    --- PASS: TestRegistryRejectsBadDescriptors/empty_name (0.00s)
+    --- PASS: TestRegistryRejectsBadDescriptors/bad_class (0.00s)
+    --- PASS: TestRegistryRejectsBadDescriptors/short_timeout (0.00s)
+    --- PASS: TestRegistryRejectsBadDescriptors/long_timeout (0.00s)
+    --- PASS: TestRegistryRejectsBadDescriptors/zero_result (0.00s)
+    --- PASS: TestRegistryRejectsBadDescriptors/huge_result (0.00s)
+    --- PASS: TestRegistryRejectsBadDescriptors/array_schema (0.00s)
+    --- PASS: TestRegistryRejectsBadDescriptors/remote_ref (0.00s)
+=== RUN   TestRegistryRejectsDuplicate
+--- PASS: TestRegistryRejectsDuplicate (0.00s)
+=== RUN   TestBudgetsCannotBeRaised
+--- PASS: TestBudgetsCannotBeRaised (0.00s)
+PASS
+ok  	example.org/auguard/internal/agent	0.174s

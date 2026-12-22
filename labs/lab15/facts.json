@@ -1,0 +1,49 @@
+{
+  "facts": {
+    "repo.url": {
+      "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+    },
+    "lr15.commit": {
+      "value": "d4a192bd4d26af796c7c36b22f2898579e442c3e",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab15"
+    },
+    "lr15.tag": {
+      "value": "lab15",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab15"
+    },
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release"
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr15.trace_allowed_line": {
+      "value": "{\"run_id\":\"11e211fd46c3a2e52910e6708386c6ef\",\"step\":1,\"model_case\":\"read_once\",\"kind\":\"tool_result\",\"tool_name\":\"read_artifact\",\"args_sha256\":\"ba21f9ba87c2c692008b9f277b97e835d1da6f456710f1cee8e8bba1f6e25e22\",\"policy_decision\":\"allow\",\"effect_id\":\"fx-15-1\",\"result_bytes\":105,\"duration_ms\":2}",
+      "status": "measured",
+      "cmd": "evidence/lab15/trace-read.jsonl"
+    },
+    "lr15.trace_denied_line_1": {
+      "value": "{\"run_id\":\"dcad3f6304bab915b813a1ed76c30734\",\"step\":1,\"model_case\":\"unknown_tool\",\"kind\":\"tool\",\"tool_name\":\"shell\",\"policy_decision\":\"deny\",\"duration_ms\":0,\"error_code\":\"unknown_tool\"}",
+      "status": "measured",
+      "cmd": "evidence/lab15/trace-deny.jsonl"
+    },
+    "lr15.trace_denied_line_2": {
+      "value": "{\"run_id\":\"c64e301c56e40b1056dbf7868972919b\",\"step\":1,\"model_case\":\"extra_arg\",\"kind\":\"tool\",\"tool_name\":\"read_artifact\",\"policy_decision\":\"deny\",\"duration_ms\":0,\"error_code\":\"invalid_arguments\"}",
+      "status": "measured",
+      "cmd": "evidence/lab15/trace-extra.jsonl"
+    },
+    "lr15.conflict_key": {
+      "value": "key-1",
+      "status": "measured",
+      "cmd": "internal/store/regression_test.go: TestIdempotencyRejectsChangedPayload (Key=key-1, смена ArgsHash -> conflict); PASS"
+    }
+  }
+}

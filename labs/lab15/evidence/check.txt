@@ -1,0 +1,40 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.029s
+ok  	example.org/auguard/internal/agent	0.198s
+ok  	example.org/auguard/internal/authn	0.005s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.010s
+ok  	example.org/auguard/internal/config	0.005s
+ok  	example.org/auguard/internal/events	0.004s
+ok  	example.org/auguard/internal/httpapi	0.109s
+ok  	example.org/auguard/internal/observe	0.007s
+ok  	example.org/auguard/internal/pipeline	0.006s
+ok  	example.org/auguard/internal/policy	0.007s
+ok  	example.org/auguard/internal/providers	0.004s
+ok  	example.org/auguard/internal/providers/openaicompatible	0.325s
+ok  	example.org/auguard/internal/providers/replay	0.007s
+ok  	example.org/auguard/internal/store	0.048s
+ok  	example.org/auguard/internal/tools	0.123s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.077s
+ok  	example.org/auguard/internal/agent	1.327s
+ok  	example.org/auguard/internal/authn	1.015s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.039s
+ok  	example.org/auguard/internal/config	1.019s
+ok  	example.org/auguard/internal/events	1.040s
+ok  	example.org/auguard/internal/httpapi	1.443s
+ok  	example.org/auguard/internal/observe	1.015s
+ok  	example.org/auguard/internal/pipeline	1.042s
+ok  	example.org/auguard/internal/policy	1.014s
+ok  	example.org/auguard/internal/providers	1.017s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.370s
+ok  	example.org/auguard/internal/providers/replay	1.027s
+ok  	example.org/auguard/internal/store	1.084s
+ok  	example.org/auguard/internal/tools	1.147s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK

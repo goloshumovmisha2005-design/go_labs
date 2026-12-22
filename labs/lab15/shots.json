@@ -1,0 +1,38 @@
+[
+  {
+    "name": "01-registry",
+    "ok": true,
+    "rc": 0,
+    "size": 410844,
+    "sha256": "b806534d1ac8fdf3",
+    "why": "—",
+    "remote": "/home/user/orch/shots/01-registry.png"
+  },
+  {
+    "name": "02-positive-cases",
+    "ok": true,
+    "rc": 0,
+    "size": 410978,
+    "sha256": "a85a3e2e74cb12d1",
+    "why": "—",
+    "remote": "/home/user/orch/shots/02-positive-cases.png"
+  },
+  {
+    "name": "03-denials",
+    "ok": true,
+    "rc": 0,
+    "size": 410870,
+    "sha256": "00cc79475b6f9709",
+    "why": "—",
+    "remote": "/home/user/orch/shots/03-denials.png"
+  },
+  {
+    "name": "04-resume-limits-trace",
+    "ok": true,
+    "rc": 0,
+    "size": 411190,
+    "sha256": "dd061b16be2e6f0c",
+    "why": "—",
+    "remote": "/home/user/orch/shots/04-resume-limits-trace.png"
+  }
+]

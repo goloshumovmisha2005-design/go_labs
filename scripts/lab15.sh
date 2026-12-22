@@ -4,6 +4,8 @@ AU="$HOME/go-course/au_guard"
 cd "$AU"
 [ -f internal/providers/replay/replay.go ] || { echo "Сначала ЛР14"; exit 1; }
 mkdir -p internal/agent testdata/model-responses evidence/lab15 var/artifacts
+GOPROXY=https://proxy.golang.org,direct GOFLAGS=-mod=mod \
+  go get github.com/google/jsonschema-go@v0.4.3
 
 cat > internal/agent/registry.go <<'EOF'
 package agent
@@ -871,6 +873,21 @@ func (r *Runner) Resume(
 
 	runCtx, cancel := context.WithTimeout(ctx, r.budgets.Timeout)
 	defer cancel()
+
+	if saved, replayed, lerr := r.store.IdempotencyLookup(runCtx, principal.ActorID, p.OperationKey, p.Tool, p.ArgsHash); lerr != nil {
+		return fail(lerr, p.Tool, p.ArgsHash)
+	} else if replayed {
+		res.Status = "consumed"
+		res.ToolCalls = 1
+		res.ResultBytes = len(saved)
+		res.Replayed = true
+		_ = r.emit(TraceEvent{
+			RunID: runID, Kind: "resume", ToolName: p.Tool, ArgsSHA256: p.ArgsHash,
+			PolicyDecision: "allow", EffectID: confirmedApprovalID,
+			ResultBytes: len(saved), DurationMS: time.Since(start).Milliseconds(),
+		})
+		return res, nil
+	}
 
 	action, err := r.store.ExecuteAction(runCtx, storage.ActionRequest{
 		ActorID:    principal.ActorID,
@@ -1941,6 +1958,8 @@ printf 'actor=reader\nscope=artifact\n' > var/artifacts/auth.txt
 printf '%s' 'digest-v1:EVT-17' > var/artifacts/digest.txt
 
 gofmt -w internal
+GOFLAGS=-mod=mod go mod tidy
+GOFLAGS=-mod=mod go mod vendor
 bash scripts/check.sh
 
 mkdir -p evidence/lab15

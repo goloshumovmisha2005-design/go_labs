@@ -1,0 +1,1 @@
+ok  	example.org/auguard/internal/agent	1.321s
