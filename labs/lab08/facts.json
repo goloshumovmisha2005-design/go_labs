@@ -1,0 +1,54 @@
+{
+  "facts": {
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release; echo \"$PRETTY_NAME\""
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr08.neg_role": {
+      "value": "400",
+      "status": "measured",
+      "cmd": "evidence/lab08/http-live.txt: post_unknown_field"
+    },
+    "lr08.neg_two_objects": {
+      "value": "400",
+      "status": "measured",
+      "cmd": "evidence/lab08/http-live.txt: post_broken_json (two objects -> errTrailing)"
+    },
+    "lr08.neg_severity": {
+      "value": "422",
+      "status": "measured",
+      "cmd": "evidence/lab08/http-live.txt: post_validation"
+    },
+    "lr08.neg_oversize": {
+      "value": "413",
+      "status": "measured",
+      "cmd": "evidence/lab08/http-live.txt: post_too_large"
+    },
+    "lr08.neg_method": {
+      "value": "405",
+      "status": "measured",
+      "cmd": "evidence/lab08/http-live.txt: method_not_allowed"
+    },
+    "lr08.neg_ready": {
+      "value": "503",
+      "status": "measured",
+      "cmd": "evidence/lab08/http-live.txt: not_ready"
+    },
+    "lr08.finding": {
+      "value": "400",
+      "status": "measured",
+      "cmd": "evidence/lab08/http-live.txt: two objects rejected post-fix (was 200 pre-fix)"
+    },
+    "lr08.commit": {
+      "value": "1cae1a7fd345f851c7a68332a681fed2ee0822c4",
+      "status": "measured",
+      "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+    }
+  }
+}

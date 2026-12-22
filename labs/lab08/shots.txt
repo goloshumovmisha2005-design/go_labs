@@ -1,0 +1,5 @@
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-positive|0|post_valid=200|cd /home/user/go-course/au_guard && go test ./internal/httpapi -run TestServerLiveCodes -v
+02-shutdown|0|EVIDENCE|cd /home/user/go-course/au_guard && bash scripts/lab08-evidence.sh
+03-negative|0|method_not_allowed=405|cd /home/user/go-course/au_guard && cat evidence/lab08/http-curl.txt
+04-mandatory|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/cli -run TestServe -v

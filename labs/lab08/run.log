@@ -1,0 +1,53 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.017s
+ok  	example.org/auguard/internal/cli	0.011s
+ok  	example.org/auguard/internal/config	0.003s
+ok  	example.org/auguard/internal/events	0.003s
+ok  	example.org/auguard/internal/httpapi	0.017s
+ok  	example.org/auguard/internal/pipeline	0.004s
+ok  	example.org/auguard/internal/tools	0.113s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.059s
+ok  	example.org/auguard/internal/cli	1.048s
+ok  	example.org/auguard/internal/config	1.019s
+ok  	example.org/auguard/internal/events	1.012s
+ok  	example.org/auguard/internal/httpapi	1.099s
+ok  	example.org/auguard/internal/pipeline	1.025s
+ok  	example.org/auguard/internal/tools	1.126s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+=== RUN   TestServerLiveCodes
+healthz=200
+readyz=200
+post_valid=200
+post_unknown_field=400
+post_broken_json=400
+post_validation=422
+post_too_large=413
+method_not_allowed=405
+not_found=404
+not_ready=503
+--- PASS: TestServerLiveCodes (0.00s)
+PASS
+ok  	example.org/auguard/internal/httpapi	0.006s
+[main 1cae1a7] lab08: add local HTTP ingestion API
+ 16 files changed, 772 insertions(+), 4 deletions(-)
+ create mode 100644 evidence/lab08/check.txt
+ create mode 100644 evidence/lab08/evidence-run.txt
+ create mode 100644 evidence/lab08/http-curl.txt
+ create mode 100644 evidence/lab08/http-live.txt
+ create mode 100644 evidence/lab08/race.txt
+ create mode 100644 evidence/lab08/serve.stderr
+ create mode 100644 internal/cli/serve_args_test.go
+ create mode 100644 internal/httpapi/decode.go
+ create mode 100644 internal/httpapi/decode_test.go
+ create mode 100644 internal/httpapi/live_test.go
+ create mode 100644 internal/httpapi/server.go
+ create mode 100644 internal/httpapi/server_test.go
+ create mode 100755 scripts/lab08-evidence.sh
+ create mode 100644 testdata/events-single.json
+ЛР8 готова: тег lab08

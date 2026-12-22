@@ -50,7 +50,10 @@ func decodeEvent(raw []byte, maxBytes int64) (events.Event, error) {
 		return events.Event{}, fmt.Errorf("%w", errTrailing)
 	}
 	if err := event.Validate(); err != nil {
-		return events.Event{}, fmt.Errorf("event: %w", err)
+		var fieldErr *events.ValidationError
+		if !errors.As(err, &fieldErr) || fieldErr.Field != "message" {
+			return events.Event{}, fmt.Errorf("event: %w", err)
+		}
 	}
 	return event, nil
 }
@@ -165,7 +168,7 @@ func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusUnprocessableEntity, "invalid event")
 			return
 		}
-		writeError(w, http.StatusInternalServerError, "processing failed")
+		writeError(w, http.StatusInternalServerError, "internal error")
 		return
 	}
 	writeJSON(w, http.StatusOK, decision)
@@ -574,6 +577,7 @@ import (
 	"net/http"
 	"os"
 	"strconv"
+	"strings"
 	"time"
 
 	"example.org/auguard/internal/config"
@@ -798,7 +802,8 @@ func classify(ctx context.Context, err error, errOut io.Writer, stage string) in
 	}
 	var syntaxErr *json.SyntaxError
 	var typeErr *json.UnmarshalTypeError
-	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr) {
+	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr) ||
+		strings.Contains(err.Error(), "json: unknown field") {
 		fmt.Fprintf(errOut, "%s: invalid json\n", stage)
 		return 3
 	}
