@@ -1,0 +1,7 @@
+{
+  "tokens": [
+    {"actor_id": "student-reader", "role": "reader", "token_file": "/home/student/.config/au_guard/reader.token"},
+    {"actor_id": "student-operator", "role": "operator", "token_file": "/home/student/.config/au_guard/operator.token"},
+    {"actor_id": "course-admin", "role": "administrator", "token_file": "/home/student/.config/au_guard/admin.token"}
+  ]
+}

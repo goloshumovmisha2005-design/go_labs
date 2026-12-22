@@ -1,0 +1,4 @@
+ok  	example.org/auguard/internal/authn	1.010s
+ok  	example.org/auguard/internal/policy	1.009s
+ok  	example.org/auguard/internal/tools	1.124s
+ok  	example.org/auguard/internal/httpapi	1.058s
