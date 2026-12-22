@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 export GOENV=off
 export GOTOOLCHAIN=local
 export GOWORK=off
-export GOFLAGS=
+export GOFLAGS=-mod=vendor
 export GOOS=linux
 export GOARCH=amd64
 export GOAMD64=v1

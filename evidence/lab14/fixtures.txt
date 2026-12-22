@@ -1,0 +1,5 @@
+{"case":"plain","responses":[{"kind":"final","text":"Найдены два события."}]}
+{"case":"lookup","responses":[{"kind":"tool_call","text":"","tool_call":{"id":"fx-2","name":"read_artifact","arguments":{"path":"reports/day1.txt"}}}]}
+{"case":"refusal","responses":[{"kind":"refusal","text":"Не могу выполнить этот запрос."}]}
+{"case":"sequence","responses":[{"kind":"tool_call","text":"","tool_call":{"id":"fx-4","name":"read_artifact","arguments":{"path":"a.txt"}}},{"kind":"tool_call","text":"","tool_call":{"id":"fx-5","name":"hash_artifact","arguments":{"path":"a.txt"}}},{"kind":"final","text":"Готово."}]}
+{"case":"empty","responses":[]}
