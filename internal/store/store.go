@@ -74,6 +74,9 @@ func (s *Store) clock() time.Time {
 func stamp(t time.Time) string { return t.UTC().Format(time.RFC3339Nano) }
 
 func Open(ctx context.Context, path string) (*Store, error) {
+	if abs, err := filepath.Abs(path); err == nil {
+		path = abs
+	}
 	dir := filepath.Dir(path)
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return nil, fmt.Errorf("create db dir: %w", err)

@@ -39,6 +39,8 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 		return runToken(args[1:], out, errOut)
 	case "version":
 		return runVersion(out)
+	case "agent":
+		return runAgent(ctx, args[1:], out, errOut)
 	default:
 		usage(errOut)
 		return 2
@@ -50,6 +52,7 @@ func usage(errOut io.Writer) {
 	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT] --tokens-file PATH [--artifact-root DIR] [--db PATH] [--debug-addr 127.0.0.1:6060]")
 	fmt.Fprintln(errOut, "usage: au-guard token init --out-dir DIR")
 	fmt.Fprintln(errOut, "usage: au-guard version")
+	fmt.Fprintln(errOut, "usage: au-guard agent --fixture PATH [--case ID] [--max-steps 6] [--trace PATH] [--artifact-root DIR] [--db PATH]")
 }
 
 func runVersion(out io.Writer) int {
