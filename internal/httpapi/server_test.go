@@ -9,6 +9,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 
 	"example.org/auguard/internal/authn"
@@ -18,15 +19,34 @@ import (
 	"example.org/auguard/internal/tools"
 )
 
-type fakeIngestor struct{ calls int }
+// fakeIngestor изолирует прикладную зависимость, но handler, декодер,
+// policy и маршрутизация остаются настоящими.
+type fakeIngestor struct {
+	mu       sync.Mutex
+	calls    int
+	gotEvent events.Event
+	retErr   error
+}
 
 func (f *fakeIngestor) Ingest(_ context.Context, e events.Event) (events.Decision, error) {
+	f.mu.Lock()
 	f.calls++
+	f.gotEvent = e
+	f.mu.Unlock()
+	if f.retErr != nil {
+		return events.Decision{}, f.retErr
+	}
 	action, reason := "observe", "low_severity"
 	if e.Severity >= 7 {
 		action, reason = "review", "high_severity"
 	}
 	return events.Decision{EventID: e.ID, Action: action, Reason: reason}, nil
+}
+
+func (f *fakeIngestor) snapshot() (int, events.Event) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	return f.calls, f.gotEvent
 }
 
 func testRecord(actor string, role authn.Role, token string) authn.TokenRecord {
@@ -55,13 +75,22 @@ func doReq(t *testing.T, h http.Handler, method, path, token string, body []byte
 
 func newTestServer(t *testing.T) (http.Handler, *store.Store) {
 	t.Helper()
+	h, st, _ := newTestServerWithIngestor(t)
+	return h, st
+}
+
+func newTestServerWithIngestor(t *testing.T) (http.Handler, *store.Store, *fakeIngestor) {
+	t.Helper()
 	st, err := store.Open(context.Background(), filepath.Join(t.TempDir(), "state.db"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	t.Cleanup(func() { _ = st.Close() })
 	dir := t.TempDir()
-	_ = os.WriteFile(filepath.Join(dir, "alpha.txt"), []byte("lab06 fixture alpha\n"), 0o600)
+	if err := os.WriteFile(filepath.Join(dir, "alpha.txt"),
+		[]byte("lab06 fixture alpha\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
 	artifacts, err := tools.NewArtifactReader(dir, tools.DefaultMaxArtifactBytes)
 	if err != nil {
 		t.Fatal(err)
@@ -78,17 +107,23 @@ func newTestServer(t *testing.T) (http.Handler, *store.Store) {
 		Hasher:    hasher,
 		Store:     st,
 	}).Handler()
-	return h, st
+	return h, st, ing
 }
 
 func TestEventsStoredAndDuplicateConflict(t *testing.T) {
-	h, _ := newTestServer(t)
+	h, st := newTestServer(t)
 	body := []byte(`{"id":"evt-1","kind":"auth","severity":2,"message":"m"}`)
 	if rec := doReq(t, h, "POST", "/v1/events", "operator-token", body); rec.Code != 200 {
 		t.Fatalf("first=%d body=%s", rec.Code, rec.Body.String())
 	}
 	if rec := doReq(t, h, "POST", "/v1/events", "operator-token", body); rec.Code != 409 {
 		t.Fatalf("duplicate=%d", rec.Code)
+	}
+	for _, table := range []string{"events", "decisions"} {
+		n, err := st.CountRows(context.Background(), table)
+		if err != nil || n != 1 {
+			t.Fatalf("%s=%d err=%v", table, n, err)
+		}
 	}
 }
 
@@ -106,29 +141,26 @@ func TestApprovalCycleWithStore(t *testing.T) {
 	var created struct {
 		ID string `json:"id"`
 	}
-	_ = json.Unmarshal(rec.Body.Bytes(), &created)
-
+	if err := json.Unmarshal(rec.Body.Bytes(), &created); err != nil {
+		t.Fatal(err)
+	}
 	if rec := doReq(t, h, "POST", "/v1/approvals/"+created.ID+"/confirm", "admin-token", []byte(`{}`)); rec.Code != 200 {
 		t.Fatalf("confirm=%d body=%s", rec.Code, rec.Body.String())
 	}
 	exec := []byte(`{"approval_id":"` + created.ID + `","arguments":{"event_id":"evt-007","resolution_code":"investigated"}}`)
-	req := httptest.NewRequest("POST", "/v1/tools/mark_reviewed", bytes.NewReader(exec))
-	req.Header.Set("Authorization", "Bearer operator-token")
-	req.Header.Set("Content-Type", "application/json")
-	req.Header.Set("Idempotency-Key", "key-1")
-	rec2 := httptest.NewRecorder()
-	h.ServeHTTP(rec2, req)
-	if rec2.Code != 200 {
-		t.Fatalf("execute=%d body=%s", rec2.Code, rec2.Body.String())
-	}
-
-	req2 := httptest.NewRequest("POST", "/v1/tools/mark_reviewed", bytes.NewReader(exec))
-	req2.Header.Set("Authorization", "Bearer operator-token")
-	req2.Header.Set("Content-Type", "application/json")
-	req2.Header.Set("Idempotency-Key", "key-1")
-	rec3 := httptest.NewRecorder()
-	h.ServeHTTP(rec3, req2)
-	if rec3.Code != 200 || rec3.Header().Get("Idempotency-Replayed") != "true" {
-		t.Fatalf("replay=%d headers=%v", rec3.Code, rec3.Header())
+	for i, wantReplay := range []bool{false, true} {
+		req := httptest.NewRequest("POST", "/v1/tools/mark_reviewed", bytes.NewReader(exec))
+		req.Header.Set("Authorization", "Bearer operator-token")
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Idempotency-Key", "key-1")
+		out := httptest.NewRecorder()
+		h.ServeHTTP(out, req)
+		if out.Code != 200 {
+			t.Fatalf("attempt %d code=%d body=%s", i, out.Code, out.Body.String())
+		}
+		gotReplay := out.Header().Get("Idempotency-Replayed") == "true"
+		if gotReplay != wantReplay {
+			t.Fatalf("attempt %d replayed=%v want %v", i, gotReplay, wantReplay)
+		}
 	}
 }

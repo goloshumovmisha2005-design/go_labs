@@ -31,6 +31,7 @@ var (
 type Store struct {
 	db   *sql.DB
 	path string
+	now  func() time.Time
 }
 
 type Approval struct {
@@ -51,7 +52,6 @@ type ActionRequest struct {
 	ActorID    string
 	Key        string
 	Tool       string
-	TargetID   string
 	ArgsHash   string
 	ApprovalID string
 }
@@ -60,6 +60,18 @@ type ActionResult struct {
 	JSON     []byte
 	Replayed bool
 }
+
+// SetClock подменяет часы. Вызывать до конкурентного использования Store.
+func (s *Store) SetClock(now func() time.Time) { s.now = now }
+
+func (s *Store) clock() time.Time {
+	if s.now != nil {
+		return s.now().UTC()
+	}
+	return time.Now().UTC()
+}
+
+func stamp(t time.Time) string { return t.UTC().Format(time.RFC3339Nano) }
 
 func Open(ctx context.Context, path string) (*Store, error) {
 	dir := filepath.Dir(path)
@@ -78,12 +90,7 @@ func Open(ctx context.Context, path string) (*Store, error) {
 	} else if err == nil {
 		_ = os.Chmod(path, 0o600)
 	}
-
-	u := url.URL{
-		Scheme:   "file",
-		Path:     path,
-		RawQuery: "_foreign_keys=on&_busy_timeout=5000",
-	}
+	u := url.URL{Scheme: "file", Path: path, RawQuery: "_foreign_keys=on&_busy_timeout=5000"}
 	db, err := sql.Open("sqlite3", u.String())
 	if err != nil {
 		return nil, fmt.Errorf("open sqlite: %w", err)
@@ -118,14 +125,13 @@ func (s *Store) migrate(ctx context.Context) error {
 	if err != nil {
 		return fmt.Errorf("create schema_migrations: %w", err)
 	}
-	migrations := []struct {
+	for _, m := range []struct {
 		version int
 		name    string
 	}{
 		{1, "migrations/001_core.sql"},
 		{2, "migrations/002_controls.sql"},
-	}
-	for _, m := range migrations {
+	} {
 		var count int
 		if err := s.db.QueryRowContext(ctx,
 			"SELECT COUNT(*) FROM schema_migrations WHERE version=?", m.version,
@@ -149,7 +155,7 @@ func (s *Store) migrate(ctx context.Context) error {
 		}
 		if _, err := tx.ExecContext(ctx,
 			"INSERT INTO schema_migrations(version,applied_at) VALUES(?,?)",
-			m.version, time.Now().UTC().Format(time.RFC3339Nano),
+			m.version, stamp(s.clock()),
 		); err != nil {
 			_ = tx.Rollback()
 			return err
@@ -183,16 +189,14 @@ func (s *Store) RecordEvent(
 	if d.Action != wantAction || d.Reason != wantReason {
 		return errors.New("decision does not match policy")
 	}
-	now := time.Now().UTC().Format(time.RFC3339Nano)
+	now := stamp(s.clock())
 	tx, err := s.db.BeginTx(ctx, nil)
 	if err != nil {
 		return err
 	}
 	defer tx.Rollback()
-
 	if _, err := tx.ExecContext(ctx,
-		`INSERT INTO events(id,kind,severity,message,artifact,created_at)
-		 VALUES(?,?,?,?,?,?)`,
+		`INSERT INTO events(id,kind,severity,message,artifact,created_at) VALUES(?,?,?,?,?,?)`,
 		ev.ID, ev.Kind, ev.Severity, ev.Message, ev.Artifact, now,
 	); err != nil {
 		if isConstraint(err) {
@@ -236,22 +240,16 @@ func (s *Store) Decision(ctx context.Context, eventID string) (events.Decision, 
 func (s *Store) CreateApproval(
 	ctx context.Context, actorID, tool, targetID, argsHash string, ttl time.Duration,
 ) (Approval, error) {
-	now := time.Now().UTC()
+	now := s.clock()
 	a := Approval{
-		ID:        newID(),
-		ActorID:   actorID,
-		Tool:      tool,
-		TargetID:  targetID,
-		ArgsHash:  argsHash,
-		Status:    "pending",
-		CreatedAt: now,
-		ExpiresAt: now.Add(ttl),
+		ID: newID(), ActorID: actorID, Tool: tool, TargetID: targetID,
+		ArgsHash: argsHash, Status: "pending", CreatedAt: now, ExpiresAt: now.Add(ttl),
 	}
 	_, err := s.db.ExecContext(ctx,
 		`INSERT INTO approvals(id,actor_id,tool_name,target_id,args_hash,status,created_at,expires_at)
 		 VALUES(?,?,?,?,?,?,?,?)`,
 		a.ID, a.ActorID, a.Tool, a.TargetID, a.ArgsHash, a.Status,
-		a.CreatedAt.Format(time.RFC3339Nano), a.ExpiresAt.Format(time.RFC3339Nano),
+		stamp(a.CreatedAt), stamp(a.ExpiresAt),
 	)
 	if err != nil {
 		return Approval{}, err
@@ -259,27 +257,14 @@ func (s *Store) CreateApproval(
 	return a, nil
 }
 
-type rowQueryer interface {
-	QueryRowContext(context.Context, string, ...any) *sql.Row
-}
-
-func (s *Store) GetApproval(ctx context.Context, id string) (Approval, error) {
-	return s.getApproval(ctx, s.db, id)
-}
-
-func (s *Store) getApproval(ctx context.Context, q rowQueryer, id string) (Approval, error) {
+func scanApproval(row interface {
+	Scan(...any) error
+}) (Approval, error) {
 	var a Approval
 	var created, expires string
 	var confirmer, confirmed, consumed sql.NullString
-	err := q.QueryRowContext(ctx,
-		`SELECT id,actor_id,confirmer_id,tool_name,target_id,args_hash,status,
-		        created_at,expires_at,confirmed_at,consumed_at
-		 FROM approvals WHERE id=?`, id,
-	).Scan(&a.ID, &a.ActorID, &confirmer, &a.Tool, &a.TargetID, &a.ArgsHash,
+	err := row.Scan(&a.ID, &a.ActorID, &confirmer, &a.Tool, &a.TargetID, &a.ArgsHash,
 		&a.Status, &created, &expires, &confirmed, &consumed)
-	if errors.Is(err, sql.ErrNoRows) {
-		return Approval{}, ErrNotFound
-	}
 	if err != nil {
 		return Approval{}, err
 	}
@@ -295,70 +280,150 @@ func (s *Store) getApproval(ctx context.Context, q rowQueryer, id string) (Appro
 	return a, nil
 }
 
-func (s *Store) ConfirmApproval(ctx context.Context, id string, confirmer authn.Principal) error {
-	if confirmer.Role != authn.Administrator {
-		return ErrForbidden
+const approvalColumns = `id,actor_id,confirmer_id,tool_name,target_id,args_hash,status,
+	created_at,expires_at,confirmed_at,consumed_at`
+
+func (s *Store) GetApproval(ctx context.Context, id string) (Approval, error) {
+	a, err := scanApproval(s.db.QueryRowContext(ctx,
+		"SELECT "+approvalColumns+" FROM approvals WHERE id=?", id))
+	if errors.Is(err, sql.ErrNoRows) {
+		return Approval{}, ErrNotFound
 	}
-	now := time.Now().UTC().Format(time.RFC3339Nano)
-	res, err := s.db.ExecContext(ctx,
-		`UPDATE approvals SET status='confirmed', confirmer_id=?, confirmed_at=?
-		 WHERE id=? AND actor_id<>? AND status='pending' AND expires_at>?`,
-		confirmer.ActorID, now, id, confirmer.ActorID, now,
-	)
-	if err != nil {
-		return err
-	}
-	n, _ := res.RowsAffected()
-	if n == 1 {
-		return nil
-	}
-	return s.approvalFailure(ctx, id, confirmer.ActorID)
+	return a, err
 }
 
-func (s *Store) approvalFailure(ctx context.Context, id, actorID string) error {
-	a, err := s.GetApproval(ctx, id)
+func getApprovalTx(ctx context.Context, tx *sql.Tx, id string) (Approval, error) {
+	a, err := scanApproval(tx.QueryRowContext(ctx,
+		"SELECT "+approvalColumns+" FROM approvals WHERE id=?", id))
+	if errors.Is(err, sql.ErrNoRows) {
+		return Approval{}, ErrNotFound
+	}
+	return a, err
+}
+
+// markExpired выполняется отдельной транзакцией: отказ не должен менять
+// основную запись, но факт истечения срока фиксируется.
+func (s *Store) markExpired(ctx context.Context, id string) {
+	_, _ = s.db.ExecContext(ctx,
+		`UPDATE approvals SET status='expired'
+		 WHERE id=? AND status IN('pending','confirmed')`, id)
+}
+
+// markExpiredTx фиксирует истечение внутри уже открытой транзакции:
+// при MaxOpenConns(1) отдельное соединение недоступно до её завершения.
+func markExpiredTx(ctx context.Context, tx *sql.Tx, id string) {
+	_, _ = tx.ExecContext(ctx,
+		`UPDATE approvals SET status='expired'
+		 WHERE id=? AND status IN('pending','confirmed')`, id)
+	_ = tx.Commit()
+}
+
+// classifyApproval вызывается, когда условный UPDATE не изменил ни одной строки.
+func (s *Store) classifyApproval(ctx context.Context, tx *sql.Tx, id, actorID string) error {
+	a, err := getApprovalTx(ctx, tx, id)
 	if err != nil {
 		return err
 	}
-	if a.ActorID == actorID {
+	if a.ActorID != actorID {
 		return ErrForbidden
 	}
-	if a.Status == "expired" || !time.Now().UTC().Before(a.ExpiresAt) {
-		_, _ = s.db.ExecContext(ctx, "UPDATE approvals SET status='expired' WHERE id=?", id)
+	if a.Status == "expired" {
 		return ErrExpired
 	}
-	if a.Status != "pending" && a.Status != "confirmed" {
+	if !s.clock().Before(a.ExpiresAt) {
+		return ErrExpired
+	}
+	if a.Status == "consumed" {
 		return ErrConflict
 	}
 	return ErrConflict
 }
 
-func (s *Store) consumeApprovalTx(
-	ctx context.Context, tx *sql.Tx,
-	id string, actor authn.Principal, tool, targetID, argsHash string,
-) error {
-	now := time.Now().UTC().Format(time.RFC3339Nano)
+// ConfirmApproval — независимое подтверждение другим actor с ролью administrator.
+// Срок сравнивается в Go: RFC3339Nano отбрасывает нули дроби, поэтому
+// лексикографическое сравнение строк в SQL давало бы ложные отказы.
+func (s *Store) ConfirmApproval(ctx context.Context, id string, confirmer authn.Principal) error {
+	if confirmer.Role != authn.Administrator {
+		return ErrForbidden
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	a, err := getApprovalTx(ctx, tx, id)
+	if err != nil {
+		return err
+	}
+	if a.ActorID == confirmer.ActorID {
+		return ErrForbidden
+	}
+	if a.Status == "expired" {
+		return ErrExpired
+	}
+	if !s.clock().Before(a.ExpiresAt) {
+		markExpiredTx(ctx, tx, id)
+		return ErrExpired
+	}
+	if !s.clock().After(a.CreatedAt) {
+		markExpiredTx(ctx, tx, id)
+		return ErrExpired
+	}
+	if a.Status != "pending" {
+		if a.Status == "expired" {
+			return ErrExpired
+		}
+		return ErrConflict
+	}
+	now := stamp(s.clock())
 	res, err := tx.ExecContext(ctx,
-		`UPDATE approvals SET status='consumed', consumed_at=?
-		 WHERE id=? AND actor_id=? AND tool_name=? AND target_id=? AND args_hash=?
-		   AND status='confirmed' AND expires_at>?`,
-		now, id, actor.ActorID, tool, targetID, argsHash, now,
+		`UPDATE approvals SET status='confirmed', confirmer_id=?, confirmed_at=?
+		 WHERE id=? AND actor_id<>? AND status='pending'`,
+		confirmer.ActorID, now, id, confirmer.ActorID,
 	)
 	if err != nil {
 		return err
 	}
-	n, _ := res.RowsAffected()
-	if n == 1 {
+	if n, _ := res.RowsAffected(); n != 1 {
+		fresh, err := getApprovalTx(ctx, tx, id)
+		if err != nil {
+			return err
+		}
+		if fresh.Status == "expired" {
+			return ErrExpired
+		}
+		return ErrConflict
+	}
+	return tx.Commit()
+}
+
+func consumeApprovalTx(
+	ctx context.Context, tx *sql.Tx, now time.Time,
+	id string, actor authn.Principal, tool, targetID, argsHash string,
+) error {
+	res, err := tx.ExecContext(ctx,
+		`UPDATE approvals SET status='consumed', consumed_at=?
+		 WHERE id=? AND actor_id=? AND tool_name=? AND target_id=? AND args_hash=?
+		   AND status='confirmed'`,
+		stamp(now), id, actor.ActorID, tool, targetID, argsHash,
+	)
+	if err != nil {
+		return err
+	}
+	if n, _ := res.RowsAffected(); n == 1 {
 		return nil
 	}
-	a, err := s.getApproval(ctx, tx, id)
+	a, err := getApprovalTx(ctx, tx, id)
 	if err != nil {
 		return err
 	}
 	if a.ActorID != actor.ActorID || a.Tool != tool || a.TargetID != targetID || a.ArgsHash != argsHash {
 		return ErrForbidden
 	}
-	if a.Status == "expired" || !time.Now().UTC().Before(a.ExpiresAt) {
+	if a.Status == "expired" {
+		return ErrExpired
+	}
+	if !now.Before(a.ExpiresAt) {
 		return ErrExpired
 	}
 	if a.Status == "consumed" {
@@ -375,12 +440,24 @@ func (s *Store) ConsumeApproval(
 		return err
 	}
 	defer tx.Rollback()
-	if err := s.consumeApprovalTx(ctx, tx, id, actor, tool, targetID, argsHash); err != nil {
+	now := s.clock()
+	a, err := getApprovalTx(ctx, tx, id)
+	if err != nil {
+		return err
+	}
+	if a.Status != "expired" && !now.Before(a.ExpiresAt) {
+		markExpiredTx(ctx, tx, id)
+		return ErrExpired
+	}
+	if err := consumeApprovalTx(ctx, tx, now, id, actor, tool, targetID, argsHash); err != nil {
 		return err
 	}
 	return tx.Commit()
 }
 
+// ExecuteAction связывает approval, эффект, audit и ключ идемпотентности
+// одной транзакцией. target_id берётся из строки approval, а не из ключа
+// идемпотентности: ключ выбирает клиент и не обязан совпадать с event_id.
 func (s *Store) ExecuteAction(
 	ctx context.Context, req ActionRequest,
 	apply func(context.Context, *sql.Tx) ([]byte, error),
@@ -390,6 +467,23 @@ func (s *Store) ExecuteAction(
 		return ActionResult{}, err
 	}
 	defer tx.Rollback()
+
+	now := s.clock()
+	target := req.Key
+	if req.ApprovalID != "" {
+		if err := tx.QueryRowContext(ctx,
+			"SELECT target_id FROM approvals WHERE id=?", req.ApprovalID,
+		).Scan(&target); err != nil {
+			if errors.Is(err, sql.ErrNoRows) {
+				return ActionResult{}, ErrNotFound
+			}
+			return ActionResult{}, err
+		}
+		actor := authn.Principal{ActorID: req.ActorID, Role: authn.Operator}
+		if err := consumeApprovalTx(ctx, tx, now, req.ApprovalID, actor, req.Tool, target, req.ArgsHash); err != nil {
+			return ActionResult{}, err
+		}
+	}
 
 	var tool, hash, result string
 	err = tx.QueryRowContext(ctx,
@@ -406,32 +500,31 @@ func (s *Store) ExecuteAction(
 		return ActionResult{}, err
 	}
 
-	if req.ApprovalID != "" {
-		actor := authn.Principal{ActorID: req.ActorID, Role: authn.Operator}
-		if err := s.consumeApprovalTx(ctx, tx, req.ApprovalID, actor, req.Tool, req.TargetID, req.ArgsHash); err != nil {
-			return ActionResult{}, err
-		}
-	}
 	raw, err := apply(ctx, tx)
 	if err != nil {
 		return ActionResult{}, err
 	}
-	now := time.Now().UTC().Format(time.RFC3339Nano)
-	auditTarget := req.Key
-	if req.TargetID != "" {
-		auditTarget = req.TargetID
+	if req.ApprovalID != "" {
+		var effectTarget string
+		e := tx.QueryRowContext(ctx,
+			"SELECT event_id FROM review_actions WHERE approval_id=?", req.ApprovalID,
+		).Scan(&effectTarget)
+		if e == nil && effectTarget != target {
+			return ActionResult{}, ErrForbidden
+		}
 	}
+	st := stamp(now)
 	if _, err := tx.ExecContext(ctx,
 		`INSERT INTO audit(request_id,actor_id,action,target_id,outcome,details_hash,created_at)
 		 VALUES(?,?,?,?,?,?,?)`,
-		newID(), req.ActorID, req.Tool, auditTarget, "allowed", req.ArgsHash, now,
+		newID(), req.ActorID, req.Tool, target, "allowed", req.ArgsHash, st,
 	); err != nil {
 		return ActionResult{}, err
 	}
 	if _, err := tx.ExecContext(ctx,
 		`INSERT INTO idempotency_keys(actor_id,key,tool_name,args_hash,state,result_json,created_at)
 		 VALUES(?,?,?,?, 'complete', ?, ?)`,
-		req.ActorID, req.Key, req.Tool, req.ArgsHash, string(raw), now,
+		req.ActorID, req.Key, req.Tool, req.ArgsHash, string(raw), st,
 	); err != nil {
 		if isConstraint(err) {
 			_ = tx.Rollback()
@@ -451,12 +544,4 @@ func (s *Store) ExecuteAction(
 		return ActionResult{}, err
 	}
 	return ActionResult{JSON: raw, Replayed: false}, nil
-}
-
-func newID() string {
-	raw := make([]byte, 16)
-	if _, err := readRand(raw); err != nil {
-		return "00000000000000000000000000000000"
-	}
-	return hexEncode(raw)
 }

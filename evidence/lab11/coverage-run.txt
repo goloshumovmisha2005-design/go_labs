@@ -1,0 +1,12 @@
+	example.org/auguard/cmd/artifact-demo		coverage: 0.0% of statements
+ok  	example.org/auguard/cmd/au-guard	0.014s	coverage: 67.5% of statements
+ok  	example.org/auguard/internal/authn	0.005s	coverage: 72.7% of statements
+ok  	example.org/auguard/internal/cli	0.007s	coverage: 43.5% of statements
+ok  	example.org/auguard/internal/config	0.004s	coverage: 100.0% of statements
+ok  	example.org/auguard/internal/events	0.007s	coverage: 100.0% of statements
+ok  	example.org/auguard/internal/httpapi	0.028s	coverage: 63.7% of statements
+ok  	example.org/auguard/internal/pipeline	0.004s	coverage: 74.5% of statements
+ok  	example.org/auguard/internal/policy	0.005s	coverage: 100.0% of statements
+ok  	example.org/auguard/internal/store	0.028s	coverage: 60.1% of statements
+ok  	example.org/auguard/internal/tools	0.112s	coverage: 84.7% of statements
+	example.org/auguard/scripts		coverage: 0.0% of statements

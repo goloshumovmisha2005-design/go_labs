@@ -180,10 +180,6 @@ func decodeJSON(raw []byte, dst any, max int64) error {
 }
 
 func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request, p authn.Principal) {
-	if !policy.CanIngest(p) {
-		writeError(w, http.StatusForbidden, "forbidden")
-		return
-	}
 	if s.deps.Store == nil {
 		writeError(w, http.StatusServiceUnavailable, "store unavailable")
 		return
@@ -203,6 +199,11 @@ func (s *Server) handleEvents(w http.ResponseWriter, r *http.Request, p authn.Pr
 		default:
 			writeError(w, http.StatusBadRequest, "invalid request body")
 		}
+		return
+	}
+	if !policy.CanIngest(p) {
+		s.auditDenial(r, p, "ingest", "", "role_denied")
+		writeError(w, http.StatusForbidden, "forbidden")
 		return
 	}
 	decision, err := s.ingestor.Ingest(r.Context(), event)
@@ -228,6 +229,7 @@ type pathArgs struct {
 
 func (s *Server) handleReadArtifact(w http.ResponseWriter, r *http.Request, p authn.Principal) {
 	if !policy.CanInvoke(p, policy.ReadArtifact) {
+		s.auditDenial(r, p, "read_artifact", "", "role_denied")
 		writeError(w, http.StatusForbidden, "forbidden")
 		return
 	}
@@ -259,6 +261,7 @@ func (s *Server) handleReadArtifact(w http.ResponseWriter, r *http.Request, p au
 
 func (s *Server) handleHashArtifact(w http.ResponseWriter, r *http.Request, p authn.Principal) {
 	if !policy.CanInvoke(p, policy.HashArtifact) {
+		s.auditDenial(r, p, "hash_artifact", "", "role_denied")
 		writeError(w, http.StatusForbidden, "forbidden")
 		return
 	}
@@ -309,6 +312,7 @@ func (s *Server) handleCreateApproval(w http.ResponseWriter, r *http.Request, p 
 		return
 	}
 	if !policy.CanRequestApproval(p, policy.MarkReviewed) {
+		s.auditDenial(r, p, "mark_reviewed", "", "role_denied")
 		writeError(w, http.StatusForbidden, "forbidden")
 		return
 	}
@@ -338,6 +342,7 @@ func (s *Server) handleCreateApproval(w http.ResponseWriter, r *http.Request, p 
 
 func (s *Server) handleConfirmApproval(w http.ResponseWriter, r *http.Request, p authn.Principal) {
 	if !policy.CanConfirm(p) {
+		s.auditDenial(r, p, "confirm", "", "role_denied")
 		writeError(w, http.StatusForbidden, "forbidden")
 		return
 	}
@@ -364,6 +369,7 @@ func (s *Server) handleConfirmApproval(w http.ResponseWriter, r *http.Request, p
 		return
 	}
 	if err := s.deps.Store.ConfirmApproval(r.Context(), id, p); err != nil {
+		s.auditDenial(r, p, "confirm", id, "approval_rejected")
 		writeError(w, storeStatus(err), "approval rejected")
 		return
 	}
@@ -377,6 +383,7 @@ type markReviewedArgs struct {
 
 func (s *Server) handleMarkReviewed(w http.ResponseWriter, r *http.Request, p authn.Principal) {
 	if p.Role != authn.Operator {
+		s.auditDenial(r, p, "mark_reviewed", "", "role_denied")
 		writeError(w, http.StatusForbidden, "forbidden")
 		return
 	}
@@ -399,15 +406,6 @@ func (s *Server) handleMarkReviewed(w http.ResponseWriter, r *http.Request, p au
 		writeError(w, http.StatusBadRequest, "invalid mark arguments")
 		return
 	}
-	exists, err := s.deps.Store.EventExists(r.Context(), markArgs.EventID)
-	if err != nil {
-		writeError(w, http.StatusInternalServerError, "storage failed")
-		return
-	}
-	if !exists {
-		writeError(w, http.StatusUnprocessableEntity, "event not found")
-		return
-	}
 	hash, err := tools.CanonicalMarkHash(markArgs)
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, "hash failed")
@@ -421,9 +419,40 @@ func (s *Server) handleMarkReviewed(w http.ResponseWriter, r *http.Request, p au
 		ActorID:    p.ActorID,
 		Key:        key,
 		Tool:       string(policy.MarkReviewed),
-		TargetID:   markArgs.EventID,
 		ArgsHash:   hash,
 		ApprovalID: args.ApprovalID,
+	}
+	if args.ApprovalID != "" {
+		a, err := s.deps.Store.GetApproval(r.Context(), args.ApprovalID)
+		if err != nil {
+			s.auditDenial(r, p, "mark_reviewed", args.ApprovalID, "approval_rejected")
+			writeError(w, storeStatus(err), "approval rejected")
+			return
+		}
+		if a.ActorID != p.ActorID || a.Tool != string(policy.MarkReviewed) || a.TargetID != markArgs.EventID || a.ArgsHash != hash {
+			s.auditDenial(r, p, "mark_reviewed", args.ApprovalID, "binding_denied")
+			writeError(w, http.StatusForbidden, "approval rejected")
+			return
+		}
+	}
+	if saved, replayed, err := s.deps.Store.IdempotencyLookup(r.Context(), p.ActorID, key, string(policy.MarkReviewed), hash); err != nil {
+		writeError(w, storeStatus(err), "approval rejected")
+		return
+	} else if replayed {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Idempotency-Replayed", "true")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(saved)
+		return
+	}
+	exists, err := s.deps.Store.EventExists(r.Context(), markArgs.EventID)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "storage failed")
+		return
+	}
+	if !exists {
+		writeError(w, http.StatusUnprocessableEntity, "event not found")
+		return
 	}
 	result, err := s.deps.Store.ExecuteAction(r.Context(), req, func(ctx context.Context, tx *sql.Tx) ([]byte, error) {
 		_, err := tx.ExecContext(ctx,
@@ -444,6 +473,7 @@ func (s *Server) handleMarkReviewed(w http.ResponseWriter, r *http.Request, p au
 		})
 	})
 	if err != nil {
+		s.auditDenial(r, p, "mark_reviewed", args.ApprovalID, "approval_rejected")
 		writeError(w, storeStatus(err), "approval rejected")
 		return
 	}
@@ -468,6 +498,16 @@ func storeStatus(err error) int {
 	default:
 		return http.StatusInternalServerError
 	}
+}
+
+// auditDenial фиксирует отказ отдельной транзакцией. Ошибка журнала не меняет
+// ответ клиенту, но и не скрывается: она попадает в stderr как категория.
+func (s *Server) auditDenial(r *http.Request, p authn.Principal, action, target, reason string) {
+	if s.deps.Store == nil {
+		return
+	}
+	_ = s.deps.Store.RecordDenial(r.Context(), RequestIDFromContext(r.Context()),
+		p.ActorID, action, target, reason)
 }
 
 func withRequestID(next http.Handler) http.Handler {

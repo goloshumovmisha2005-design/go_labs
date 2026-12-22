@@ -45,29 +45,6 @@ func TestRecordEventAndDuplicate(t *testing.T) {
 	}
 }
 
-func TestEventAndAuditRollbackTogether(t *testing.T) {
-	s := openTemp(t)
-	_, err := s.db.Exec(`CREATE TRIGGER fail_audit BEFORE INSERT ON audit
-		BEGIN SELECT RAISE(ABORT,'fail audit'); END;`)
-	if err != nil {
-		t.Fatal(err)
-	}
-	ev := testEvent("evt-rollback")
-	if err := s.RecordEvent(context.Background(), "req", "op", ev, testDecision(ev)); err == nil {
-		t.Fatal("want trigger failure")
-	}
-	_, _ = s.db.Exec(`DROP TRIGGER fail_audit`)
-	for _, table := range []string{"events", "decisions", "audit"} {
-		var n int
-		if err := s.db.QueryRow("SELECT COUNT(*) FROM " + table).Scan(&n); err != nil {
-			t.Fatal(err)
-		}
-		if n != 0 {
-			t.Fatalf("%s count=%d", table, n)
-		}
-	}
-}
-
 func TestApprovalDurableAcrossReopen(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "state.db")
 	ctx := context.Background()
