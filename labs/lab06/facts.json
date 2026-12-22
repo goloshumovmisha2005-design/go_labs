@@ -1,0 +1,29 @@
+{
+  "facts": {
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release; echo \"$PRETTY_NAME\""
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr06.fifo_ms": {
+      "value": "0",
+      "status": "measured",
+      "cmd": "go test ./internal/tools -run TestReadFIFODoesNotHang -v (0.00s, ErrNotRegular без зависания)"
+    },
+    "lr06.report_mode": {
+      "value": "0600",
+      "status": "measured",
+      "cmd": "go test ./internal/tools -run TestWriteReportParsesAndHasMode0600 -v (stat фактического режима)"
+    },
+    "lr06.commit": {
+      "value": "34fcbbddb41ba859c4fac1b189656a83a40180b1",
+      "status": "measured",
+      "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+    }
+  }
+}

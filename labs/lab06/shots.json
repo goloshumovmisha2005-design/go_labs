@@ -1,0 +1,29 @@
+[
+  {
+    "name": "01-size-boundary",
+    "ok": true,
+    "rc": 0,
+    "size": 224907,
+    "sha256": "b69b7259d1517c65",
+    "why": "—",
+    "remote": "/home/user/orch/shots/01-size-boundary.png"
+  },
+  {
+    "name": "02-escape-fifo",
+    "ok": false,
+    "rc": 0,
+    "size": 224907,
+    "sha256": "b69b7259d1517c65",
+    "why": "—; дубль кадра 01-size-boundary",
+    "remote": "/home/user/orch/shots/02-escape-fifo.png"
+  },
+  {
+    "name": "03-report-mode",
+    "ok": true,
+    "rc": 0,
+    "size": 225143,
+    "sha256": "ccd4579f32c3899f",
+    "why": "—",
+    "remote": "/home/user/orch/shots/03-report-mode.png"
+  }
+]
