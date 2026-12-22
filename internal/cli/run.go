@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net"
+	"net/http"
 	"os"
 	"strconv"
 	"strings"
@@ -13,17 +15,35 @@ import (
 
 	"example.org/auguard/internal/config"
 	"example.org/auguard/internal/events"
+	"example.org/auguard/internal/httpapi"
 	"example.org/auguard/internal/pipeline"
 )
 
 func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer) int {
-	if len(args) == 0 || args[0] != "ingest" {
-		fmt.Fprintln(errOut, "usage: au-guard ingest [--input -|FILE] [--workers N] [--queue N] [--max-events N] [--timeout D] [--hash-timeout D]")
+	if len(args) == 0 {
+		usage(errOut)
 		return 2
 	}
+	switch args[0] {
+	case "ingest":
+		return runIngest(ctx, args[1:], in, out, errOut)
+	case "serve":
+		return runServe(ctx, args[1:], errOut)
+	default:
+		usage(errOut)
+		return 2
+	}
+}
+
+func usage(errOut io.Writer) {
+	fmt.Fprintln(errOut, "usage: au-guard ingest [--input -|FILE] [--workers N] [--queue N] [--max-events N] [--timeout D] [--hash-timeout D]")
+	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT]")
+}
+
+func runIngest(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer) int {
 	cfg := config.Default()
 	input := "-"
-	for i := 1; i < len(args); i++ {
+	for i := 0; i < len(args); i++ {
 		arg := args[i]
 		switch arg {
 		case "--input", "--workers", "--queue", "--max-events", "--timeout", "--hash-timeout":
@@ -104,6 +124,81 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 		stats.Read, stats.Succeeded, stats.Rejected, stats.Failed)
 	if err != nil {
 		return classify(runCtx, err, errOut, "process")
+	}
+	return 0
+}
+
+type ruleIngestor struct{}
+
+func (ruleIngestor) Ingest(
+	ctx context.Context, e events.Event,
+) (events.Decision, error) {
+	return pipeline.RuleHandler{}.Handle(ctx, e)
+}
+
+type readyTrue struct{}
+
+func (readyTrue) Ready() bool { return true }
+
+func runServe(ctx context.Context, args []string, errOut io.Writer) int {
+	addr := "127.0.0.1:8080"
+	for i := 0; i < len(args); i++ {
+		if args[i] != "--addr" {
+			fmt.Fprintf(errOut, "unknown flag %s\n", args[i])
+			return 2
+		}
+		if i+1 >= len(args) {
+			fmt.Fprintln(errOut, "missing value for --addr")
+			return 2
+		}
+		i++
+		addr = args[i]
+	}
+	host, _, err := net.SplitHostPort(addr)
+	if err != nil || host != "127.0.0.1" {
+		fmt.Fprintln(errOut, "serve addr must be 127.0.0.1:PORT")
+		return 2
+	}
+	cfg := config.Default()
+	if err := cfg.Validate(); err != nil {
+		fmt.Fprintln(errOut, "invalid config")
+		return 2
+	}
+
+	server := httpapi.NewServer(ruleIngestor{}, readyTrue{})
+	httpServer := &http.Server{
+		Addr:              addr,
+		Handler:           server.Handler(),
+		ReadTimeout:       2 * time.Second,
+		ReadHeaderTimeout: 5 * time.Second,
+		WriteTimeout:      5 * time.Second,
+		IdleTimeout:       30 * time.Second,
+		MaxHeaderBytes:    httpapi.MaxHeaderBytes,
+		BaseContext: func(_ net.Listener) context.Context {
+			return ctx
+		},
+	}
+
+	errCh := make(chan error, 1)
+	go func() {
+		errCh <- httpServer.ListenAndServe()
+	}()
+
+	select {
+	case err := <-errCh:
+		if errors.Is(err, http.ErrServerClosed) {
+			return 0
+		}
+		fmt.Fprintln(errOut, "serve failed")
+		return 4
+	case <-ctx.Done():
+	}
+
+	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	if err := httpServer.Shutdown(shutdownCtx); err != nil {
+		fmt.Fprintln(errOut, "shutdown failed")
+		return 4
 	}
 	return 0
 }

@@ -1,0 +1,14 @@
+=== RUN   TestServerLiveCodes
+healthz=200
+readyz=200
+post_valid=200
+post_unknown_field=400
+post_broken_json=400
+post_validation=422
+post_too_large=413
+method_not_allowed=405
+not_found=404
+not_ready=503
+--- PASS: TestServerLiveCodes (0.00s)
+PASS
+ok  	example.org/auguard/internal/httpapi	0.006s
