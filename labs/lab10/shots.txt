@@ -1,0 +1,5 @@
+# имя|ожидаемый_rc|команда
+01-dependency|0|cd /home/user/go-course/au_guard && go env CGO_ENABLED && go list -m github.com/mattn/go-sqlite3 && grep go-sqlite3 go.mod
+02-sql-payload|0|cd /home/user/go-course/au_guard && go test ./internal/store -run TestRecordEventAndDuplicate -v -count=1 2>&1 | tail -24
+03-restart|0|cd /home/user/go-course/au_guard && go test ./internal/store -run 'TestApprovalDurableAcrossReopen|TestIdempotencyReplayAndConflict' -v -count=1 2>&1 | tail -24
+04-rollback-race|0|cd /home/user/go-course/au_guard && go test ./internal/store -run 'TestEventAndAuditRollbackTogether|TestConcurrentIdempotencyOneEffect' -v -count=1 2>&1 | tail -24

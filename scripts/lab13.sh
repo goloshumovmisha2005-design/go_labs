@@ -374,10 +374,8 @@ chmod +x scripts/lab13-experiments.sh
 gofmt -w internal cmd
 go mod vendor
 bash scripts/tools.sh
-bash scripts/gate.sh
-bash scripts/release.sh 0.13.0
-bash scripts/lab13-experiments.sh
-bash scripts/install-unit.sh
+git add -A
+git commit -m "lab13: add supply chain gates and ALT release"
 
 mkdir -p evidence/lab13
 bash scripts/gate.sh > evidence/lab13/gate.txt 2>&1
@@ -388,8 +386,11 @@ cp dist/au-guard-0.13.0/packages.txt evidence/lab13/packages.txt
 go list -m all > evidence/lab13/modules.txt
 cat evidence/lab13/version.json
 
+bash scripts/lab13-experiments.sh
+bash scripts/install-unit.sh
+
 git add -A
-git commit -m "lab13: add supply chain gates and ALT release"
+git commit -m "lab13: record execution evidence and report facts"
 git tag lab13
 if [ -n "${REMOTE_URL:-}" ]; then
   git remote remove origin 2>/dev/null || true

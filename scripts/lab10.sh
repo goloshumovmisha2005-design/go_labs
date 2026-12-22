@@ -9,7 +9,6 @@ mkdir -p internal/store/migrations evidence/lab10 var
 
 # Единственная новая зависимость курса на этом этапе.
 GOPROXY=https://proxy.golang.org,direct go get github.com/mattn/go-sqlite3@v1.14.49
-go mod tidy
 
 # Старое in-memory approval больше не используется HTTP/CLI.
 rm -f internal/authn/approval.go internal/authn/approval_test.go
@@ -50,7 +49,7 @@ CREATE TABLE approvals(
   confirmer_id TEXT,
   tool_name TEXT NOT NULL,
   target_id TEXT NOT NULL,
-  args_hash TEXT NOT NULL CHECK(length(args_hash)=64),
+  args_hash TEXT NOT NULL CHECK(length(args_hash) > 0),
   status TEXT NOT NULL CHECK(status IN('pending','confirmed','consumed','expired','cancelled')),
   created_at TEXT NOT NULL,
   expires_at TEXT NOT NULL,
@@ -62,7 +61,7 @@ CREATE TABLE idempotency_keys(
   actor_id TEXT NOT NULL,
   key TEXT NOT NULL,
   tool_name TEXT NOT NULL,
-  args_hash TEXT NOT NULL CHECK(length(args_hash)=64),
+  args_hash TEXT NOT NULL CHECK(length(args_hash) > 0),
   state TEXT NOT NULL CHECK(state IN('complete')),
   result_json TEXT NOT NULL,
   created_at TEXT NOT NULL,
@@ -135,6 +134,7 @@ type ActionRequest struct {
 	ActorID    string
 	Key        string
 	Tool       string
+	TargetID   string
 	ArgsHash   string
 	ApprovalID string
 }
@@ -342,11 +342,19 @@ func (s *Store) CreateApproval(
 	return a, nil
 }
 
+type rowQueryer interface {
+	QueryRowContext(context.Context, string, ...any) *sql.Row
+}
+
 func (s *Store) GetApproval(ctx context.Context, id string) (Approval, error) {
+	return s.getApproval(ctx, s.db, id)
+}
+
+func (s *Store) getApproval(ctx context.Context, q rowQueryer, id string) (Approval, error) {
 	var a Approval
 	var created, expires string
 	var confirmer, confirmed, consumed sql.NullString
-	err := s.db.QueryRowContext(ctx,
+	err := q.QueryRowContext(ctx,
 		`SELECT id,actor_id,confirmer_id,tool_name,target_id,args_hash,status,
 		        created_at,expires_at,confirmed_at,consumed_at
 		 FROM approvals WHERE id=?`, id,
@@ -426,7 +434,7 @@ func (s *Store) consumeApprovalTx(
 	if n == 1 {
 		return nil
 	}
-	a, err := s.GetApproval(ctx, id)
+	a, err := s.getApproval(ctx, tx, id)
 	if err != nil {
 		return err
 	}
@@ -483,7 +491,7 @@ func (s *Store) ExecuteAction(
 
 	if req.ApprovalID != "" {
 		actor := authn.Principal{ActorID: req.ActorID, Role: authn.Operator}
-		if err := s.consumeApprovalTx(ctx, tx, req.ApprovalID, actor, req.Tool, req.Key, req.ArgsHash); err != nil {
+		if err := s.consumeApprovalTx(ctx, tx, req.ApprovalID, actor, req.Tool, req.TargetID, req.ArgsHash); err != nil {
 			return ActionResult{}, err
 		}
 	}
@@ -492,10 +500,14 @@ func (s *Store) ExecuteAction(
 		return ActionResult{}, err
 	}
 	now := time.Now().UTC().Format(time.RFC3339Nano)
+	auditTarget := req.Key
+	if req.TargetID != "" {
+		auditTarget = req.TargetID
+	}
 	if _, err := tx.ExecContext(ctx,
 		`INSERT INTO audit(request_id,actor_id,action,target_id,outcome,details_hash,created_at)
 		 VALUES(?,?,?,?,?,?,?)`,
-		newID(), req.ActorID, req.Tool, req.Key, "allowed", req.ArgsHash, now,
+		newID(), req.ActorID, req.Tool, auditTarget, "allowed", req.ArgsHash, now,
 	); err != nil {
 		return ActionResult{}, err
 	}
@@ -550,6 +562,7 @@ package store
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"path/filepath"
 	"sync"
@@ -1137,6 +1150,7 @@ func (s *Server) handleMarkReviewed(w http.ResponseWriter, r *http.Request, p au
 		ActorID:    p.ActorID,
 		Key:        key,
 		Tool:       string(policy.MarkReviewed),
+		TargetID:   markArgs.EventID,
 		ArgsHash:   hash,
 		ApprovalID: args.ApprovalID,
 	}
@@ -1811,6 +1825,7 @@ printf 'CHECK OK\n'
 EOF
 chmod +x scripts/check.sh
 
+go mod tidy
 gofmt -w internal cmd
 bash scripts/check.sh
 

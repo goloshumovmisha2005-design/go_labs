@@ -1,6 +1,8 @@
 #!/bin/bash
 # Канал B: набор команд в графический терминал + scrot.
-# Префикс "true; " обходит баг старого xdotool: первый "/" в строке портится в "|".
+# Команда пишется в ~/orch/cmd.sh через SSH (без набора), в терминал набирается
+# только короткая "bash /home/user/orch/cmd.sh" — старый xdotool портит символы
+# в длинных строках (первый "/" -> "|", ";" -> "$").
 set -u
 MAN=${1:?manifest}
 export DISPLAY=:1
@@ -23,8 +25,9 @@ while IFS='|' read -r name want cmd; do
   scrot /tmp/orch_base.png 2>/dev/null
   BASE=$(sha256sum /tmp/orch_base.png 2>/dev/null | cut -c1-12)
   rm -f /tmp/orch_done /tmp/orch_rc
+  printf '%s\n' "$cmd" > "$HOME/orch/cmd.sh"
   xdotool windowactivate --sync "$W"
-  xdotool type --clearmodifiers --delay 20 -- "true; $cmd"
+  xdotool type --clearmodifiers --delay 20 -- 'bash /home/user/orch/cmd.sh'
   xdotool key Return
   END=$((SECONDS+900))
   while [ ! -f /tmp/orch_done ]; do

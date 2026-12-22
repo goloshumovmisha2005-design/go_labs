@@ -10,9 +10,6 @@ mkdir -p internal/providers/replay internal/providers/openaicompatible \
 # --- Новая зависимость (один явный шаг, затем офлайн) ---
 GOPROXY=https://proxy.golang.org,direct GOFLAGS= \
   go get github.com/google/jsonschema-go@v0.4.3
-go mod tidy
-go mod vendor
-go mod verify
 go list -m github.com/google/jsonschema-go > evidence/lab14/jsonschema-go-version.txt
 
 cat > internal/providers/model.go <<'EOF'
@@ -1252,6 +1249,9 @@ if "-mod=vendor" not in s:
 print("check.sh vendor flag ensured")
 PY
 
+go mod tidy
+go mod vendor
+go mod verify
 gofmt -w internal/providers
 bash scripts/check.sh
 

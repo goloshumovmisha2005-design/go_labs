@@ -1,0 +1,43 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.019s
+ok  	example.org/auguard/internal/authn	0.004s
+ok  	example.org/auguard/internal/cli	0.007s
+ok  	example.org/auguard/internal/config	0.002s
+ok  	example.org/auguard/internal/events	0.009s
+ok  	example.org/auguard/internal/httpapi	0.014s
+ok  	example.org/auguard/internal/pipeline	0.003s
+ok  	example.org/auguard/internal/policy	0.003s
+ok  	example.org/auguard/internal/store	0.008s
+ok  	example.org/auguard/internal/tools	0.111s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.030s
+ok  	example.org/auguard/internal/authn	1.010s
+ok  	example.org/auguard/internal/cli	1.023s
+ok  	example.org/auguard/internal/config	1.007s
+ok  	example.org/auguard/internal/events	1.011s
+ok  	example.org/auguard/internal/httpapi	1.061s
+ok  	example.org/auguard/internal/pipeline	1.018s
+ok  	example.org/auguard/internal/policy	1.007s
+ok  	example.org/auguard/internal/store	1.023s
+ok  	example.org/auguard/internal/tools	1.130s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+[main 831f429] lab10: add SQLite transactions and durable audit
+ 18 files changed, 936 insertions(+), 511 deletions(-)
+ create mode 100644 evidence/lab10/check.txt
+ create mode 100644 evidence/lab10/http-live.txt
+ create mode 100644 evidence/lab10/sqlite-version.txt
+ create mode 100644 evidence/lab10/store-tests.txt
+ create mode 100644 go.sum
+ delete mode 100644 internal/authn/approval.go
+ delete mode 100644 internal/authn/approval_test.go
+ create mode 100644 internal/store/migrations/001_core.sql
+ create mode 100644 internal/store/migrations/002_controls.sql
+ create mode 100644 internal/store/rand.go
+ create mode 100644 internal/store/store.go
+ create mode 100644 internal/store/store_test.go
+ЛР10 готова: тег lab10
