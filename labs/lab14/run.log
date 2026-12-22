@@ -1,0 +1,58 @@
+check.sh vendor flag ensured
+all modules verified
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.024s
+ok  	example.org/auguard/internal/authn	0.007s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.010s
+ok  	example.org/auguard/internal/config	0.004s
+ok  	example.org/auguard/internal/events	0.005s
+ok  	example.org/auguard/internal/httpapi	0.089s
+ok  	example.org/auguard/internal/observe	0.010s
+ok  	example.org/auguard/internal/pipeline	0.007s
+ok  	example.org/auguard/internal/policy	0.009s
+ok  	example.org/auguard/internal/providers	0.004s
+ok  	example.org/auguard/internal/providers/openaicompatible	0.334s
+ok  	example.org/auguard/internal/providers/replay	0.004s
+ok  	example.org/auguard/internal/store	0.046s
+ok  	example.org/auguard/internal/tools	0.128s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.053s
+ok  	example.org/auguard/internal/authn	1.029s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.036s
+ok  	example.org/auguard/internal/config	1.013s
+ok  	example.org/auguard/internal/events	1.018s
+ok  	example.org/auguard/internal/httpapi	1.426s
+ok  	example.org/auguard/internal/observe	1.017s
+ok  	example.org/auguard/internal/pipeline	1.032s
+ok  	example.org/auguard/internal/policy	1.024s
+ok  	example.org/auguard/internal/providers	1.019s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.380s
+ok  	example.org/auguard/internal/providers/replay	1.016s
+ok  	example.org/auguard/internal/store	1.084s
+ok  	example.org/auguard/internal/tools	1.157s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+github.com/google/jsonschema-go v0.4.3
+[main c12e4e9] lab14: add provider adapters
+ 15 files changed, 1338 insertions(+), 1 deletion(-)
+ create mode 100644 evidence/lab14/check.txt
+ create mode 100644 evidence/lab14/fixtures.txt
+ create mode 100644 evidence/lab14/jsonschema-go-version.txt
+ create mode 100644 evidence/lab14/provider-tests.txt
+ create mode 100644 evidence/lab14/race.txt
+ create mode 100644 internal/providers/model.go
+ create mode 100644 internal/providers/model_test.go
+ create mode 100644 internal/providers/openaicompatible/client.go
+ create mode 100644 internal/providers/openaicompatible/client_test.go
+ create mode 100644 internal/providers/openaicompatible/wire.go
+ create mode 100644 internal/providers/openaicompatible/wire_test.go
+ create mode 100644 internal/providers/replay/replay.go
+ create mode 100644 internal/providers/replay/replay_test.go
+ create mode 100644 testdata/model-responses/lab14.jsonl
+ЛР14 готова: тег lab14

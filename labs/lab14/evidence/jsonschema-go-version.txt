@@ -1,0 +1,1 @@
+github.com/google/jsonschema-go v0.4.3

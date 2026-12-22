@@ -1,0 +1,94 @@
+=== RUN   TestValidateFinal
+--- PASS: TestValidateFinal (0.00s)
+=== RUN   TestValidateRefusal
+--- PASS: TestValidateRefusal (0.00s)
+=== RUN   TestValidateToolCall
+--- PASS: TestValidateToolCall (0.00s)
+=== RUN   TestValidateRejectsUnknownKind
+--- PASS: TestValidateRejectsUnknownKind (0.00s)
+=== RUN   TestValidateRejectsFinalWithToolCall
+--- PASS: TestValidateRejectsFinalWithToolCall (0.00s)
+=== RUN   TestValidateRejectsToolCallWithoutCall
+--- PASS: TestValidateRejectsToolCallWithoutCall (0.00s)
+=== RUN   TestValidateRejectsEmptyIDOrName
+--- PASS: TestValidateRejectsEmptyIDOrName (0.00s)
+=== RUN   TestValidateRejectsNonObjectArguments
+--- PASS: TestValidateRejectsNonObjectArguments (0.00s)
+=== RUN   TestValidateRejectsOversizedText
+--- PASS: TestValidateRejectsOversizedText (0.00s)
+=== RUN   TestValidateBoundaryText
+--- PASS: TestValidateBoundaryText (0.00s)
+=== RUN   TestValidateRejectsOversizedArguments
+--- PASS: TestValidateRejectsOversizedArguments (0.00s)
+PASS
+ok  	example.org/auguard/internal/providers	0.003s
+=== RUN   TestToWireRequestMapsMessagesAndTools
+--- PASS: TestToWireRequestMapsMessagesAndTools (0.00s)
+=== RUN   TestFromWireResponseFinal
+--- PASS: TestFromWireResponseFinal (0.00s)
+=== RUN   TestFromWireResponseToolCall
+--- PASS: TestFromWireResponseToolCall (0.00s)
+=== RUN   TestFromWireResponseRefusal
+--- PASS: TestFromWireResponseRefusal (0.00s)
+=== RUN   TestFromWireResponseRejectsEmptyChoices
+--- PASS: TestFromWireResponseRejectsEmptyChoices (0.00s)
+=== RUN   TestFromWireResponseRejectsMultipleChoices
+--- PASS: TestFromWireResponseRejectsMultipleChoices (0.00s)
+=== RUN   TestFromWireResponseRejectsMultipleToolCalls
+--- PASS: TestFromWireResponseRejectsMultipleToolCalls (0.00s)
+=== RUN   TestFromWireResponseRejectsRefusalWithToolCall
+--- PASS: TestFromWireResponseRejectsRefusalWithToolCall (0.00s)
+=== RUN   TestFromWireResponseRejectsUnknownFinishReason
+--- PASS: TestFromWireResponseRejectsUnknownFinishReason (0.00s)
+=== RUN   TestFromWireResponseRejectsBadToolType
+--- PASS: TestFromWireResponseRejectsBadToolType (0.00s)
+=== RUN   TestDecodeWireResponseRejectsTrailing
+--- PASS: TestDecodeWireResponseRejectsTrailing (0.00s)
+=== RUN   TestDecodeWireResponseRejectsUnknownField
+--- PASS: TestDecodeWireResponseRejectsUnknownField (0.00s)
+=== RUN   TestClientFinalResponse
+--- PASS: TestClientFinalResponse (0.00s)
+=== RUN   TestClientSendsAuthorizationHeaderNotURL
+--- PASS: TestClientSendsAuthorizationHeaderNotURL (0.00s)
+=== RUN   TestClientRetriesOn503ThenSucceeds
+--- PASS: TestClientRetriesOn503ThenSucceeds (0.00s)
+=== RUN   TestClientMaxTwoAttemptsOnPersistent503
+--- PASS: TestClientMaxTwoAttemptsOnPersistent503 (0.00s)
+=== RUN   TestClientNoRetryOn400
+--- PASS: TestClientNoRetryOn400 (0.00s)
+=== RUN   TestClientNoRetryOn401
+--- PASS: TestClientNoRetryOn401 (0.00s)
+=== RUN   TestClientMalformedBodySingleAttempt
+--- PASS: TestClientMalformedBodySingleAttempt (0.00s)
+=== RUN   TestClientBodyTooLarge
+--- PASS: TestClientBodyTooLarge (0.00s)
+=== RUN   TestClientTimeout
+--- PASS: TestClientTimeout (0.30s)
+=== RUN   TestClientNoRedirect
+--- PASS: TestClientNoRedirect (0.00s)
+=== RUN   TestClientDoesNotLeakKeyInError
+--- PASS: TestClientDoesNotLeakKeyInError (0.00s)
+=== RUN   TestNewClientRejectsHTTPInProduction
+--- PASS: TestNewClientRejectsHTTPInProduction (0.00s)
+=== RUN   TestNewClientRejectsUnknownHost
+--- PASS: TestNewClientRejectsUnknownHost (0.00s)
+PASS
+ok  	example.org/auguard/internal/providers/openaicompatible	0.329s
+=== RUN   TestLoadCasesValid
+--- PASS: TestLoadCasesValid (0.00s)
+=== RUN   TestLoadCasesRejectsUnknownField
+--- PASS: TestLoadCasesRejectsUnknownField (0.00s)
+=== RUN   TestLoadCasesRejectsDuplicate
+--- PASS: TestLoadCasesRejectsDuplicate (0.00s)
+=== RUN   TestReplayReturnsInOrder
+--- PASS: TestReplayReturnsInOrder (0.00s)
+=== RUN   TestReplayDeterministic
+--- PASS: TestReplayDeterministic (0.00s)
+=== RUN   TestReplayCancelledContext
+--- PASS: TestReplayCancelledContext (0.00s)
+=== RUN   TestReplayIgnoresAPIKeyEnv
+--- PASS: TestReplayIgnoresAPIKeyEnv (0.00s)
+=== RUN   TestReplayEmptyQueue
+--- PASS: TestReplayEmptyQueue (0.00s)
+PASS
+ok  	example.org/auguard/internal/providers/replay	0.003s

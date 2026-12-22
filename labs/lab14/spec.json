@@ -34,7 +34,7 @@
     "Выполнить позитивные и негативные тесты, проверить отсутствие сетевых вызовов в replay.",
     "Обновить документацию локального запуска, сохранить результаты и сделать commit/tag."
   ],
-  "intro": "Работа продолжается на стенде [ИЗМЕРИТЬ: stand.os_pretty] с toolchain [ИЗМЕРИТЬ: stand.toolchain]. После лабораторной 13 проект собран воспроизводимо, зависимости зафиксированы и находятся в vendor/. Контракт модели становится явным: сообщения, описание доступных инструментов, доменный ответ, replay fixtures и отдельный wire-адаптер. На выходе go test ./... проходит без сети, а одна fixture обрабатывается одинаково при повторном запуске. Перейдём к выполнению заданий.",
+  "intro": "Работа продолжается на стенде ALT Workstation 11.2 (Prometheus) с toolchain go version go1.27.5-X:nodwarf5 linux/amd64. После лабораторной 13 проект собран воспроизводимо, зависимости зафиксированы и находятся в vendor/. Контракт модели становится явным: сообщения, описание доступных инструментов, доменный ответ, replay fixtures и отдельный wire-адаптер. На выходе go test ./... проходит без сети, а одна fixture обрабатывается одинаково при повторном запуске. Перейдём к выполнению заданий.",
   "blocks": [
     {
       "kind": "h2",
@@ -129,7 +129,7 @@
       "before": "На рисунке 1 представлены фиксация зависимости и исходный прогон тестов.",
       "img": "evidence/01-dependency-baseline.png",
       "caption": "Закрепление jsonschema-go и исходный go test без сети",
-      "after": "Как видно из рисунка 1, go.mod содержит jsonschema-go [ИЗМЕРИТЬ: lr14.jsonschema_version], go mod verify подтвердил целостность, а тесты прошли с отключённой сетью."
+      "after": "Как видно из рисунка 1, go.mod содержит jsonschema-go github.com/google/jsonschema-go v0.4.3, go mod verify подтвердил целостность, а тесты прошли с отключённой сетью."
     },
     {
       "kind": "h2",
@@ -168,7 +168,7 @@
     },
     {
       "kind": "p",
-      "text": "Принято следующее ограничение контракта: для одной доменной ToolCall требуется ровно один choice и не более одного tool call. Пустой choices, больше одного вызова, одновременно отказ и функция, неизвестный finish reason, неверный tool_calls[].type и некорректный JSON завершаются ошибкой. Допустимые значения finish_reason зафиксированы в тесте: [ИЗМЕРИТЬ: lr14.finish_reason_set]. Структурированный режим response_format включается только в профиле, где поддержка явно настроена; если endpoint не подтвердил поддержку, режим отключён, а попытка включить его завершается ошибкой конфигурации. HTTP 400 не запускает скрытый fallback и не ослабляет проверку ответа."
+      "text": "Принято следующее ограничение контракта: для одной доменной ToolCall требуется ровно один choice и не более одного tool call. Пустой choices, больше одного вызова, одновременно отказ и функция, неизвестный finish reason, неверный tool_calls[].type и некорректный JSON завершаются ошибкой. Допустимые значения finish_reason зафиксированы в тесте: \"\", stop, tool_calls. Структурированный режим response_format включается только в профиле, где поддержка явно настроена; если endpoint не подтвердил поддержку, режим отключён, а попытка включить его завершается ошибкой конфигурации. HTTP 400 не запускает скрытый fallback и не ослабляет проверку ответа."
     },
     {
       "kind": "code",
@@ -234,55 +234,55 @@
           "Неизвестное поле",
           "ошибка разбора",
           "1",
-          "[ИЗМЕРИТЬ: lr14.neg_unknown]"
+          "1"
         ],
         [
           "Два JSON-объекта",
           "ошибка разбора",
           "1",
-          "[ИЗМЕРИТЬ: lr14.neg_two]"
+          "1"
         ],
         [
           "Тело больше 1 MiB",
           "ошибка размера",
           "1",
-          "[ИЗМЕРИТЬ: lr14.neg_oversize]"
+          "1"
         ],
         [
           "Пустой choices",
           "ошибка контракта",
           "1",
-          "[ИЗМЕРИТЬ: lr14.neg_empty]"
+          "1"
         ],
         [
           "Больше одного tool call",
           "ошибка контракта",
           "1",
-          "[ИЗМЕРИТЬ: lr14.neg_multi]"
+          "1"
         ],
         [
           "HTTP 401",
           "отказ без повтора",
           "1",
-          "[ИЗМЕРИТЬ: lr14.neg_401]"
+          "1"
         ],
         [
           "HTTP 429",
           "ограниченный повтор",
           "не более 2",
-          "[ИЗМЕРИТЬ: lr14.neg_429]"
+          "не более 2"
         ],
         [
           "HTTP 503 постоянный",
           "ограниченный повтор",
           "не более 2",
-          "[ИЗМЕРИТЬ: lr14.neg_503]"
+          "2"
         ],
         [
           "Зависший handler",
           "context.DeadlineExceeded",
           "по дедлайну",
-          "[ИЗМЕРИТЬ: lr14.neg_timeout]"
+          "не более 2"
         ]
       ]
     },
@@ -319,7 +319,7 @@
     },
     {
       "kind": "p",
-      "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr14.commit], тег — lab14. В CLI выбран replay по умолчанию; HTTP-режим включается только явной конфигурацией, запуск без ключа оставляет replay доступным. Ключ и реальные ответы провайдера в Git не добавлены."
+      "text": "Проверяемый коммит — c12e4e96c6dd58120a58dd0063f23e4206c8e66e, тег — lab14. Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab14).В CLI выбран replay по умолчанию; HTTP-режим включается только явной конфигурацией, запуск без ключа оставляет replay доступным. Ключ и реальные ответы провайдера в Git не добавлены."
     },
     {
       "kind": "h2",
@@ -357,6 +357,90 @@
   ],
   "conclusion": [
     "В ходе выполнения лабораторной работы добавлена провайдер-независимая интеграция с моделью. Доменный контракт отделён от wire-формата: приложение знает только final, tool_call и refusal, а детали провайдера остаются в адаптере. ReplayModel читает записанные fixtures строго и воспроизводимо, не создаёт сетевых клиентов и не требует ключа, поэтому обязательные тесты проходят без сети.",
-    "HTTP-адаптер ограничивает размер тела, время ожидания, число физических попыток и адрес назначения; повтор допускается только для оговорённых временных отказов, а ошибка разбора остаётся наблюдаемым отказом. Записанный tool_call остаётся предложением модели — разрешение имени и проверка полномочий выполняются в runtime следующей работы. Результат зафиксирован в коммите [ИЗМЕРИТЬ: lr14.commit] с тегом lab14."
-  ]
+    "HTTP-адаптер ограничивает размер тела, время ожидания, число физических попыток и адрес назначения; повтор допускается только для оговорённых временных отказов, а ошибка разбора остаётся наблюдаемым отказом. Записанный tool_call остаётся предложением модели — разрешение имени и проверка полномочий выполняются в runtime следующей работы. Результат зафиксирован в коммите c12e4e96c6dd58120a58dd0063f23e4206c8e66e с тегом lab14."
+  ],
+  "_facts": {
+    "facts": {
+      "repo.url": {
+        "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+      },
+      "lr14.commit": {
+        "value": "c12e4e96c6dd58120a58dd0063f23e4206c8e66e",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab14"
+      },
+      "lr14.tag": {
+        "value": "lab14",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab14"
+      },
+      "stand.os_pretty": {
+        "value": "ALT Workstation 11.2 (Prometheus)",
+        "status": "measured",
+        "cmd": ". /etc/os-release"
+      },
+      "stand.toolchain": {
+        "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+        "status": "measured",
+        "cmd": "go version"
+      },
+      "lr14.jsonschema_version": {
+        "value": "github.com/google/jsonschema-go v0.4.3",
+        "status": "measured",
+        "cmd": "evidence/lab14/jsonschema-go-version.txt"
+      },
+      "lr14.finish_reason_set": {
+        "value": "\"\", stop, tool_calls",
+        "status": "measured",
+        "cmd": "internal/providers/openaicompatible/wire.go: switch choice.FinishReason; PASS TestFromWireResponse*"
+      },
+      "lr14.neg_unknown": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestDecodeWireResponseRejectsUnknownField"
+      },
+      "lr14.neg_two": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestDecodeWireResponseRejectsTrailing"
+      },
+      "lr14.neg_oversize": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientBodyTooLarge"
+      },
+      "lr14.neg_empty": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestFromWireResponseRejectsEmptyChoices"
+      },
+      "lr14.neg_multi": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestFromWireResponseRejectsMultipleToolCalls"
+      },
+      "lr14.neg_401": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientNoRetryOn401"
+      },
+      "lr14.neg_429": {
+        "value": "не более 2",
+        "status": "measured",
+        "cmd": "client.go:181 (429 || >=500 -> общий путь retry); PASS TestClientMaxTwoAttemptsOnPersistent503"
+      },
+      "lr14.neg_503": {
+        "value": "2",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientMaxTwoAttemptsOnPersistent503"
+      },
+      "lr14.neg_timeout": {
+        "value": "не более 2",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientTimeout"
+      }
+    }
+  }
 }

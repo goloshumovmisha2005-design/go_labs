@@ -1,0 +1,84 @@
+{
+  "facts": {
+    "repo.url": {
+      "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+    },
+    "lr14.commit": {
+      "value": "c12e4e96c6dd58120a58dd0063f23e4206c8e66e",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab14"
+    },
+    "lr14.tag": {
+      "value": "lab14",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab14"
+    },
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release"
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr14.jsonschema_version": {
+      "value": "github.com/google/jsonschema-go v0.4.3",
+      "status": "measured",
+      "cmd": "evidence/lab14/jsonschema-go-version.txt"
+    },
+    "lr14.finish_reason_set": {
+      "value": "\"\", stop, tool_calls",
+      "status": "measured",
+      "cmd": "internal/providers/openaicompatible/wire.go: switch choice.FinishReason; PASS TestFromWireResponse*"
+    },
+    "lr14.neg_unknown": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "evidence/lab14/provider-tests.txt: PASS TestDecodeWireResponseRejectsUnknownField"
+    },
+    "lr14.neg_two": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "evidence/lab14/provider-tests.txt: PASS TestDecodeWireResponseRejectsTrailing"
+    },
+    "lr14.neg_oversize": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientBodyTooLarge"
+    },
+    "lr14.neg_empty": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "evidence/lab14/provider-tests.txt: PASS TestFromWireResponseRejectsEmptyChoices"
+    },
+    "lr14.neg_multi": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "evidence/lab14/provider-tests.txt: PASS TestFromWireResponseRejectsMultipleToolCalls"
+    },
+    "lr14.neg_401": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientNoRetryOn401"
+    },
+    "lr14.neg_429": {
+      "value": "не более 2",
+      "status": "measured",
+      "cmd": "client.go:181 (429 || >=500 -> общий путь retry); PASS TestClientMaxTwoAttemptsOnPersistent503"
+    },
+    "lr14.neg_503": {
+      "value": "2",
+      "status": "measured",
+      "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientMaxTwoAttemptsOnPersistent503"
+    },
+    "lr14.neg_timeout": {
+      "value": "не более 2",
+      "status": "measured",
+      "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientTimeout"
+    }
+  }
+}

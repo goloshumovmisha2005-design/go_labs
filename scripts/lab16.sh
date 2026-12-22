@@ -8,7 +8,7 @@ mkdir -p internal/mcpadapter cmd/au-guard-mcp cmd/au-guard-mcp-client evidence/l
 # --- Третья и последняя зависимость курса ---
 GOPROXY=https://proxy.golang.org,direct GOFLAGS= \
   go get github.com/modelcontextprotocol/go-sdk@v1.7.0
-go list -m github.com/modelcontextprotocol/go-sdk > evidence/lab16/mcp-sdk-version.txt
+go list -mod=mod -m github.com/modelcontextprotocol/go-sdk > evidence/lab16/mcp-sdk-version.txt
 
 printf '%s' 'Событие EVT-17 принято на проверку.' > var/artifacts/summary.txt
 printf 'actor=reader\nscope=artifact\n' > var/artifacts/auth.txt
@@ -1072,9 +1072,9 @@ echo "EVIDENCE OK"
 EOF
 chmod +x scripts/lab16-evidence.sh
 
-go mod tidy
-go mod vendor
-go mod verify
+GOFLAGS=-mod=mod go mod tidy
+GOFLAGS=-mod=mod go mod vendor
+GOFLAGS=-mod=mod go mod verify
 gofmt -w internal cmd
 bash scripts/check.sh
 
