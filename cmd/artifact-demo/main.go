@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"time"
 
+	"example.org/auguard/internal/config"
 	"example.org/auguard/internal/tools"
 )
 
@@ -76,6 +77,27 @@ func run() int {
 		return 4
 	}
 	if err := enc.Encode(rep); err != nil {
+		return 4
+	}
+
+	hasher, err := tools.NewHashArtifact(r, config.Default().HashTimeout)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "demo: hash tool configuration invalid")
+		return 2
+	}
+	hashed, err := hasher.RunAndReport(ctx, "demo_1", "alpha.txt")
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "demo: hash failed")
+		return 4
+	}
+	if err := enc.Encode(hashed); err != nil {
+		return 4
+	}
+	final, err := r.ReadReport()
+	if err != nil {
+		return 4
+	}
+	if err := enc.Encode(final); err != nil {
 		return 4
 	}
 	return 0
