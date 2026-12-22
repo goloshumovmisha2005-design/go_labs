@@ -1,0 +1,18 @@
+=== RUN   TestEventsRequiresAuthAndRole
+--- PASS: TestEventsRequiresAuthAndRole (0.00s)
+=== RUN   TestReadArtifactAllowedForReader
+--- PASS: TestReadArtifactAllowedForReader (0.00s)
+=== RUN   TestHashArtifactDeniedForReader
+--- PASS: TestHashArtifactDeniedForReader (0.00s)
+=== RUN   TestApprovalFullCycleAndRepeat
+--- PASS: TestApprovalFullCycleAndRepeat (0.00s)
+=== RUN   TestApprovalChangedArgumentsRejected
+--- PASS: TestApprovalChangedArgumentsRejected (0.00s)
+=== RUN   TestApprovalConcurrentUseOnlyOneSucceeds
+--- PASS: TestApprovalConcurrentUseOnlyOneSucceeds (0.00s)
+PASS
+ok  	example.org/auguard/internal/httpapi	0.004s
+=== RUN   TestEventsStrictJSONStillApplies
+--- PASS: TestEventsStrictJSONStillApplies (0.00s)
+PASS
+ok  	example.org/auguard/internal/httpapi	0.003s

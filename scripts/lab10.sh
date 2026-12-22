@@ -1233,6 +1233,7 @@ cat > internal/cli/run.go <<'EOF'
 package cli
 
 import (
+	"strings"
 	"context"
 	"encoding/json"
 	"errors"
@@ -1547,7 +1548,8 @@ func classify(ctx context.Context, err error, errOut io.Writer, stage string) in
 	}
 	var syntaxErr *json.SyntaxError
 	var typeErr *json.UnmarshalTypeError
-	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr) {
+	if errors.As(err, &syntaxErr) || errors.As(err, &typeErr)  ||
+		strings.Contains(err.Error(), "json: unknown field"){
 		fmt.Fprintf(errOut, "%s: invalid json\n", stage)
 		return 3
 	}

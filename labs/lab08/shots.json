@@ -10,11 +10,11 @@
   },
   {
     "name": "02-shutdown",
-    "ok": false,
+    "ok": true,
     "rc": 0,
-    "size": 224645,
-    "sha256": "1c8d19f8545e7b70",
-    "why": "—; дубль кадра 01-positive",
+    "size": 171278,
+    "sha256": "60d13bfc5db7d54c",
+    "why": "—",
     "remote": "/home/user/orch/shots/02-shutdown.png"
   },
   {
@@ -28,11 +28,11 @@
   },
   {
     "name": "04-mandatory",
-    "ok": false,
+    "ok": true,
     "rc": 0,
-    "size": 224654,
-    "sha256": "9805ace668cd20f2",
-    "why": "—; дубль кадра 03-negative",
+    "size": 224917,
+    "sha256": "19f45ac6e269bee1",
+    "why": "—",
     "remote": "/home/user/orch/shots/04-mandatory.png"
   }
 ]

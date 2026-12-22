@@ -1,0 +1,5 @@
+# имя|ожидаемый_rc|команда
+01-tokens|0|cd /home/user/go-course/au_guard && cat evidence/lab09/token-init.txt && stat -c '%a %n' /home/user/.config/au_guard_lab09 /home/user/.config/au_guard_lab09/tokens.json
+02-full-cycle|0|cd /home/user/go-course/au_guard && go test ./internal/httpapi -run TestApprovalFullCycleAndRepeat -v -count=1 2>&1 | tail -24
+03-negative|0|cd /home/user/go-course/au_guard && go test ./internal/authn ./internal/httpapi -run 'TestApprovalBindingAndOneUse|TestApprovalChangedArgumentsRejected|TestEventsRequiresAuthAndRole' -v -count=1 2>&1 | tail -24
+04-race|0|cd /home/user/go-course/au_guard && go test ./internal/httpapi -run TestApprovalConcurrentUseOnlyOneSucceeds -v -count=1 2>&1 | tail -24

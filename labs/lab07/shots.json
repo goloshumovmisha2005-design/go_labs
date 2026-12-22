@@ -3,26 +3,26 @@
     "name": "01-capped-writer",
     "ok": true,
     "rc": 0,
-    "size": 224575,
-    "sha256": "2f7fa7d5316e97e2",
+    "size": 338535,
+    "sha256": "9b25792b9f851feb",
     "why": "—",
     "remote": "/home/user/orch/shots/01-capped-writer.png"
   },
   {
     "name": "02-digest",
-    "ok": false,
+    "ok": true,
     "rc": 0,
-    "size": 224575,
-    "sha256": "2f7fa7d5316e97e2",
-    "why": "—; дубль кадра 01-capped-writer",
+    "size": 336979,
+    "sha256": "4384272aec8d2dd0",
+    "why": "—",
     "remote": "/home/user/orch/shots/02-digest.png"
   },
   {
     "name": "03-injection",
     "ok": true,
     "rc": 0,
-    "size": 224835,
-    "sha256": "0af96f4a28b59573",
+    "size": 341193,
+    "sha256": "70cbef59a9c25a17",
     "why": "—",
     "remote": "/home/user/orch/shots/03-injection.png"
   }

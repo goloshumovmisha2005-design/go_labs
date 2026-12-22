@@ -1,0 +1,4 @@
+tokens_json=/home/user/.config/au_guard_lab09/tokens.json
+actor=student-reader token_file=/home/user/.config/au_guard_lab09/reader.token
+actor=student-operator token_file=/home/user/.config/au_guard_lab09/operator.token
+actor=course-admin token_file=/home/user/.config/au_guard_lab09/admin.token
