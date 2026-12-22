@@ -1,0 +1,32 @@
+=== RUN   TestHashAlphaDigest
+--- PASS: TestHashAlphaDigest (0.00s)
+=== RUN   TestHashRejectsPathsWithoutStartingProcess
+--- PASS: TestHashRejectsPathsWithoutStartingProcess (0.00s)
+=== RUN   TestHashCommandHasNoPathInArgvAndMinimalEnv
+--- PASS: TestHashCommandHasNoPathInArgvAndMinimalEnv (0.00s)
+=== RUN   TestCappedBufferBoundaries
+--- PASS: TestCappedBufferBoundaries (0.00s)
+=== RUN   TestBoundedReaderCountsAndStops
+--- PASS: TestBoundedReaderCountsAndStops (0.00s)
+=== RUN   TestHashTimeoutIsClassified
+--- PASS: TestHashTimeoutIsClassified (0.10s)
+=== RUN   TestHashCancelIsClassified
+--- PASS: TestHashCancelIsClassified (0.00s)
+=== RUN   TestHashExitErrorIsClassified
+--- PASS: TestHashExitErrorIsClassified (0.00s)
+=== RUN   TestHashStdoutOverflowRejected
+--- PASS: TestHashStdoutOverflowRejected (0.00s)
+=== RUN   TestParseDigestStrict
+--- PASS: TestParseDigestStrict (0.00s)
+=== RUN   TestHashRejectsFileGrownAfterStat
+--- PASS: TestHashRejectsFileGrownAfterStat (0.00s)
+=== RUN   TestInjectionMarkerNotCreated
+--- PASS: TestInjectionMarkerNotCreated (0.00s)
+=== RUN   TestHashParallelStable
+--- PASS: TestHashParallelStable (0.00s)
+=== RUN   TestHashUpdatesReportAtomically
+--- PASS: TestHashUpdatesReportAtomically (0.00s)
+=== RUN   TestHashFailureDoesNotWriteDigest
+--- PASS: TestHashFailureDoesNotWriteDigest (0.00s)
+PASS
+ok  	example.org/auguard/internal/tools	0.109s

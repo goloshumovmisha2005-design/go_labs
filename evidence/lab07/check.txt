@@ -1,0 +1,20 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.013s
+ok  	example.org/auguard/internal/cli	0.007s
+ok  	example.org/auguard/internal/config	0.002s
+ok  	example.org/auguard/internal/events	0.006s
+ok  	example.org/auguard/internal/pipeline	0.004s
+ok  	example.org/auguard/internal/tools	0.110s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.037s
+ok  	example.org/auguard/internal/cli	1.030s
+ok  	example.org/auguard/internal/config	1.009s
+ok  	example.org/auguard/internal/events	1.008s
+ok  	example.org/auguard/internal/pipeline	1.020s
+ok  	example.org/auguard/internal/tools	1.122s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK

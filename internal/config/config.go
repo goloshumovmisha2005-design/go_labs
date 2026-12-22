@@ -12,6 +12,7 @@ type Config struct {
 	MaxLineBytes int
 	MaxEvents    int
 	Timeout      time.Duration
+	HashTimeout  time.Duration
 }
 
 var ErrInvalidConfig = errors.New("invalid config")
@@ -23,6 +24,7 @@ func Default() Config {
 		MaxLineBytes: 65536,
 		MaxEvents:    1000,
 		Timeout:      5 * time.Second,
+		HashTimeout:  2 * time.Second,
 	}
 }
 
@@ -41,6 +43,9 @@ func (c Config) Validate() error {
 	}
 	if c.Timeout < 100*time.Millisecond || c.Timeout > 30*time.Second {
 		return fmt.Errorf("config timeout: %w", ErrInvalidConfig)
+	}
+	if err := c.validateHashTimeout(); err != nil {
+		return err
 	}
 	return nil
 }

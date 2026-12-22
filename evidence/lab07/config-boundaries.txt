@@ -1,0 +1,16 @@
+=== RUN   TestHashTimeoutBoundaries
+=== RUN   TestHashTimeoutBoundaries/below
+=== RUN   TestHashTimeoutBoundaries/min
+=== RUN   TestHashTimeoutBoundaries/max
+=== RUN   TestHashTimeoutBoundaries/above
+=== RUN   TestHashTimeoutBoundaries/zero
+=== RUN   TestHashTimeoutBoundaries/negative
+--- PASS: TestHashTimeoutBoundaries (0.00s)
+    --- PASS: TestHashTimeoutBoundaries/below (0.00s)
+    --- PASS: TestHashTimeoutBoundaries/min (0.00s)
+    --- PASS: TestHashTimeoutBoundaries/max (0.00s)
+    --- PASS: TestHashTimeoutBoundaries/above (0.00s)
+    --- PASS: TestHashTimeoutBoundaries/zero (0.00s)
+    --- PASS: TestHashTimeoutBoundaries/negative (0.00s)
+PASS
+ok  	example.org/auguard/internal/config	0.002s

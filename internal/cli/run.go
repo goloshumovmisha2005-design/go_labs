@@ -18,7 +18,7 @@ import (
 
 func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer) int {
 	if len(args) == 0 || args[0] != "ingest" {
-		fmt.Fprintln(errOut, "usage: au-guard ingest [--input -|FILE] [--workers N] [--queue N] [--max-events N] [--timeout D]")
+		fmt.Fprintln(errOut, "usage: au-guard ingest [--input -|FILE] [--workers N] [--queue N] [--max-events N] [--timeout D] [--hash-timeout D]")
 		return 2
 	}
 	cfg := config.Default()
@@ -26,7 +26,7 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 	for i := 1; i < len(args); i++ {
 		arg := args[i]
 		switch arg {
-		case "--input", "--workers", "--queue", "--max-events", "--timeout":
+		case "--input", "--workers", "--queue", "--max-events", "--timeout", "--hash-timeout":
 		default:
 			fmt.Fprintf(errOut, "unknown flag %s\n", arg)
 			return 2
@@ -68,6 +68,13 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 				return 2
 			}
 			cfg.Timeout = d
+		case "--hash-timeout":
+			d, err := time.ParseDuration(val)
+			if err != nil {
+				fmt.Fprintln(errOut, "invalid hash timeout")
+				return 2
+			}
+			cfg.HashTimeout = d
 		}
 	}
 	if err := cfg.Validate(); err != nil {
