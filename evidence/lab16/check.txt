@@ -1,0 +1,46 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.034s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+ok  	example.org/auguard/internal/agent	0.207s
+ok  	example.org/auguard/internal/authn	0.008s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.008s
+ok  	example.org/auguard/internal/config	0.003s
+ok  	example.org/auguard/internal/events	0.007s
+ok  	example.org/auguard/internal/httpapi	0.103s
+ok  	example.org/auguard/internal/mcpadapter	0.025s
+ok  	example.org/auguard/internal/observe	0.007s
+ok  	example.org/auguard/internal/pipeline	0.007s
+ok  	example.org/auguard/internal/policy	0.014s
+ok  	example.org/auguard/internal/providers	0.007s
+ok  	example.org/auguard/internal/providers/openaicompatible	0.323s
+ok  	example.org/auguard/internal/providers/replay	0.003s
+ok  	example.org/auguard/internal/store	0.048s
+ok  	example.org/auguard/internal/tools	0.128s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.052s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+ok  	example.org/auguard/internal/agent	1.349s
+ok  	example.org/auguard/internal/authn	1.015s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.038s
+ok  	example.org/auguard/internal/config	1.021s
+ok  	example.org/auguard/internal/events	1.017s
+ok  	example.org/auguard/internal/httpapi	1.498s
+ok  	example.org/auguard/internal/mcpadapter	1.080s
+ok  	example.org/auguard/internal/observe	1.019s
+ok  	example.org/auguard/internal/pipeline	1.029s
+ok  	example.org/auguard/internal/policy	1.022s
+ok  	example.org/auguard/internal/providers	1.018s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.393s
+ok  	example.org/auguard/internal/providers/replay	1.016s
+ok  	example.org/auguard/internal/store	1.088s
+ok  	example.org/auguard/internal/tools	1.159s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK

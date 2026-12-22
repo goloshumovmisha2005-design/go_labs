@@ -1,0 +1,30 @@
+=== RUN   TestToolsExactlyTwo
+--- PASS: TestToolsExactlyTwo (0.00s)
+=== RUN   TestSchemaForbidsAdditionalProperties
+--- PASS: TestSchemaForbidsAdditionalProperties (0.00s)
+=== RUN   TestReadArtifactSuccessAndSize
+--- PASS: TestReadArtifactSuccessAndSize (0.00s)
+=== RUN   TestHashMatchesReadContent
+--- PASS: TestHashMatchesReadContent (0.00s)
+=== RUN   TestDeniedPaths
+--- PASS: TestDeniedPaths (0.00s)
+=== RUN   TestUnknownAndWriteToolsDenied
+--- PASS: TestUnknownAndWriteToolsDenied (0.00s)
+=== RUN   TestReaderRoleCannotHash
+--- PASS: TestReaderRoleCannotHash (0.00s)
+=== RUN   TestInjectionContentStaysData
+--- PASS: TestInjectionContentStaysData (0.00s)
+=== RUN   TestPolicyResource
+--- PASS: TestPolicyResource (0.00s)
+=== RUN   TestUnknownResourceDenied
+--- PASS: TestUnknownResourceDenied (0.00s)
+=== RUN   TestOversizedArgumentsDenied
+--- PASS: TestOversizedArgumentsDenied (0.00s)
+=== RUN   TestCancelledContext
+--- PASS: TestCancelledContext (0.00s)
+=== RUN   TestTraceHasNoSecrets
+--- PASS: TestTraceHasNoSecrets (0.00s)
+=== RUN   TestMCPSessionOverMemory
+--- PASS: TestMCPSessionOverMemory (0.01s)
+PASS
+ok  	example.org/auguard/internal/mcpadapter	0.018s

@@ -1,0 +1,1 @@
+{"tools":["hash_artifact","read_artifact"],"read_bytes":59,"read_sha256":"c7aecad021788316ecbaae181eb129c23da54939634528ed60211656d3d59177","hash_sha256":"c7aecad021788316ecbaae181eb129c23da54939634528ed60211656d3d59177","hash_bytes":59,"policy_bytes":1066,"denied":["traversal","absolute","extra_arg","write_tool","shell"]}

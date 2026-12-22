@@ -3,6 +3,7 @@ package observe
 import (
 	"context"
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/hex"
 	"io"
 	"log/slog"
@@ -45,4 +46,11 @@ func WithRunID(ctx context.Context, id string) context.Context {
 func RunID(ctx context.Context) string {
 	id, _ := ctx.Value(runKey{}).(string)
 	return id
+}
+
+// ArgsHash — общий способ хеширования канонических аргументов.
+// Метка домена совпадает с tools.CanonicalMarkHash для mark_reviewed.
+func ArgsHash(tool string, canonical []byte) string {
+	sum := sha256.Sum256(append([]byte("au_guard/"+tool+"/v1\n"), canonical...))
+	return hex.EncodeToString(sum[:])
 }

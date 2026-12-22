@@ -39,6 +39,8 @@ go test -race -count=1 ./...
 mkdir -p bin
 go build -trimpath -buildvcs=false -o bin/au-guard ./cmd/au-guard
 go build -trimpath -buildvcs=false -o bin/artifact-demo ./cmd/artifact-demo
+go build -trimpath -buildvcs=false -o bin/au-guard-mcp ./cmd/au-guard-mcp
+go build -trimpath -buildvcs=false -o bin/au-guard-mcp-client ./cmd/au-guard-mcp-client
 
 expected_output=$(printf '%s\n%s' \
   '{"event_id":"demo_1","action":"observe","reason":"low_severity"}' \
