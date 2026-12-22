@@ -1,5 +1,5 @@
-# имя|ожидаемый_rc|команда
-01-sdk-vendor|0|cd /home/user/go-course/au_guard && cat evidence/lab16/mcp-sdk-version.txt && go mod verify && grep -c '^# ' vendor/modules.txt
-02-listtools-resource|0|cd /home/user/go-course/au_guard && go test ./internal/mcpadapter -run 'TestToolsExactlyTwo|TestPolicyResource' -v -count=1 2>&1 | tail -24
-03-positive-tools|0|cd /home/user/go-course/au_guard && go test ./internal/mcpadapter -run 'TestReadArtifactSuccessAndSize|TestHashMatchesReadContent' -v -count=1 2>&1 | tail -24
-04-negative-stdout|0|cd /home/user/go-course/au_guard && go test ./internal/mcpadapter -run 'TestDeniedPaths|TestUnknownAndWriteToolsDenied' -v -count=1 2>&1 | tail -18 && wc -c evidence/lab16/server-stdout-empty.txt && cat evidence/lab16/server-stderr-empty.txt
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-sdk-vendor|0|v1.7.0|cd /home/user/go-course/au_guard && cat evidence/lab16/mcp-sdk-version.txt && go mod verify && grep -c '^# ' vendor/modules.txt
+02-listtools-resource|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/mcpadapter -run 'TestToolsExactlyTwo|TestPolicyResource' -v -count=1 2>&1 | tail -24
+03-positive-tools|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/mcpadapter -run 'TestReadArtifactSuccessAndSize|TestHashMatchesReadContent' -v -count=1 2>&1 | tail -24
+04-negative-stdout|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/mcpadapter -run 'TestDeniedPaths|TestUnknownAndWriteToolsDenied' -v -count=1 2>&1 | tail -18 && wc -c evidence/lab16/server-stdout-empty.txt && cat evidence/lab16/server-stderr-empty.txt

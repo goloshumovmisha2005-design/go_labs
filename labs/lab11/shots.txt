@@ -1,5 +1,5 @@
-# имя|ожидаемый_rc|команда
-01-baseline|0|cd /home/user/go-course/au_guard && tail -24 evidence/lab11/coverage-run-log.txt
-02-handler-policy|0|cd /home/user/go-course/au_guard && go test ./internal/policy ./internal/httpapi -run 'TestRoleToolMatrix|TestReaderCannotIngestOrHash|TestMissingPrincipalFailsClosed' -v -count=1 2>&1 | tail -24
-03-binding-rollback|0|cd /home/user/go-course/au_guard && go test ./internal/store -run 'TestApprovalBindingNegatives|TestEventAndAuditRollbackTogether' -v -count=1 2>&1 | tail -24
-04-idempotency|0|cd /home/user/go-course/au_guard && go test ./internal/store -run 'TestIdempotencyRejectsChangedPayload|TestConcurrentIdempotencySingleEffect' -v -count=1 2>&1 | tail -24
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-baseline|0|COVERAGE OK|cd /home/user/go-course/au_guard && tail -24 evidence/lab11/coverage-run-log.txt
+02-handler-policy|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/policy ./internal/httpapi -run 'TestRoleToolMatrix|TestReaderCannotIngestOrHash|TestMissingPrincipalFailsClosed' -v -count=1 2>&1 | tail -24
+03-binding-rollback|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/store -run 'TestApprovalBindingNegatives|TestEventAndAuditRollbackTogether' -v -count=1 2>&1 | tail -24
+04-idempotency|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/store -run 'TestIdempotencyRejectsChangedPayload|TestConcurrentIdempotencySingleEffect' -v -count=1 2>&1 | tail -24

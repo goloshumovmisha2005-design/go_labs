@@ -1,5 +1,5 @@
-# имя|ожидаемый_rc|команда
-01-modules-vendor|0|cd /home/user/go-course/au_guard && go mod verify && head -8 vendor/modules.txt
-02-tools-checksum|0|cd /home/user/go-course/au_guard && cat evidence/lab13/tools-target.txt && grep -i 'checksum' evidence/lab13/tools-install.txt | tail -6
-03-gate|0|cd /home/user/go-course/au_guard && tail -24 evidence/lab13/gate.txt
-04-release-cmp|0|cd /home/user/go-course/au_guard && cat evidence/lab13/release.txt && cat evidence/lab13/SHA256SUMS
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-modules-vendor|0|all modules verified|cd /home/user/go-course/au_guard && go mod verify && head -8 vendor/modules.txt
+02-tools-checksum|0|govulncheck|cd /home/user/go-course/au_guard && cat evidence/lab13/tools-target.txt && grep -i 'checksum' evidence/lab13/tools-install.txt | tail -6
+03-gate|0|GATE OK|cd /home/user/go-course/au_guard && tail -24 evidence/lab13/gate.txt
+04-release-cmp|0|RELEASE OK|cd /home/user/go-course/au_guard && cat evidence/lab13/release.txt && cat evidence/lab13/SHA256SUMS

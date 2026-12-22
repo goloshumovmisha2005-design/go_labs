@@ -1,5 +1,5 @@
-# имя|ожидаемый_rc|команда
-01-dependency-baseline|0|cd /home/user/go-course/au_guard && cat evidence/lab14/jsonschema-go-version.txt && GOPROXY=off go test ./internal/providers/... -count=1 2>&1 | tail -12
-02-replay-tests|0|cd /home/user/go-course/au_guard && go test ./internal/providers/... -run 'TestReplayReturnsInOrder|TestReplayDeterministic' -v -count=1 2>&1 | tail -24
-03-negative-http|0|cd /home/user/go-course/au_guard && go test ./internal/providers/... -run 'TestClientMaxTwoAttemptsOnPersistent503|TestClientNoRetryOn400|TestClientMalformedBodySingleAttempt' -v -count=1 2>&1 | tail -24
-04-mandatory-check|0|cd /home/user/go-course/au_guard && tail -14 evidence/lab14/check.txt
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-dependency-baseline|0|v0.4.3|cd /home/user/go-course/au_guard && cat evidence/lab14/jsonschema-go-version.txt && GOPROXY=off go test ./internal/providers/... -count=1 2>&1 | tail -12
+02-replay-tests|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/providers/... -run 'TestReplayReturnsInOrder|TestReplayDeterministic' -v -count=1 2>&1 | tail -24
+03-negative-http|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/providers/... -run 'TestClientMaxTwoAttemptsOnPersistent503|TestClientNoRetryOn400|TestClientMalformedBodySingleAttempt' -v -count=1 2>&1 | tail -24
+04-mandatory-check|0|CHECK OK|cd /home/user/go-course/au_guard && tail -14 evidence/lab14/check.txt

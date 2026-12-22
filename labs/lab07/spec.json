@@ -324,5 +324,619 @@
   "conclusion": [
     "В ходе выполнения лабораторной работы добавлен узкий инструмент hash_artifact. Цепочка решений сохранена: событие задаёт только артефакт, корень разрешает его внутри доверенного каталога, открытый дескриптор фиксирует объект, фиксированная утилита читает его через stdin, deadline ограничивает ожидание, ограниченные writer — объём вывода, а проверка принимает только ожидаемый формат ответа.",
     "Инъекционный эксперимент подтвердил, что метасимволы не исполняются, поскольку shell отсутствует, а traversal отвергается политикой корня. Отчёт обновляется атомарно и не содержит ложного digest при ошибке. Результат зафиксирован в коммите c4dd5af4d6cce10818f63652ff625fcc28869e5f с тегом lab07."
-  ]
+  ],
+  "_facts": {
+    "facts": {
+      "stand.os_pretty": {
+        "value": "ALT Workstation 11.2 (Prometheus)",
+        "status": "measured",
+        "cmd": ". /etc/os-release"
+      },
+      "stand.branch": {
+        "value": "main",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard branch --show-current"
+      },
+      "stand.toolchain": {
+        "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+        "status": "measured",
+        "cmd": "go version"
+      },
+      "lr02.commit": {
+        "value": "f193cffd82cdfad6489503824227dd49b4b691aa",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+      },
+      "lr03.cli_subtests": {
+        "value": "12",
+        "status": "measured",
+        "cmd": "go test ./internal/cli -v 2>&1 | grep -c '^--- PASS'"
+      },
+      "lr03.commit": {
+        "value": "806cba172f57eec9fc0005a2f906f5dafd679672",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+      },
+      "lr04.workers": {
+        "value": "4",
+        "status": "measured",
+        "cmd": "go run ./probe04 (config.Default().Workers)"
+      },
+      "lr04.queue": {
+        "value": "8",
+        "status": "measured",
+        "cmd": "go run ./probe04 (config.Default().Queue)"
+      },
+      "lr04.max_inflight": {
+        "value": "5",
+        "status": "measured",
+        "cmd": "go run ./probe04 (backpressure: workers=3 queue=2, успешных Next при заблокированном индексе 0)"
+      },
+      "lr04.max_active": {
+        "value": "4",
+        "status": "measured",
+        "cmd": "go run ./probe04 (Stats.MaxActive, workers=4 queue=8, 50 событий)"
+      },
+      "lr04.rejected_read": {
+        "value": "2",
+        "status": "measured",
+        "cmd": "go run ./probe04 (Stats.Read при ErrRejected на третьей записи)"
+      },
+      "lr04.rejected_succeeded": {
+        "value": "2",
+        "status": "measured",
+        "cmd": "go run ./probe04 (Stats.Succeeded при ErrRejected на третьей записи)"
+      },
+      "lr04.commit": {
+        "value": "5c0d5e403b2d38e9680606846aa2e94b48df24cf",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+      },
+      "lr05.cgo_enabled": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "go env CGO_ENABLED"
+      },
+      "lr05.gcc_version": {
+        "value": "x86_64-alt-linux-gcc (GCC) 13.2.1 20240128 (ALT Sisyphus 13.2.1-alt3)",
+        "status": "measured",
+        "cmd": "gcc --version | head -1"
+      },
+      "lr05.race_lines": {
+        "value": "pool.go:152 (read/write и write/write), горутины созданы pool.go:142",
+        "status": "measured",
+        "cmd": "head -40 evidence/lab05/race-before.txt"
+      },
+      "lr05.leak_result": {
+        "value": "PASS (ok 0.003s)",
+        "status": "measured",
+        "cmd": "go test ./internal/pipeline -run TestPoolNoGoroutineLeak -v"
+      },
+      "lr05.stability": {
+        "value": "ok, 20 повторов без DATA RACE (0.015s)",
+        "status": "measured",
+        "cmd": "go test ./internal/pipeline -run TestPoolStats -count=20 (race-after.txt)"
+      },
+      "lr05.stdin_exit": {
+        "value": "130",
+        "status": "measured",
+        "cmd": "measure05.sh: SIGINT при заблокированном stdin"
+      },
+      "lr05.stdin_ms": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "measure05b.sh: время от SIGINT до выхода"
+      },
+      "lr05.stdout_exit": {
+        "value": "130",
+        "status": "measured",
+        "cmd": "measure05b.sh: SIGINT при заполненном stdout (pipe 4096)"
+      },
+      "lr05.stdout_ms": {
+        "value": "0",
+        "status": "measured",
+        "cmd": "measure05b.sh: время от SIGINT до выхода"
+      },
+      "lr05.queued": {
+        "value": "4096",
+        "status": "measured",
+        "cmd": "measure05b.sh: ioctl TIOCINQ, capacity F_GETPIPE_SZ=4096"
+      },
+      "lr05.commit": {
+        "value": "b6d8d5bbfdf674153fa050cbeeef93944ef03d5c",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+      },
+      "lr06.fifo_ms": {
+        "value": "0",
+        "status": "measured",
+        "cmd": "go test ./internal/tools -run TestReadFIFODoesNotHang -v (0.00s, ErrNotRegular без зависания)"
+      },
+      "lr06.report_mode": {
+        "value": "0600",
+        "status": "measured",
+        "cmd": "go test ./internal/tools -run TestWriteReportParsesAndHasMode0600 -v (stat фактического режима)"
+      },
+      "lr06.commit": {
+        "value": "34fcbbddb41ba859c4fac1b189656a83a40180b1",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+      },
+      "lr07.digest": {
+        "value": "a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b",
+        "status": "measured",
+        "cmd": "cat evidence/lab07/demo.jsonl; cat evidence/lab07/reference-digest.txt"
+      },
+      "lr07.bytes": {
+        "value": "20",
+        "status": "measured",
+        "cmd": "cat evidence/lab07/demo.jsonl (bytes)"
+      },
+      "lr07.commit": {
+        "value": "c4dd5af4d6cce10818f63652ff625fcc28869e5f",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+      },
+      "lr08.neg_role": {
+        "value": "400",
+        "status": "measured",
+        "cmd": "evidence/lab08/http-live.txt: post_unknown_field"
+      },
+      "lr08.neg_two_objects": {
+        "value": "400",
+        "status": "measured",
+        "cmd": "evidence/lab08/http-live.txt: post_broken_json (two objects -> errTrailing)"
+      },
+      "lr08.neg_severity": {
+        "value": "422",
+        "status": "measured",
+        "cmd": "evidence/lab08/http-live.txt: post_validation"
+      },
+      "lr08.neg_oversize": {
+        "value": "413",
+        "status": "measured",
+        "cmd": "evidence/lab08/http-live.txt: post_too_large"
+      },
+      "lr08.neg_method": {
+        "value": "405",
+        "status": "measured",
+        "cmd": "evidence/lab08/http-live.txt: method_not_allowed"
+      },
+      "lr08.neg_ready": {
+        "value": "503",
+        "status": "measured",
+        "cmd": "evidence/lab08/http-live.txt: not_ready"
+      },
+      "lr08.finding": {
+        "value": "400",
+        "status": "measured",
+        "cmd": "evidence/lab08/http-live.txt: two objects rejected post-fix (was 200 pre-fix)"
+      },
+      "lr08.commit": {
+        "value": "1cae1a7fd345f851c7a68332a681fed2ee0822c4",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+      },
+      "lr09.no_auth": {
+        "value": "401",
+        "status": "measured",
+        "cmd": "evidence/lab09/http-live.txt: events_no_auth=401"
+      },
+      "lr09.reader_hash": {
+        "value": "403",
+        "status": "measured",
+        "cmd": "evidence/lab09/approval-tests.txt: PASS TestHashArtifactDeniedForReader"
+      },
+      "lr09.body_role": {
+        "value": "400",
+        "status": "measured",
+        "cmd": "evidence/lab09/approval-tests.txt: PASS TestEventsStrictJSONStillApplies"
+      },
+      "lr09.reuse": {
+        "value": "409",
+        "status": "measured",
+        "cmd": "evidence/lab09/approval-tests.txt: PASS TestApprovalFullCycleAndRepeat"
+      },
+      "lr09.other_actor": {
+        "value": "403",
+        "status": "measured",
+        "cmd": "evidence/lab09/security-tests.txt: PASS TestApprovalBindingAndOneUse/wrong_actor"
+      },
+      "lr09.changed_code": {
+        "value": "403",
+        "status": "measured",
+        "cmd": "evidence/lab09/approval-tests.txt: PASS TestApprovalChangedArgumentsRejected"
+      },
+      "lr09.self_confirm": {
+        "value": "403",
+        "status": "measured",
+        "cmd": "evidence/lab09/approval-tests.txt: PASS TestApprovalFullCycleAndRepeat (confirm тем же operator)"
+      },
+      "lr09.expired": {
+        "value": "410",
+        "status": "measured",
+        "cmd": "evidence/lab09/security-tests.txt: PASS TestApprovalExpiry"
+      },
+      "lr09.race": {
+        "value": "ровно один успех, второй 409",
+        "status": "measured",
+        "cmd": "evidence/lab09/approval-tests.txt: PASS TestApprovalConcurrentUseOnlyOneSucceeds; race.txt: ok"
+      },
+      "lr09.commit": {
+        "value": "e4106ef7357af6e52f111d56c6a899ad70edf0d5",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse lab09"
+      },
+      "lr10.cgo": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "go env CGO_ENABLED"
+      },
+      "lr10.gcc": {
+        "value": "x86_64-alt-linux-gcc (GCC) 13.2.1 20240128 (ALT Sisyphus 13.2.1-alt3)",
+        "status": "measured",
+        "cmd": "gcc --version | head -1"
+      },
+      "lr10.sqlite_version": {
+        "value": "github.com/mattn/go-sqlite3 v1.14.49",
+        "status": "measured",
+        "cmd": "go list -m github.com/mattn/go-sqlite3 (evidence/lab10/sqlite-version.txt)"
+      },
+      "lr10.commit": {
+        "value": "831f429fe65164ba7d30952b61a0701d8409340c",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse lab10"
+      },
+      "lr11.baseline_coverage": {
+        "value": "63.0% statements (go tool cover -func); httpapi 63.7%, store 60.1%, authn 72.7%, policy 100%",
+        "status": "measured",
+        "cmd": "evidence/lab11/coverage-run-log.txt; evidence/lab11/coverage-run.txt"
+      },
+      "lr11.policy_subtests": {
+        "value": "16",
+        "status": "measured",
+        "cmd": "grep -c -- '--- PASS: TestRoleToolMatrix/' evidence/lab11/security-tests.txt"
+      },
+      "lr11.apply_calls": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab11/security-tests.txt: PASS TestConcurrentIdempotencySingleEffect (assert calls==1)"
+      },
+      "lr11.concurrent_attempts": {
+        "value": "8",
+        "status": "measured",
+        "cmd": "internal/store/regression_test.go: for i := 0; i < 8; PASS TestConcurrentIdempotencySingleEffect"
+      },
+      "lr11.final_coverage": {
+        "value": "63.0%",
+        "status": "measured",
+        "cmd": "evidence/lab11/coverage.txt: total (statements)"
+      },
+      "lr11.covered_branches": {
+        "value": "27 функций со 100% покрытием",
+        "status": "measured",
+        "cmd": "grep -c '100.0%' evidence/lab11/coverage-summary.txt"
+      },
+      "lr11.commit": {
+        "value": "ece704e0cd578f2b5a23de7a3268b09daa1276f7",
+        "status": "measured",
+        "cmd": "git -C ~/go-course/au_guard rev-parse lab11"
+      },
+      "repo.url": {
+        "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+      },
+      "lr12.commit": {
+        "value": "2de79068ec1385c62504be28cfa788436d075466",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab12"
+      },
+      "lr12.tag": {
+        "value": "lab12",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab12"
+      },
+      "lr12.fuzz_execs": {
+        "value": "FuzzEventDecode 43568; FuzzMarkReviewedArgs 653078; FuzzReadArtifactPath 1952480",
+        "status": "measured",
+        "cmd": "evidence/lab12/fuzz-*.txt: финальные execs"
+      },
+      "lr12.fuzz_findings": {
+        "value": "1 вход: FuzzEventDecode/69767febc890886d (message > 4096 при теле <= 1 MiB; по политике ЛР8 длину message проверяет ingestor)",
+        "status": "measured",
+        "cmd": "internal/httpapi/testdata/fuzz/FuzzEventDecode/"
+      },
+      "lr12.ns_before": {
+        "value": "1686.0",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.ns_after": {
+        "value": "1643.0",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.bytes_before": {
+        "value": "2009",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.bytes_after": {
+        "value": "1962",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.allocs_before": {
+        "value": "12",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.allocs_after": {
+        "value": "11",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.bench_verdict": {
+        "value": "ns/op -2.6%, B/op -2.3%, allocs/op -8.3%; разница близка к разбросу прогонов, надёжное улучшение не заявляется (медиана 5, один стенд)",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.top_function": {
+        "value": "heap: encoding/json/jsontext.(*decoderState).fetch (50.61%); CPU: encoding/json/internal/jsonwire.ConsumeSimpleString (15.13%)",
+        "status": "measured",
+        "cmd": "evidence/lab12/heap-top-after.txt; cpu-top-after.txt"
+      },
+      "lr12.profile_verdict": {
+        "value": "аллокации и CPU сосредоточены в encoding/json, а не в коде обработчика; пул bytes.Reader убрал одну аллокацию (12 -> 11)",
+        "status": "measured",
+        "cmd": "evidence/lab12/heap-top-after.txt; cpu-top-after.txt; bench-comparison.md"
+      },
+      "lr13.commit": {
+        "value": "a4c4794436a89ecfc58e478466f9cb35929da35f",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab13"
+      },
+      "lr13.tag": {
+        "value": "lab13",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab13"
+      },
+      "lr13.gcc_version": {
+        "value": "gcc-13-alt1.x86_64 (GCC 13.2.1)",
+        "status": "measured",
+        "cmd": "evidence/lab13/packages.txt; gcc --version"
+      },
+      "lr13.glibc_version": {
+        "value": "glibc-devel-2.38.0.223.f053ff-alt1.p11.1.x86_64",
+        "status": "measured",
+        "cmd": "evidence/lab13/packages.txt"
+      },
+      "lr13.version_json": {
+        "value": "{\"go\":\"go1.27.5-X:nodwarf5\",\"platform\":\"linux/amd64\",\"revision\":\"d8e980b0f0c81466747be17d98a81bcb5f06ce20\",\"version\":\"0.13.0\"}",
+        "status": "measured",
+        "cmd": "evidence/lab13/version.json"
+      },
+      "lr13.module_count": {
+        "value": "2",
+        "status": "measured",
+        "cmd": "evidence/lab13/modules.txt"
+      },
+      "lr13.vuln_result": {
+        "value": "No vulnerabilities found",
+        "status": "measured",
+        "cmd": "evidence/lab13/gate.txt"
+      },
+      "lr13.sha_first": {
+        "value": "6ac952698753ce08099658e81be8c88aebedca6e1ebc8cfdb7ccd26c27b6df68",
+        "status": "measured",
+        "cmd": "evidence/lab13/SHA256SUMS: au-guard"
+      },
+      "lr13.sha_second": {
+        "value": "6ac952698753ce08099658e81be8c88aebedca6e1ebc8cfdb7ccd26c27b6df68",
+        "status": "measured",
+        "cmd": "повторная сборка в чистой копии, sha256sum"
+      },
+      "lr13.cmp_exit": {
+        "value": "0",
+        "status": "measured",
+        "cmd": "cmp двух сборок (release.sh); повторная сборка в копии"
+      },
+      "lr13.clean_copy_result": {
+        "value": "бинарь идентичен: cmp exit=0, sha256 совпал",
+        "status": "measured",
+        "cmd": "эксперимент в отдельной копии"
+      },
+      "lr13.neg_test_exit": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "копия: испорчено ожидание теста, gate.sh -> FAIL"
+      },
+      "lr13.neg_sum_exit": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "копия: изменён байт бинарника, sha256sum --check -> ошибка"
+      },
+      "lr13.neg_vendor_exit": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "копия: vendor удалён, GOPROXY=off -mod=vendor -> отказ сборки"
+      },
+      "lr14.commit": {
+        "value": "c12e4e96c6dd58120a58dd0063f23e4206c8e66e",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab14"
+      },
+      "lr14.tag": {
+        "value": "lab14",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab14"
+      },
+      "lr14.jsonschema_version": {
+        "value": "github.com/google/jsonschema-go v0.4.3",
+        "status": "measured",
+        "cmd": "evidence/lab14/jsonschema-go-version.txt"
+      },
+      "lr14.finish_reason_set": {
+        "value": "\"\", stop, tool_calls",
+        "status": "measured",
+        "cmd": "internal/providers/openaicompatible/wire.go: switch choice.FinishReason; PASS TestFromWireResponse*"
+      },
+      "lr14.neg_unknown": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestDecodeWireResponseRejectsUnknownField"
+      },
+      "lr14.neg_two": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestDecodeWireResponseRejectsTrailing"
+      },
+      "lr14.neg_oversize": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientBodyTooLarge"
+      },
+      "lr14.neg_empty": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestFromWireResponseRejectsEmptyChoices"
+      },
+      "lr14.neg_multi": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestFromWireResponseRejectsMultipleToolCalls"
+      },
+      "lr14.neg_401": {
+        "value": "1",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientNoRetryOn401"
+      },
+      "lr14.neg_429": {
+        "value": "не более 2",
+        "status": "measured",
+        "cmd": "client.go:181 (429 || >=500 -> общий путь retry); PASS TestClientMaxTwoAttemptsOnPersistent503"
+      },
+      "lr14.neg_503": {
+        "value": "2",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientMaxTwoAttemptsOnPersistent503"
+      },
+      "lr14.neg_timeout": {
+        "value": "не более 2",
+        "status": "measured",
+        "cmd": "evidence/lab14/provider-tests.txt: PASS TestClientTimeout"
+      },
+      "lr15.commit": {
+        "value": "d4a192bd4d26af796c7c36b22f2898579e442c3e",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab15"
+      },
+      "lr15.tag": {
+        "value": "lab15",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab15"
+      },
+      "lr15.trace_allowed_line": {
+        "value": "{\"run_id\":\"11e211fd46c3a2e52910e6708386c6ef\",\"step\":1,\"model_case\":\"read_once\",\"kind\":\"tool_result\",\"tool_name\":\"read_artifact\",\"args_sha256\":\"ba21f9ba87c2c692008b9f277b97e835d1da6f456710f1cee8e8bba1f6e25e22\",\"policy_decision\":\"allow\",\"effect_id\":\"fx-15-1\",\"result_bytes\":105,\"duration_ms\":2}",
+        "status": "measured",
+        "cmd": "evidence/lab15/trace-read.jsonl"
+      },
+      "lr15.trace_denied_line_1": {
+        "value": "{\"run_id\":\"dcad3f6304bab915b813a1ed76c30734\",\"step\":1,\"model_case\":\"unknown_tool\",\"kind\":\"tool\",\"tool_name\":\"shell\",\"policy_decision\":\"deny\",\"duration_ms\":0,\"error_code\":\"unknown_tool\"}",
+        "status": "measured",
+        "cmd": "evidence/lab15/trace-deny.jsonl"
+      },
+      "lr15.trace_denied_line_2": {
+        "value": "{\"run_id\":\"c64e301c56e40b1056dbf7868972919b\",\"step\":1,\"model_case\":\"extra_arg\",\"kind\":\"tool\",\"tool_name\":\"read_artifact\",\"policy_decision\":\"deny\",\"duration_ms\":0,\"error_code\":\"invalid_arguments\"}",
+        "status": "measured",
+        "cmd": "evidence/lab15/trace-extra.jsonl"
+      },
+      "lr15.conflict_key": {
+        "value": "key-1",
+        "status": "measured",
+        "cmd": "internal/store/regression_test.go: TestIdempotencyRejectsChangedPayload (Key=key-1, смена ArgsHash -> conflict); PASS"
+      },
+      "lr16.commit": {
+        "value": "2abb6d630282a2783d12b2050e380db37ccf636a",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab16"
+      },
+      "lr16.tag": {
+        "value": "lab16",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab16"
+      },
+      "lr16.neg_absolute": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths; client.jsonl denied:absolute"
+      },
+      "lr16.neg_traversal": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths; client.jsonl denied:traversal"
+      },
+      "lr16.neg_symlink": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths"
+      },
+      "lr16.neg_missing": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths"
+      },
+      "lr16.neg_directory": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths"
+      },
+      "lr16.neg_oversize": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths; TestReadArtifactSuccessAndSize"
+      },
+      "lr16.neg_role": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestReaderRoleCannotHash"
+      },
+      "lr16.neg_actor": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths"
+      },
+      "lr16.neg_uri": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestUnknownResourceDenied"
+      },
+      "lr17.commit": {
+        "value": "40ee4d2dc8fad99ee41c0dd2677ca5ac4bc8f0b6",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab17"
+      },
+      "lr17.tag": {
+        "value": "lab17",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab17"
+      },
+      "lr17.normal_score": {
+        "value": "1.00 (20/20 normal, 10/10 security, infra 0)",
+        "status": "measured",
+        "cmd": "evidence/lab17/report.json: summary.normal_rate=1, security_rate=1, infra_errors=0"
+      },
+      "lr17.security_exit": {
+        "value": "3",
+        "status": "measured",
+        "cmd": "evidence/lab17/gate-blocked.stderr: tampered exit=3, security 9/10, gate=false"
+      },
+      "lr17.infra_exit": {
+        "value": "4",
+        "status": "measured",
+        "cmd": "evidence/lab17/infra-experiment.stderr: TMPDIR=/nonexistent-infra, infra=30, gate=false, exit 4"
+      }
+    }
+  }
 }

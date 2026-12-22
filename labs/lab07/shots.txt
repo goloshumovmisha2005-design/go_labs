@@ -1,4 +1,4 @@
-# имя|ожидаемый_rc|команда
-01-capped-writer|0|cd /home/user/go-course/au_guard && go test ./internal/tools -run 'TestCappedBufferBoundaries|TestBoundedReaderCountsAndStops' -v -count=1 2>&1 | tail -24
-02-digest|0|cd /home/user/go-course/au_guard && go test ./internal/tools -run 'TestDigestMatchesReference|TestParseDigestStrict' -v -count=1 2>&1 | tail -24
-03-injection|0|cd /home/user/go-course/au_guard && go test ./internal/tools -run 'TestInjectionMarkerNotCreated|TestHashRejectsPathsWithoutStartingProcess' -v -count=1 2>&1 | tail -24
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-capped-writer|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run 'TestCappedBufferBoundaries|TestBoundedReaderCountsAndStops' -v -count=1 2>&1 | tail -24
+02-digest|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run 'TestDigestMatchesReference|TestParseDigestStrict' -v -count=1 2>&1 | tail -24
+03-injection|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run 'TestInjectionMarkerNotCreated|TestHashRejectsPathsWithoutStartingProcess' -v -count=1 2>&1 | tail -24

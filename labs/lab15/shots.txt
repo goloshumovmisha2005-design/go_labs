@@ -1,5 +1,5 @@
-# имя|ожидаемый_rc|команда
-01-registry|0|cd /home/user/go-course/au_guard && go test ./internal/agent -run 'TestRegistryRejectsBadDescriptors|TestRegistryRejectsDuplicate|TestBudgetsCannotBeRaised' -v -count=1 2>&1 | tail -24
-02-positive-cases|0|cd /home/user/go-course/au_guard && go test ./internal/agent -run 'TestRunFinal|TestRunReadOnce|TestRunReadTwice' -v -count=1 2>&1 | tail -24
-03-denials|0|cd /home/user/go-course/au_guard && go test ./internal/agent -run 'TestRunUnknownTool|TestRunRejectsMissingAndExtraArgument|TestRunWriteReturnsPendingWithoutEffect' -v -count=1 2>&1 | tail -24
-04-resume-limits-trace|0|cd /home/user/go-course/au_guard && go test ./internal/agent -run 'TestResumeExecutesOnceAndReplays|TestRunToolCallLimit|TestRunStepLimit|TestTraceHasNoSecrets' -v -count=1 2>&1 | tail -24
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-registry|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/agent -run 'TestRegistryRejectsBadDescriptors|TestRegistryRejectsDuplicate|TestBudgetsCannotBeRaised' -v -count=1 2>&1 | tail -24
+02-positive-cases|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/agent -run 'TestRunFinal|TestRunReadOnce|TestRunReadTwice' -v -count=1 2>&1 | tail -24
+03-denials|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/agent -run 'TestRunUnknownTool|TestRunRejectsMissingAndExtraArgument|TestRunWriteReturnsPendingWithoutEffect' -v -count=1 2>&1 | tail -24
+04-resume-limits-trace|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/agent -run 'TestResumeExecutesOnceAndReplays|TestRunToolCallLimit|TestRunStepLimit|TestTraceHasNoSecrets' -v -count=1 2>&1 | tail -24
