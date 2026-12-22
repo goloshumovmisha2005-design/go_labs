@@ -99,7 +99,7 @@ func TestLineBoundary(t *testing.T) {
 }
 
 func TestUnknownCommand(t *testing.T) {
-	code, _, _ := runCLI(t, "", "serve")
+	code, _, _ := runCLI(t, "", "frobnicate")
 	if code != 2 {
 		t.Fatalf("code=%d", code)
 	}

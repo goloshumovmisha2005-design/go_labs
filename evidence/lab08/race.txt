@@ -1,0 +1,2 @@
+ok  	example.org/auguard/internal/httpapi	1.095s
+ok  	example.org/auguard/internal/cli	1.030s
