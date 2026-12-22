@@ -9,11 +9,13 @@ import (
 	"net"
 	"net/http"
 	"os"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
 
 	"example.org/auguard/internal/authn"
+	"example.org/auguard/internal/buildinfo"
 	"example.org/auguard/internal/config"
 	"example.org/auguard/internal/events"
 	"example.org/auguard/internal/httpapi"
@@ -35,6 +37,8 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 		return runServe(ctx, args[1:], errOut)
 	case "token":
 		return runToken(args[1:], out, errOut)
+	case "version":
+		return runVersion(out)
 	default:
 		usage(errOut)
 		return 2
@@ -45,6 +49,20 @@ func usage(errOut io.Writer) {
 	fmt.Fprintln(errOut, "usage: au-guard ingest [--input -|FILE] [--workers N] [--queue N] [--max-events N] [--timeout D] [--hash-timeout D]")
 	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT] --tokens-file PATH [--artifact-root DIR] [--db PATH] [--debug-addr 127.0.0.1:6060]")
 	fmt.Fprintln(errOut, "usage: au-guard token init --out-dir DIR")
+	fmt.Fprintln(errOut, "usage: au-guard version")
+}
+
+func runVersion(out io.Writer) int {
+	enc := json.NewEncoder(out)
+	if err := enc.Encode(map[string]string{
+		"version":  buildinfo.Version,
+		"revision": buildinfo.Revision,
+		"go":       runtime.Version(),
+		"platform": runtime.GOOS + "/" + runtime.GOARCH,
+	}); err != nil {
+		return 4
+	}
+	return 0
 }
 
 func runIngest(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer) int {

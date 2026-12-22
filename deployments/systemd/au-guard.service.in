@@ -1,0 +1,19 @@
+[Unit]
+Description=au_guard local ingestion API
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=@HOME@/go-course/au_guard/bin/au-guard serve --addr 127.0.0.1:8080 --tokens-file @HOME@/.config/au_guard/tokens.json --artifact-root @HOME@/go-course/au_guard/var/artifacts --db @HOME@/go-course/au_guard/var/state.db
+WorkingDirectory=@HOME@/go-course/au_guard
+Restart=on-failure
+TimeoutStopSec=10
+NoNewPrivileges=yes
+UMask=0077
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@HOME@/go-course/au_guard/var
+
+[Install]
+WantedBy=default.target

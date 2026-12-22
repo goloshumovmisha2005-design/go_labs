@@ -1,0 +1,22 @@
+stages:
+  - gate
+  - release
+
+variables:
+  GOFLAGS: "-mod=vendor"
+  CGO_ENABLED: "1"
+
+gate:
+  stage: gate
+  tags: [alt-p11]
+  script:
+    - bash scripts/gate.sh
+
+release:
+  stage: release
+  tags: [alt-p11]
+  script:
+    - bash scripts/release.sh 0.13.0
+  artifacts:
+    paths:
+      - dist/

@@ -1,0 +1,11 @@
+== pinned targets ==
+govulncheck v1.8.0
+golangci-lint v2.14.0
+govulncheck=v1.8.0
+golangci-lint=v2.14.0 (checksum verified)
+Go: go1.27.5-X:nodwarf5
+Scanner: govulncheck@v1.8.0
+DB: https://vuln.go.dev
+DB updated: 2026-12-16 21:59:06 +0000 UTC
+
+golangci-lint has version 2.14.0 built with go1.27.0 from 114493f9 on 2026-09-24T11:07:15Z
