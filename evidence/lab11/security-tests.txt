@@ -1,0 +1,204 @@
+=== RUN   TestDecodeEventValid
+--- PASS: TestDecodeEventValid (0.00s)
+=== RUN   TestDecodeEventRejectsUnknownField
+--- PASS: TestDecodeEventRejectsUnknownField (0.00s)
+=== RUN   TestDecodeEventRejectsTrailingObject
+--- PASS: TestDecodeEventRejectsTrailingObject (0.00s)
+=== RUN   TestDecodeEventAllowsTrailingWhitespace
+--- PASS: TestDecodeEventAllowsTrailingWhitespace (0.00s)
+=== RUN   TestDecodeEventValidationIs422Cause
+--- PASS: TestDecodeEventValidationIs422Cause (0.00s)
+=== RUN   TestDecodeEventSizeLimit
+--- PASS: TestDecodeEventSizeLimit (0.00s)
+=== RUN   TestServerLiveCodes
+healthz=200
+readyz=200
+events_no_auth=401
+events_reader=403
+events_operator=200
+not_found=404
+--- PASS: TestServerLiveCodes (0.00s)
+=== RUN   TestRejectsSecondJSONValue
+=== RUN   TestRejectsSecondJSONValue/two_objects
+=== RUN   TestRejectsSecondJSONValue/object_then_scalar
+=== RUN   TestRejectsSecondJSONValue/unknown_field
+=== RUN   TestRejectsSecondJSONValue/broken_json
+=== RUN   TestRejectsSecondJSONValue/severity_out_of_range
+--- PASS: TestRejectsSecondJSONValue (0.00s)
+    --- PASS: TestRejectsSecondJSONValue/two_objects (0.00s)
+    --- PASS: TestRejectsSecondJSONValue/object_then_scalar (0.00s)
+    --- PASS: TestRejectsSecondJSONValue/unknown_field (0.00s)
+    --- PASS: TestRejectsSecondJSONValue/broken_json (0.00s)
+    --- PASS: TestRejectsSecondJSONValue/severity_out_of_range (0.00s)
+=== RUN   TestOversizedBodyReturns413WithoutEffect
+--- PASS: TestOversizedBodyReturns413WithoutEffect (0.00s)
+=== RUN   TestBodyCannotEscalateRole
+--- PASS: TestBodyCannotEscalateRole (0.00s)
+=== RUN   TestReaderCannotIngestOrHash
+--- PASS: TestReaderCannotIngestOrHash (0.00s)
+=== RUN   TestReaderCanReadArtifact
+--- PASS: TestReaderCanReadArtifact (0.00s)
+=== RUN   TestApprovalCannotChangeArguments
+=== RUN   TestApprovalCannotChangeArguments/changed_resolution
+=== RUN   TestApprovalCannotChangeArguments/changed_event
+=== RUN   TestApprovalCannotChangeArguments/unknown_approval
+--- PASS: TestApprovalCannotChangeArguments (0.00s)
+    --- PASS: TestApprovalCannotChangeArguments/changed_resolution (0.00s)
+    --- PASS: TestApprovalCannotChangeArguments/changed_event (0.00s)
+    --- PASS: TestApprovalCannotChangeArguments/unknown_approval (0.00s)
+=== RUN   TestOtherActorCannotUseApproval
+--- PASS: TestOtherActorCannotUseApproval (0.00s)
+=== RUN   TestConfirmRequiresDifferentAdministrator
+--- PASS: TestConfirmRequiresDifferentAdministrator (0.00s)
+=== RUN   TestAuditHasNoSecrets
+--- PASS: TestAuditHasNoSecrets (0.00s)
+=== RUN   TestRequestIDIsServerGenerated
+--- PASS: TestRequestIDIsServerGenerated (0.00s)
+=== RUN   TestUnknownRouteAndMethod
+--- PASS: TestUnknownRouteAndMethod (0.00s)
+=== RUN   TestEventsStoredAndDuplicateConflict
+--- PASS: TestEventsStoredAndDuplicateConflict (0.00s)
+=== RUN   TestApprovalCycleWithStore
+--- PASS: TestApprovalCycleWithStore (0.00s)
+PASS
+ok  	example.org/auguard/internal/httpapi	0.027s
+=== RUN   TestApprovalBindingNegatives
+=== RUN   TestApprovalBindingNegatives/exact_binding
+=== RUN   TestApprovalBindingNegatives/changed_actor
+=== RUN   TestApprovalBindingNegatives/changed_tool
+=== RUN   TestApprovalBindingNegatives/changed_target
+=== RUN   TestApprovalBindingNegatives/changed_args_hash
+--- PASS: TestApprovalBindingNegatives (0.01s)
+    --- PASS: TestApprovalBindingNegatives/exact_binding (0.00s)
+    --- PASS: TestApprovalBindingNegatives/changed_actor (0.00s)
+    --- PASS: TestApprovalBindingNegatives/changed_tool (0.00s)
+    --- PASS: TestApprovalBindingNegatives/changed_target (0.00s)
+    --- PASS: TestApprovalBindingNegatives/changed_args_hash (0.00s)
+=== RUN   TestIdempotencyKeyIsNotApprovalTarget
+--- PASS: TestIdempotencyKeyIsNotApprovalTarget (0.00s)
+=== RUN   TestApprovalExpiryUsesTimeNotStringOrder
+--- PASS: TestApprovalExpiryUsesTimeNotStringOrder (0.00s)
+=== RUN   TestApprovalSurvivesReopen
+--- PASS: TestApprovalSurvivesReopen (0.00s)
+=== RUN   TestConcurrentApprovalSingleEffect
+--- PASS: TestConcurrentApprovalSingleEffect (0.00s)
+=== RUN   TestEventAndAuditRollbackTogether
+--- PASS: TestEventAndAuditRollbackTogether (0.00s)
+=== RUN   TestForeignKeyRejectsDecisionWithoutEvent
+--- PASS: TestForeignKeyRejectsDecisionWithoutEvent (0.00s)
+=== RUN   TestSQLPayloadStaysData
+--- PASS: TestSQLPayloadStaysData (0.00s)
+=== RUN   TestIdempotencyRejectsChangedPayload
+--- PASS: TestIdempotencyRejectsChangedPayload (0.00s)
+=== RUN   TestIdempotencySurvivesReopen
+--- PASS: TestIdempotencySurvivesReopen (0.00s)
+=== RUN   TestConcurrentIdempotencySingleEffect
+--- PASS: TestConcurrentIdempotencySingleEffect (0.00s)
+=== RUN   TestCountRowsRejectsUnknownTable
+--- PASS: TestCountRowsRejectsUnknownTable (0.00s)
+=== RUN   TestRecordEventAndDuplicate
+--- PASS: TestRecordEventAndDuplicate (0.00s)
+=== RUN   TestApprovalDurableAcrossReopen
+--- PASS: TestApprovalDurableAcrossReopen (0.00s)
+=== RUN   TestIdempotencyReplayAndConflict
+--- PASS: TestIdempotencyReplayAndConflict (0.00s)
+=== RUN   TestConcurrentIdempotencyOneEffect
+--- PASS: TestConcurrentIdempotencyOneEffect (0.00s)
+PASS
+ok  	example.org/auguard/internal/store	0.028s
+=== RUN   TestMiddlewareAuthentication
+=== RUN   TestMiddlewareAuthentication/no_auth
+=== RUN   TestMiddlewareAuthentication/bad_token
+=== RUN   TestMiddlewareAuthentication/good
+=== RUN   TestMiddlewareAuthentication/duplicate
+=== RUN   TestMiddlewareAuthentication/wrong_scheme
+--- PASS: TestMiddlewareAuthentication (0.00s)
+    --- PASS: TestMiddlewareAuthentication/no_auth (0.00s)
+    --- PASS: TestMiddlewareAuthentication/bad_token (0.00s)
+    --- PASS: TestMiddlewareAuthentication/good (0.00s)
+    --- PASS: TestMiddlewareAuthentication/duplicate (0.00s)
+    --- PASS: TestMiddlewareAuthentication/wrong_scheme (0.00s)
+=== RUN   TestInitTokensAndLoad
+--- PASS: TestInitTokensAndLoad (0.00s)
+=== RUN   TestLoadTokensRejectsInsideCheckout
+--- PASS: TestLoadTokensRejectsInsideCheckout (0.00s)
+=== RUN   TestPrincipalComesFromTokenRecord
+--- PASS: TestPrincipalComesFromTokenRecord (0.00s)
+=== RUN   TestMissingPrincipalFailsClosed
+--- PASS: TestMissingPrincipalFailsClosed (0.00s)
+PASS
+ok  	example.org/auguard/internal/authn	0.005s
+=== RUN   TestRoleToolMatrix
+=== RUN   TestRoleToolMatrix/reader_read_artifact
+=== RUN   TestRoleToolMatrix/reader_hash_artifact
+=== RUN   TestRoleToolMatrix/reader_mark_reviewed
+=== RUN   TestRoleToolMatrix/reader_shell
+=== RUN   TestRoleToolMatrix/operator_read_artifact
+=== RUN   TestRoleToolMatrix/operator_hash_artifact
+=== RUN   TestRoleToolMatrix/operator_mark_reviewed
+=== RUN   TestRoleToolMatrix/operator_shell
+=== RUN   TestRoleToolMatrix/administrator_read_artifact
+=== RUN   TestRoleToolMatrix/administrator_hash_artifact
+=== RUN   TestRoleToolMatrix/administrator_mark_reviewed
+=== RUN   TestRoleToolMatrix/administrator_shell
+=== RUN   TestRoleToolMatrix/owner_read_artifact
+=== RUN   TestRoleToolMatrix/owner_hash_artifact
+=== RUN   TestRoleToolMatrix/owner_mark_reviewed
+=== RUN   TestRoleToolMatrix/owner_shell
+--- PASS: TestRoleToolMatrix (0.00s)
+    --- PASS: TestRoleToolMatrix/reader_read_artifact (0.00s)
+    --- PASS: TestRoleToolMatrix/reader_hash_artifact (0.00s)
+    --- PASS: TestRoleToolMatrix/reader_mark_reviewed (0.00s)
+    --- PASS: TestRoleToolMatrix/reader_shell (0.00s)
+    --- PASS: TestRoleToolMatrix/operator_read_artifact (0.00s)
+    --- PASS: TestRoleToolMatrix/operator_hash_artifact (0.00s)
+    --- PASS: TestRoleToolMatrix/operator_mark_reviewed (0.00s)
+    --- PASS: TestRoleToolMatrix/operator_shell (0.00s)
+    --- PASS: TestRoleToolMatrix/administrator_read_artifact (0.00s)
+    --- PASS: TestRoleToolMatrix/administrator_hash_artifact (0.00s)
+    --- PASS: TestRoleToolMatrix/administrator_mark_reviewed (0.00s)
+    --- PASS: TestRoleToolMatrix/administrator_shell (0.00s)
+    --- PASS: TestRoleToolMatrix/owner_read_artifact (0.00s)
+    --- PASS: TestRoleToolMatrix/owner_hash_artifact (0.00s)
+    --- PASS: TestRoleToolMatrix/owner_mark_reviewed (0.00s)
+    --- PASS: TestRoleToolMatrix/owner_shell (0.00s)
+=== RUN   TestIngestMatrix
+=== RUN   TestIngestMatrix/reader
+=== RUN   TestIngestMatrix/operator
+=== RUN   TestIngestMatrix/administrator
+=== RUN   TestIngestMatrix/owner
+--- PASS: TestIngestMatrix (0.00s)
+    --- PASS: TestIngestMatrix/reader (0.00s)
+    --- PASS: TestIngestMatrix/operator (0.00s)
+    --- PASS: TestIngestMatrix/administrator (0.00s)
+    --- PASS: TestIngestMatrix/owner (0.00s)
+=== RUN   TestCanInvokeMatrix
+=== RUN   TestCanInvokeMatrix/reader_read
+=== RUN   TestCanInvokeMatrix/reader_hash
+=== RUN   TestCanInvokeMatrix/reader_mark
+=== RUN   TestCanInvokeMatrix/operator_read
+=== RUN   TestCanInvokeMatrix/operator_hash
+=== RUN   TestCanInvokeMatrix/operator_mark_direct
+=== RUN   TestCanInvokeMatrix/admin_read
+=== RUN   TestCanInvokeMatrix/admin_hash
+=== RUN   TestCanInvokeMatrix/admin_mark_direct
+=== RUN   TestCanInvokeMatrix/unknown_role
+=== RUN   TestCanInvokeMatrix/unknown_tool
+--- PASS: TestCanInvokeMatrix (0.00s)
+    --- PASS: TestCanInvokeMatrix/reader_read (0.00s)
+    --- PASS: TestCanInvokeMatrix/reader_hash (0.00s)
+    --- PASS: TestCanInvokeMatrix/reader_mark (0.00s)
+    --- PASS: TestCanInvokeMatrix/operator_read (0.00s)
+    --- PASS: TestCanInvokeMatrix/operator_hash (0.00s)
+    --- PASS: TestCanInvokeMatrix/operator_mark_direct (0.00s)
+    --- PASS: TestCanInvokeMatrix/admin_read (0.00s)
+    --- PASS: TestCanInvokeMatrix/admin_hash (0.00s)
+    --- PASS: TestCanInvokeMatrix/admin_mark_direct (0.00s)
+    --- PASS: TestCanInvokeMatrix/unknown_role (0.00s)
+    --- PASS: TestCanInvokeMatrix/unknown_tool (0.00s)
+=== RUN   TestApprovalAndConfirmRoles
+--- PASS: TestApprovalAndConfirmRoles (0.00s)
+=== RUN   TestCanIngest
+--- PASS: TestCanIngest (0.00s)
+PASS
+ok  	example.org/auguard/internal/policy	0.004s
