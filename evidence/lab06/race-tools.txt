@@ -1,0 +1,1 @@
+ok  	example.org/auguard/internal/tools	1.014s

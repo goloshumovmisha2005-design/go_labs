@@ -1,0 +1,8 @@
+=== RUN   TestReadEscapeLinkRejected
+--- PASS: TestReadEscapeLinkRejected (0.00s)
+=== RUN   TestReadFIFODoesNotHang
+--- PASS: TestReadFIFODoesNotHang (0.00s)
+=== RUN   TestReadSizeBoundary
+--- PASS: TestReadSizeBoundary (0.00s)
+PASS
+ok  	example.org/auguard/internal/tools	0.003s

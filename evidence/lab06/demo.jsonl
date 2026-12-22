@@ -1,0 +1,2 @@
+{"path":"alpha.txt","bytes":20,"sha256":"a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b"}
+{"event_id":"demo_1","artifact":"alpha.txt","bytes":20,"sha256":"a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b","status":"read"}
