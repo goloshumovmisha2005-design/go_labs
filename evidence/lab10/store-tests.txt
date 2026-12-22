@@ -1,0 +1,12 @@
+=== RUN   TestRecordEventAndDuplicate
+--- PASS: TestRecordEventAndDuplicate (0.00s)
+=== RUN   TestEventAndAuditRollbackTogether
+--- PASS: TestEventAndAuditRollbackTogether (0.00s)
+=== RUN   TestApprovalDurableAcrossReopen
+--- PASS: TestApprovalDurableAcrossReopen (0.00s)
+=== RUN   TestIdempotencyReplayAndConflict
+--- PASS: TestIdempotencyReplayAndConflict (0.00s)
+=== RUN   TestConcurrentIdempotencyOneEffect
+--- PASS: TestConcurrentIdempotencyOneEffect (0.00s)
+PASS
+ok  	example.org/auguard/internal/store	0.009s

@@ -18,6 +18,7 @@ import (
 	"example.org/auguard/internal/events"
 	"example.org/auguard/internal/httpapi"
 	"example.org/auguard/internal/pipeline"
+	"example.org/auguard/internal/store"
 	"example.org/auguard/internal/tools"
 )
 
@@ -41,7 +42,7 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 
 func usage(errOut io.Writer) {
 	fmt.Fprintln(errOut, "usage: au-guard ingest [--input -|FILE] [--workers N] [--queue N] [--max-events N] [--timeout D] [--hash-timeout D]")
-	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT] --tokens-file PATH [--artifact-root DIR]")
+	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT] --tokens-file PATH [--artifact-root DIR] [--db PATH]")
 	fmt.Fprintln(errOut, "usage: au-guard token init --out-dir DIR")
 }
 
@@ -139,17 +140,14 @@ func (ruleIngestor) Ingest(ctx context.Context, e events.Event) (events.Decision
 	return pipeline.RuleHandler{}.Handle(ctx, e)
 }
 
-type readyTrue struct{}
-
-func (readyTrue) Ready() bool { return true }
-
 func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 	addr := "127.0.0.1:8080"
 	tokensFile := ""
 	artifactRoot := "var/artifacts"
+	dbPath := "var/state.db"
 	for i := 0; i < len(args); i++ {
 		switch args[i] {
-		case "--addr", "--tokens-file", "--artifact-root":
+		case "--addr", "--tokens-file", "--artifact-root", "--db":
 		default:
 			fmt.Fprintf(errOut, "unknown flag %s\n", args[i])
 			return 2
@@ -166,6 +164,8 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 			tokensFile = args[i]
 		case "--artifact-root":
 			artifactRoot = args[i]
+		case "--db":
+			dbPath = args[i]
 		}
 	}
 	host, _, err := net.SplitHostPort(addr)
@@ -203,12 +203,20 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 		fmt.Fprintln(errOut, "hash configuration invalid")
 		return 2
 	}
-	server := httpapi.NewServer(ruleIngestor{}, readyTrue{}, httpapi.Deps{
+	openCtx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	st, err := store.Open(openCtx, dbPath)
+	cancel()
+	if err != nil {
+		fmt.Fprintln(errOut, "store unavailable")
+		return 4
+	}
+	defer st.Close()
+
+	server := httpapi.NewServer(ruleIngestor{}, st, httpapi.Deps{
 		Records:   records,
 		Artifacts: artifacts,
 		Hasher:    hasher,
-		Approvals: authn.NewApprovalStore(),
-		Reviews:   &tools.ReviewLog{},
+		Store:     st,
 	})
 	httpServer := &http.Server{
 		Addr:              addr,

@@ -7,8 +7,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
-
-	"example.org/auguard/internal/httpapi"
 )
 
 func liveCode(t *testing.T, ts *httptest.Server, method, path, token string, body []byte) int {
@@ -30,11 +28,10 @@ func liveCode(t *testing.T, ts *httptest.Server, method, path, token string, bod
 }
 
 func TestServerLiveCodes(t *testing.T) {
-	h := newTestServer(t, &fakeIngestor{}, httpapi.Deps{})
+	h, _ := newTestServer(t)
 	ts := httptest.NewServer(h)
 	defer ts.Close()
-
-	valid := []byte(`{"id":"evt-1","kind":"auth","severity":2,"message":"m"}`)
+	valid := []byte(`{"id":"evt-live","kind":"auth","severity":2,"message":"m"}`)
 	checks := []struct {
 		name   string
 		method string
