@@ -1,0 +1,29 @@
+ok  	example.org/auguard/cmd/au-guard	0.009s
+ok  	example.org/auguard/internal/cli	0.004s
+ok  	example.org/auguard/internal/config	0.002s
+ok  	example.org/auguard/internal/events	0.003s
+ok  	example.org/auguard/internal/pipeline	0.004s
+?   	example.org/auguard/scripts	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.035s
+ok  	example.org/auguard/internal/cli	1.027s
+ok  	example.org/auguard/internal/config	1.009s
+ok  	example.org/auguard/internal/events	1.008s
+ok  	example.org/auguard/internal/pipeline	1.019s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+[main b6d8d5b] lab05: harden pool cancellation and shutdown
+ 12 files changed, 519 insertions(+), 5 deletions(-)
+ create mode 100644 cmd/au-guard/main_test.go
+ create mode 100644 evidence/lab05/check.txt
+ create mode 100644 evidence/lab05/deadlock-before.txt
+ create mode 100644 evidence/lab05/experiments.txt
+ create mode 100644 evidence/lab05/race-after.txt
+ create mode 100644 evidence/lab05/race-before.txt
+ create mode 100644 evidence/lab05/race-full.txt
+ create mode 100644 evidence/lab05/stability.txt
+ create mode 100644 internal/cli/lifecycle_test.go
+ create mode 100755 scripts/lab05-experiments.sh
+ЛР5 готова: тег lab05

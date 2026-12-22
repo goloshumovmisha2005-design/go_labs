@@ -1,0 +1,54 @@
+{
+  "facts": {
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release; echo \"$PRETTY_NAME\""
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr05.cgo_enabled": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "go env CGO_ENABLED"
+    },
+    "lr05.gcc_version": {
+      "value": "x86_64-alt-linux-gcc (GCC) 13.2.1 20240128 (ALT Sisyphus 13.2.1-alt3)",
+      "status": "measured",
+      "cmd": "gcc --version | head -1"
+    },
+    "lr05.race_lines": {
+      "value": "pool.go:152 (read/write и write/write), горутины созданы pool.go:142",
+      "status": "measured",
+      "cmd": "head -40 evidence/lab05/race-before.txt"
+    },
+    "lr05.leak_result": {
+      "value": "PASS (ok 0.003s)",
+      "status": "measured",
+      "cmd": "go test ./internal/pipeline -run TestPoolNoGoroutineLeak -v"
+    },
+    "lr05.stability": {
+      "value": "ok, 20 повторов без DATA RACE (0.015s)",
+      "status": "measured",
+      "cmd": "go test ./internal/pipeline -run TestPoolStats -count=20 (race-after.txt)"
+    },
+    "lr05.stdin_exit": {
+      "value": "130",
+      "status": "measured",
+      "cmd": "measure05.sh: SIGINT при заблокированном stdin"
+    },
+    "lr05.stdin_ms": {
+      "value": "2",
+      "status": "measured",
+      "cmd": "measure05.sh: время от SIGINT до выхода"
+    },
+    "lr05.commit": {
+      "value": "b6d8d5bbfdf674153fa050cbeeef93944ef03d5c",
+      "status": "measured",
+      "cmd": "git -C ~/go-course/au_guard rev-parse HEAD"
+    }
+  }
+}
