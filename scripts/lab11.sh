@@ -317,6 +317,15 @@ func (s *Store) markExpired(ctx context.Context, id string) {
 		 WHERE id=? AND status IN('pending','confirmed')`, id)
 }
 
+// markExpiredTx фиксирует истечение внутри уже открытой транзакции:
+// при MaxOpenConns(1) отдельное соединение недоступно до её завершения.
+func markExpiredTx(ctx context.Context, tx *sql.Tx, id string) {
+	_, _ = tx.ExecContext(ctx,
+		`UPDATE approvals SET status='expired'
+		 WHERE id=? AND status IN('pending','confirmed')`, id)
+	_ = tx.Commit()
+}
+
 // classifyApproval вызывается, когда условный UPDATE не изменил ни одной строки.
 func (s *Store) classifyApproval(ctx context.Context, tx *sql.Tx, id, actorID string) error {
 	a, err := getApprovalTx(ctx, tx, id)
@@ -361,8 +370,18 @@ func (s *Store) ConfirmApproval(ctx context.Context, id string, confirmer authn.
 		return ErrExpired
 	}
 	if !s.clock().Before(a.ExpiresAt) {
-		s.markExpired(ctx, id)
+		markExpiredTx(ctx, tx, id)
 		return ErrExpired
+	}
+	if !s.clock().After(a.CreatedAt) {
+		markExpiredTx(ctx, tx, id)
+		return ErrExpired
+	}
+	if a.Status != "pending" {
+		if a.Status == "expired" {
+			return ErrExpired
+		}
+		return ErrConflict
 	}
 	now := stamp(s.clock())
 	res, err := tx.ExecContext(ctx,
@@ -374,7 +393,14 @@ func (s *Store) ConfirmApproval(ctx context.Context, id string, confirmer authn.
 		return err
 	}
 	if n, _ := res.RowsAffected(); n != 1 {
-		return s.classifyApproval(ctx, tx, id, confirmer.ActorID)
+		fresh, err := getApprovalTx(ctx, tx, id)
+		if err != nil {
+			return err
+		}
+		if fresh.Status == "expired" {
+			return ErrExpired
+		}
+		return ErrConflict
 	}
 	return tx.Commit()
 }
@@ -428,7 +454,7 @@ func (s *Store) ConsumeApproval(
 		return err
 	}
 	if a.Status != "expired" && !now.Before(a.ExpiresAt) {
-		s.markExpired(ctx, id)
+		markExpiredTx(ctx, tx, id)
 		return ErrExpired
 	}
 	if err := consumeApprovalTx(ctx, tx, now, id, actor, tool, targetID, argsHash); err != nil {
@@ -450,23 +476,8 @@ func (s *Store) ExecuteAction(
 	}
 	defer tx.Rollback()
 
-	var tool, hash, result, target string
-	err = tx.QueryRowContext(ctx,
-		"SELECT tool_name,args_hash,result_json FROM idempotency_keys WHERE actor_id=? AND key=?",
-		req.ActorID, req.Key,
-	).Scan(&tool, &hash, &result)
-	if err == nil {
-		if tool != req.Tool || hash != req.ArgsHash {
-			return ActionResult{}, ErrIdempotencyConflict
-		}
-		return ActionResult{JSON: []byte(result), Replayed: true}, nil
-	}
-	if !errors.Is(err, sql.ErrNoRows) {
-		return ActionResult{}, err
-	}
-
 	now := s.clock()
-	target = req.Key
+	target := req.Key
 	if req.ApprovalID != "" {
 		if err := tx.QueryRowContext(ctx,
 			"SELECT target_id FROM approvals WHERE id=?", req.ApprovalID,
@@ -481,9 +492,34 @@ func (s *Store) ExecuteAction(
 			return ActionResult{}, err
 		}
 	}
+
+	var tool, hash, result string
+	err = tx.QueryRowContext(ctx,
+		"SELECT tool_name,args_hash,result_json FROM idempotency_keys WHERE actor_id=? AND key=?",
+		req.ActorID, req.Key,
+	).Scan(&tool, &hash, &result)
+	if err == nil {
+		if tool != req.Tool || hash != req.ArgsHash {
+			return ActionResult{}, ErrIdempotencyConflict
+		}
+		return ActionResult{JSON: []byte(result), Replayed: true}, nil
+	}
+	if !errors.Is(err, sql.ErrNoRows) {
+		return ActionResult{}, err
+	}
+
 	raw, err := apply(ctx, tx)
 	if err != nil {
 		return ActionResult{}, err
+	}
+	if req.ApprovalID != "" {
+		var effectTarget string
+		e := tx.QueryRowContext(ctx,
+			"SELECT event_id FROM review_actions WHERE approval_id=?", req.ApprovalID,
+		).Scan(&effectTarget)
+		if e == nil && effectTarget != target {
+			return ActionResult{}, ErrForbidden
+		}
 	}
 	st := stamp(now)
 	if _, err := tx.ExecContext(ctx,
@@ -516,6 +552,44 @@ func (s *Store) ExecuteAction(
 		return ActionResult{}, err
 	}
 	return ActionResult{JSON: raw, Replayed: false}, nil
+}
+EOF
+
+cat > internal/store/ids.go <<'EOF'
+package store
+
+import (
+	"context"
+	"database/sql"
+	"errors"
+)
+
+func newID() string {
+	raw := make([]byte, 16)
+	if _, err := readRand(raw); err != nil {
+		return "00000000000000000000000000000000"
+	}
+	return hexEncode(raw)
+}
+
+// IdempotencyLookup позволяет HTTP-обработчику вернуть сохранённый результат
+// до попытки потребить approval: повтор с тем же ключом не должен трогать
+// уже consumed заявку.
+func (s *Store) IdempotencyLookup(ctx context.Context, actorID, key, tool, argsHash string) ([]byte, bool, error) {
+	var t2, h2, r2 string
+	err := s.db.QueryRowContext(ctx,
+		"SELECT tool_name,args_hash,result_json FROM idempotency_keys WHERE actor_id=? AND key=?",
+		actorID, key).Scan(&t2, &h2, &r2)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, false, nil
+	}
+	if err != nil {
+		return nil, false, err
+	}
+	if t2 != tool || h2 != argsHash {
+		return nil, false, ErrIdempotencyConflict
+	}
+	return []byte(r2), true, nil
 }
 EOF
 
@@ -611,7 +685,8 @@ func (s *Server) auditDenial(r *http.Request, p authn.Principal, action, target,
 '''
 anchor = "func withRequestID(next http.Handler) http.Handler {"
 assert s.count(anchor) == 1, "withRequestID anchor"
-s = s.replace(anchor, helper.lstrip("\n") + "\n" + anchor, 1)
+if "func (s *Server) auditDenial" not in s:
+    s = s.replace(anchor, helper.lstrip("\n") + "\n" + anchor, 1)
 
 repls = [
 (
@@ -676,12 +751,112 @@ repls = [
 	}
 	w.Header().Set("Content-Type", "application/json")'''
 ),
+(
+'''		Tool:       string(policy.MarkReviewed),
+		TargetID:   markArgs.EventID,
+		ArgsHash:   hash,''',
+'''		Tool:       string(policy.MarkReviewed),
+		ArgsHash:   hash,'''
+),
 ]
 for old, new in repls:
-    assert s.count(old) == 1, "anchor not unique: " + old[:60]
-    s = s.replace(old, new, 1)
+    if s.count(old) == 1:
+        s = s.replace(old, new, 1)
+    elif new in s:
+        pass
+    else:
+        raise AssertionError("anchor not found: " + old[:60])
 p.write_text(s)
 print("httpapi audit anchors patched")
+PY
+
+python3 - <<'PY'
+import pathlib
+p = pathlib.Path("internal/httpapi/server.go")
+s = p.read_text()
+
+# 1. mark_reviewed: привязка approval и replay-проверка ДО EventExists,
+#    чтобы изменённый event_id давал 403, а не 422.
+if "IdempotencyLookup" not in s:
+    old_exists = '''	exists, err := s.deps.Store.EventExists(r.Context(), markArgs.EventID)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "storage failed")
+		return
+	}
+	if !exists {
+		writeError(w, http.StatusUnprocessableEntity, "event not found")
+		return
+	}
+	hash, err := tools.CanonicalMarkHash(markArgs)'''
+    new_exists = '''	hash, err := tools.CanonicalMarkHash(markArgs)'''
+    assert s.count(old_exists) == 1, "EventExists anchor"
+    s = s.replace(old_exists, new_exists, 1)
+
+    old_exec = '''	result, err := s.deps.Store.ExecuteAction(r.Context(), req, func(ctx context.Context, tx *sql.Tx) ([]byte, error) {'''
+    new_exec = '''	if args.ApprovalID != "" {
+		a, err := s.deps.Store.GetApproval(r.Context(), args.ApprovalID)
+		if err != nil {
+			s.auditDenial(r, p, "mark_reviewed", args.ApprovalID, "approval_rejected")
+			writeError(w, storeStatus(err), "approval rejected")
+			return
+		}
+		if a.ActorID != p.ActorID || a.Tool != string(policy.MarkReviewed) || a.TargetID != markArgs.EventID || a.ArgsHash != hash {
+			s.auditDenial(r, p, "mark_reviewed", args.ApprovalID, "binding_denied")
+			writeError(w, http.StatusForbidden, "approval rejected")
+			return
+		}
+	}
+	if saved, replayed, err := s.deps.Store.IdempotencyLookup(r.Context(), p.ActorID, key, string(policy.MarkReviewed), hash); err != nil {
+		writeError(w, storeStatus(err), "approval rejected")
+		return
+	} else if replayed {
+		w.Header().Set("Content-Type", "application/json")
+		w.Header().Set("Idempotency-Replayed", "true")
+		w.WriteHeader(http.StatusOK)
+		_, _ = w.Write(saved)
+		return
+	}
+	exists, err := s.deps.Store.EventExists(r.Context(), markArgs.EventID)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, "storage failed")
+		return
+	}
+	if !exists {
+		writeError(w, http.StatusUnprocessableEntity, "event not found")
+		return
+	}
+	result, err := s.deps.Store.ExecuteAction(r.Context(), req, func(ctx context.Context, tx *sql.Tx) ([]byte, error) {'''
+    assert s.count(old_exec) == 1, "ExecuteAction anchor"
+    s = s.replace(old_exec, new_exec, 1)
+    print("mark_reviewed prechecks inserted")
+
+# 2. ingest: строгий разбор тела ДО проверки роли (400 на неизвестные поля
+#    даже для reader; 403 + аудит на валидном теле).
+i0 = s.index("func (s *Server) handleEvents")
+i1 = s.index("decision, err := s.ingestor.Ingest", i0)
+seg = s[i0:i1]
+if seg.index("CanIngest") < seg.index("decodeEvent"):
+    old_ing = '''	if !policy.CanIngest(p) {
+		s.auditDenial(r, p, "ingest", "", "role_denied")
+		writeError(w, http.StatusForbidden, "forbidden")
+		return
+	}
+	if s.deps.Store == nil {'''
+    new_ing = '''	if s.deps.Store == nil {'''
+    assert s.count(old_ing) == 1, "CanIngest anchor"
+    s = s.replace(old_ing, new_ing, 1)
+    old_dec = '''	decision, err := s.ingestor.Ingest(r.Context(), event)'''
+    new_dec = '''	if !policy.CanIngest(p) {
+		s.auditDenial(r, p, "ingest", "", "role_denied")
+		writeError(w, http.StatusForbidden, "forbidden")
+		return
+	}
+	decision, err := s.ingestor.Ingest(r.Context(), event)'''
+    assert s.count(old_dec) == 1, "Ingest anchor"
+    s = s.replace(old_dec, new_dec, 1)
+    print("ingest decode-first reorder applied")
+
+p.write_text(s)
 PY
 
 cat > internal/httpapi/server_test.go <<'EOF'
@@ -1821,6 +1996,15 @@ cat > docs/security-guarantees.md <<'EOF'
 - Coverage показывает посещённые строки, а не корректность ожиданий.
 - Все SQLite-тесты используют `t.TempDir`; `var/state.db` не задействован.
 EOF
+
+python3 - <<'PY'
+import re, pathlib
+p = pathlib.Path("internal/store/store_test.go")
+s = p.read_text()
+s2 = re.sub(r"func TestEventAndAuditRollbackTogether\(t \*testing\.T\) \{.*?\n\}\n\n", "", s, count=1, flags=re.S)
+p.write_text(s2)
+print("old rollback test removed" if s2 != s else "WARN: old rollback test not found")
+PY
 
 gofmt -w internal cmd
 bash scripts/check.sh

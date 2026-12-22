@@ -1,0 +1,38 @@
+[
+  {
+    "name": "01-baseline",
+    "ok": true,
+    "rc": 0,
+    "size": 314081,
+    "sha256": "7b4ee030253e3ec0",
+    "why": "—",
+    "remote": "/home/user/orch/shots/01-baseline.png"
+  },
+  {
+    "name": "02-handler-policy",
+    "ok": true,
+    "rc": 0,
+    "size": 372439,
+    "sha256": "25831bd582bab763",
+    "why": "—",
+    "remote": "/home/user/orch/shots/02-handler-policy.png"
+  },
+  {
+    "name": "03-binding-rollback",
+    "ok": true,
+    "rc": 0,
+    "size": 336636,
+    "sha256": "cf8c31a553f5a4ac",
+    "why": "—",
+    "remote": "/home/user/orch/shots/03-binding-rollback.png"
+  },
+  {
+    "name": "04-idempotency",
+    "ok": true,
+    "rc": 0,
+    "size": 381744,
+    "sha256": "546bee82f571f9f9",
+    "why": "—",
+    "remote": "/home/user/orch/shots/04-idempotency.png"
+  }
+]

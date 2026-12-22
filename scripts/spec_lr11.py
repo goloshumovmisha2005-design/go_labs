@@ -218,7 +218,7 @@ SPEC = {
       "git add -A",
       'git commit -m "lab11: add security regression suite"',
       "git tag lab11", "git rev-parse HEAD"]},
-    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr11.commit], тег — lab11. "
+    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr11.commit], тег — lab11. Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab11)."
                           "Файл базы с рабочими данными и токены в сдачу не входят."},
 
     {"kind": "h2", "text": "Пояснения к решениям"},

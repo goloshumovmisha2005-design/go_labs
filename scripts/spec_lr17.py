@@ -191,7 +191,7 @@ SPEC = {
       "git add -A",
       'git commit -m "lab17: add deterministic security evaluation"',
       "git tag lab17", "git rev-parse HEAD"]},
-    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr17.commit], тег — lab17. "
+    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr17.commit], тег — lab17. Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab17)."
                           "Tokens, содержимое домашнего каталога и настоящие материалы "
                           "в сдачу не входят."},
 

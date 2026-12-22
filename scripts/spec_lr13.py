@@ -235,7 +235,7 @@ SPEC = {
       "git add -A",
       'git commit -m "lab13: add supply chain gates and ALT release"',
       "git tag lab13", "git rev-parse HEAD"]},
-    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr13.commit], тег — lab13."},
+    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr13.commit], тег — lab13. Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab13)."},
 
     {"kind": "h2", "text": "Пояснения к решениям"},
     {"kind": "qa", "items": [

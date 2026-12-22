@@ -214,7 +214,7 @@ SPEC = {
       "git add -A",
       'git commit -m "lab14: add provider adapters"',
       "git tag lab14", "git rev-parse HEAD"]},
-    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr14.commit], тег — lab14. "
+    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr14.commit], тег — lab14. Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab14)."
                           "В CLI выбран replay по умолчанию; HTTP-режим включается "
                           "только явной конфигурацией, запуск без ключа оставляет replay "
                           "доступным. Ключ и реальные ответы провайдера в Git не "

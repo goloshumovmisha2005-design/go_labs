@@ -190,7 +190,7 @@ SPEC = {
       "git add -A",
       'git commit -m "lab12: add fuzzing profiling and safe observability"',
       "git tag lab12", "git rev-parse HEAD"]},
-    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr12.commit], тег — lab12."},
+    {"kind": "p", "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr12.commit], тег — lab12. Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab12)."},
 
     {"kind": "h2", "text": "Пояснения к решениям"},
     {"kind": "qa", "items": [

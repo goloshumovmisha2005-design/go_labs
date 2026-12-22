@@ -1,0 +1,52 @@
+httpapi audit anchors patched
+WARN: old rollback test not found
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.014s
+ok  	example.org/auguard/internal/authn	0.005s
+ok  	example.org/auguard/internal/cli	0.007s
+ok  	example.org/auguard/internal/config	0.004s
+ok  	example.org/auguard/internal/events	0.002s
+ok  	example.org/auguard/internal/httpapi	0.032s
+ok  	example.org/auguard/internal/pipeline	0.003s
+ok  	example.org/auguard/internal/policy	0.004s
+ok  	example.org/auguard/internal/store	0.026s
+ok  	example.org/auguard/internal/tools	0.111s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.025s
+ok  	example.org/auguard/internal/authn	1.010s
+ok  	example.org/auguard/internal/cli	1.024s
+ok  	example.org/auguard/internal/config	1.008s
+ok  	example.org/auguard/internal/events	1.009s
+ok  	example.org/auguard/internal/httpapi	1.098s
+ok  	example.org/auguard/internal/pipeline	1.020s
+ok  	example.org/auguard/internal/policy	1.008s
+ok  	example.org/auguard/internal/store	1.044s
+ok  	example.org/auguard/internal/tools	1.125s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+[main ece704e] lab11: add security regression suite
+ 23 files changed, 1905 insertions(+), 153 deletions(-)
+ create mode 100644 docs/security-guarantees.md
+ create mode 100644 evidence/lab11/check.txt
+ create mode 100644 evidence/lab11/coverage-run-log.txt
+ create mode 100644 evidence/lab11/coverage-run.txt
+ create mode 100644 evidence/lab11/coverage-summary.txt
+ create mode 100644 evidence/lab11/coverage.txt
+ create mode 100644 evidence/lab11/race.txt
+ create mode 100644 evidence/lab11/security-guarantees.md
+ create mode 100644 evidence/lab11/security-tests.txt
+ create mode 100644 evidence/lab11/test.txt
+ create mode 100644 evidence/lab11/vet.txt
+ create mode 100644 internal/authn/principal_test.go
+ create mode 100644 internal/httpapi/regression_test.go
+ create mode 100644 internal/policy/matrix_test.go
+ create mode 100644 internal/store/approval_test.go
+ create mode 100644 internal/store/audit.go
+ create mode 100644 internal/store/ids.go
+ create mode 100644 internal/store/regression_test.go
+ create mode 100755 scripts/lab11-coverage.sh
+ЛР11 готова: тег lab11
