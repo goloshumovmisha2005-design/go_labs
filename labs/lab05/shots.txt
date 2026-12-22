@@ -1,0 +1,5 @@
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-race-before|0|WARNING: DATA RACE|cd /home/user/go-course/au_guard && head -30 evidence/lab05/race-before.txt
+02-race-after|0|ok|cd /home/user/go-course/au_guard && CGO_ENABLED=1 go test -race ./internal/pipeline -run TestPoolStats -count=20
+03-deadline|0|PASS|cd /home/user/go-course/au_guard && head -6 evidence/lab05/deadlock-before.txt && go test ./internal/pipeline -run TestPoolTenFast -v
+04-child-tests|0|PASS|cd /home/user/go-course/au_guard && go test ./cmd/au-guard -run TestShutdownBlocked -v

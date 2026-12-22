@@ -41,9 +41,24 @@
       "cmd": "measure05.sh: SIGINT при заблокированном stdin"
     },
     "lr05.stdin_ms": {
-      "value": "2",
+      "value": "1",
       "status": "measured",
-      "cmd": "measure05.sh: время от SIGINT до выхода"
+      "cmd": "measure05b.sh: время от SIGINT до выхода"
+    },
+    "lr05.stdout_exit": {
+      "value": "130",
+      "status": "measured",
+      "cmd": "measure05b.sh: SIGINT при заполненном stdout (pipe 4096)"
+    },
+    "lr05.stdout_ms": {
+      "value": "0",
+      "status": "measured",
+      "cmd": "measure05b.sh: время от SIGINT до выхода"
+    },
+    "lr05.queued": {
+      "value": "4096",
+      "status": "measured",
+      "cmd": "measure05b.sh: ioctl TIOCINQ, capacity F_GETPIPE_SZ=4096"
     },
     "lr05.commit": {
       "value": "b6d8d5bbfdf674153fa050cbeeef93944ef03d5c",
