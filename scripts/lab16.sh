@@ -1083,7 +1083,7 @@ bash scripts/check.sh > evidence/lab16/check.txt 2>&1
 go test ./internal/mcpadapter -v > evidence/lab16/backend-tests.txt 2>&1
 CGO_ENABLED=1 go test -race -count=1 ./internal/mcpadapter > evidence/lab16/race.txt 2>&1
 bash scripts/lab16-evidence.sh > evidence/lab16/evidence-run.txt 2>&1
-go list -m all > evidence/lab16/modules.txt
+go list -mod=mod -m all > evidence/lab16/modules.txt
 cat evidence/lab16/client.jsonl
 
 git add -A

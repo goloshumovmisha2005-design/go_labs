@@ -1,0 +1,7 @@
+{"run_id":"5f57da9775e53d05e94704a64e2133ed","step":0,"kind":"mcp_result","tool_name":"read_artifact","args_sha256":"ba21f9ba87c2c692008b9f277b97e835d1da6f456710f1cee8e8bba1f6e25e22","policy_decision":"allow","result_bytes":105,"duration_ms":0}
+{"run_id":"0f75443001b8b777910df63320b500bb","step":0,"kind":"mcp_result","tool_name":"hash_artifact","args_sha256":"35233456279286ea91f8569bd4d410b14b027be56b6a954dbc855999eed21928","policy_decision":"allow","result_bytes":109,"duration_ms":1}
+{"run_id":"52422d124099503851b98b33d46b996f","step":0,"kind":"mcp_call","tool_name":"read_artifact","policy_decision":"deny","duration_ms":0,"error_code":"invalid_arguments"}
+{"run_id":"3d15be3759027e87d048ee653043e3e2","step":0,"kind":"mcp_call","tool_name":"read_artifact","policy_decision":"deny","duration_ms":0,"error_code":"invalid_arguments"}
+{"run_id":"e70d9cbcb361f542b6be0d7d02188feb","step":0,"kind":"mcp_call","tool_name":"read_artifact","policy_decision":"deny","duration_ms":0,"error_code":"invalid_arguments"}
+MCP CLIENT OK
+client exit=0

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "01-sdk-vendor",
+    "ok": true,
+    "rc": 0,
+    "size": 411688,
+    "sha256": "813861c212b28c9e",
+    "why": "—",
+    "remote": "/home/user/orch/shots/01-sdk-vendor.png"
+  },
+  {
+    "name": "02-listtools-resource",
+    "ok": true,
+    "rc": 0,
+    "size": 411478,
+    "sha256": "26b1905b25667705",
+    "why": "—",
+    "remote": "/home/user/orch/shots/02-listtools-resource.png"
+  },
+  {
+    "name": "03-positive-tools",
+    "ok": true,
+    "rc": 0,
+    "size": 411092,
+    "sha256": "48de718fad54332d",
+    "why": "—",
+    "remote": "/home/user/orch/shots/03-positive-tools.png"
+  },
+  {
+    "name": "04-negative-stdout",
+    "ok": true,
+    "rc": 0,
+    "size": 411337,
+    "sha256": "c803b7ef503bbe3b",
+    "why": "—",
+    "remote": "/home/user/orch/shots/04-negative-stdout.png"
+  }
+]

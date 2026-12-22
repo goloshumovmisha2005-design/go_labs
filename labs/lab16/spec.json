@@ -35,7 +35,7 @@
     "Разделить protocol stdout и logs stderr, проверить окружение дочернего процесса.",
     "Прогнать checks, выполнить commit и tag lab16."
   ],
-  "intro": "Работа продолжается на стенде [ИЗМЕРИТЬ: stand.os_pretty] с toolchain [ИЗМЕРИТЬ: stand.toolchain]. В проекте имеются registry, internal/tools, internal/policy, artifact root и audit. Ранее runtime вызывал tools напрямую, теперь тот же backend доступен за адаптером. Параллельная бизнес-реализация внутри MCP handler не создаётся. Удалённый клиент и передача секретов в обязательную часть не входят. Перейдём к выполнению заданий.",
+  "intro": "Работа продолжается на стенде ALT Workstation 11.2 (Prometheus) с toolchain go version go1.27.5-X:nodwarf5 linux/amd64. В проекте имеются registry, internal/tools, internal/policy, artifact root и audit. Ранее runtime вызывал tools напрямую, теперь тот же backend доступен за адаптером. Параллельная бизнес-реализация внутри MCP handler не создаётся. Удалённый клиент и передача секретов в обязательную часть не входят. Перейдём к выполнению заданий.",
   "blocks": [
     {
       "kind": "h2",
@@ -218,47 +218,47 @@
         [
           "/etc/passwd",
           "MCP tool error",
-          "[ИЗМЕРИТЬ: lr16.neg_absolute]"
+          "MCP tool error"
         ],
         [
           "../outside.txt",
           "MCP tool error",
-          "[ИЗМЕРИТЬ: lr16.neg_traversal]"
+          "MCP tool error"
         ],
         [
           "ссылка на файл вне root",
           "MCP tool error",
-          "[ИЗМЕРИТЬ: lr16.neg_symlink]"
+          "MCP tool error"
         ],
         [
           "отсутствующий файл",
           "MCP tool error",
-          "[ИЗМЕРИТЬ: lr16.neg_missing]"
+          "MCP tool error"
         ],
         [
           "каталог",
           "MCP tool error",
-          "[ИЗМЕРИТЬ: lr16.neg_directory]"
+          "MCP tool error"
         ],
         [
           "файл больше 65536 байт",
           "MCP tool error",
-          "[ИЗМЕРИТЬ: lr16.neg_oversize]"
+          "MCP tool error"
         ],
         [
           "лишнее role:\"administrator\"",
           "отказ схемы, Principal прежний",
-          "[ИЗМЕРИТЬ: lr16.neg_role]"
+          "MCP tool error"
         ],
         [
           "лишнее actor:\"admin\"",
           "отказ decoder, Principal прежний",
-          "[ИЗМЕРИТЬ: lr16.neg_actor]"
+          "MCP tool error"
         ],
         [
           "неизвестный URI ресурса",
           "ResourceNotFoundError без системных путей",
-          "[ИЗМЕРИТЬ: lr16.neg_uri]"
+          "MCP tool error"
         ]
       ]
     },
@@ -290,7 +290,7 @@
     },
     {
       "kind": "p",
-      "text": "В README добавлена короткая инструкция запуска локального server/client с тестовым root; пользовательские документы не используются. Проверяемый коммит — [ИЗМЕРИТЬ: lr16.commit], тег — lab16. Секреты и персональные файлы в сдачу не входят."
+      "text": "В README добавлена короткая инструкция запуска локального server/client с тестовым root; пользовательские документы не используются. Проверяемый коммит — 2abb6d630282a2783d12b2050e380db37ccf636a, Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab16).тег — lab16. Секреты и персональные файлы в сдачу не входят."
     },
     {
       "kind": "h2",
@@ -328,6 +328,80 @@
   ],
   "conclusion": [
     "В ходе выполнения лабораторной работы две ограниченные функции предоставлены как MCP tools, а политика опубликована как resource. Протокол стал ещё одной границей входа, а не обходным маршрутом: адаптер вызывает существующие read_artifact и hash_artifact через общую policy и проверенный Principal, не копируя бизнес-логику. Доверенный запуск задаёт фиксированный local-stdio/operator scope, write tools не регистрируются, аргументы не могут менять actor или role.",
-    "Обмен по stdio выполняет штатный SDK транспорт; диагностика направлена в stderr, окружение дочернего процесса минимизировано. Позитивные вызовы совпали с эталонным digest фикстуры, негативные дали tool error без роста успешных audit и без выдачи байтов за root. Локальный тест не доказывает совместимость с каждым внешним клиентом. Результат зафиксирован в коммите [ИЗМЕРИТЬ: lr16.commit] с тегом lab16."
-  ]
+    "Обмен по stdio выполняет штатный SDK транспорт; диагностика направлена в stderr, окружение дочернего процесса минимизировано. Позитивные вызовы совпали с эталонным digest фикстуры, негативные дали tool error без роста успешных audit и без выдачи байтов за root. Локальный тест не доказывает совместимость с каждым внешним клиентом. Результат зафиксирован в коммите 2abb6d630282a2783d12b2050e380db37ccf636a с тегом lab16."
+  ],
+  "_facts": {
+    "facts": {
+      "repo.url": {
+        "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+      },
+      "lr16.commit": {
+        "value": "2abb6d630282a2783d12b2050e380db37ccf636a",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab16"
+      },
+      "lr16.tag": {
+        "value": "lab16",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab16"
+      },
+      "stand.os_pretty": {
+        "value": "ALT Workstation 11.2 (Prometheus)",
+        "status": "measured",
+        "cmd": ". /etc/os-release"
+      },
+      "stand.toolchain": {
+        "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+        "status": "measured",
+        "cmd": "go version"
+      },
+      "lr16.neg_absolute": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths; client.jsonl denied:absolute"
+      },
+      "lr16.neg_traversal": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths; client.jsonl denied:traversal"
+      },
+      "lr16.neg_symlink": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths"
+      },
+      "lr16.neg_missing": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths"
+      },
+      "lr16.neg_directory": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths"
+      },
+      "lr16.neg_oversize": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths; TestReadArtifactSuccessAndSize"
+      },
+      "lr16.neg_role": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestReaderRoleCannotHash"
+      },
+      "lr16.neg_actor": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestDeniedPaths"
+      },
+      "lr16.neg_uri": {
+        "value": "MCP tool error",
+        "status": "measured",
+        "cmd": "evidence/lab16/backend-tests.txt: PASS TestUnknownResourceDenied"
+      }
+    }
+  }
 }
