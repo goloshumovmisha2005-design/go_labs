@@ -13,10 +13,12 @@ import (
 	"strings"
 	"time"
 
+	"example.org/auguard/internal/authn"
 	"example.org/auguard/internal/config"
 	"example.org/auguard/internal/events"
 	"example.org/auguard/internal/httpapi"
 	"example.org/auguard/internal/pipeline"
+	"example.org/auguard/internal/tools"
 )
 
 func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer) int {
@@ -29,6 +31,8 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 		return runIngest(ctx, args[1:], in, out, errOut)
 	case "serve":
 		return runServe(ctx, args[1:], errOut)
+	case "token":
+		return runToken(args[1:], out, errOut)
 	default:
 		usage(errOut)
 		return 2
@@ -37,7 +41,8 @@ func Run(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer
 
 func usage(errOut io.Writer) {
 	fmt.Fprintln(errOut, "usage: au-guard ingest [--input -|FILE] [--workers N] [--queue N] [--max-events N] [--timeout D] [--hash-timeout D]")
-	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT]")
+	fmt.Fprintln(errOut, "usage: au-guard serve [--addr 127.0.0.1:PORT] --tokens-file PATH [--artifact-root DIR]")
+	fmt.Fprintln(errOut, "usage: au-guard token init --out-dir DIR")
 }
 
 func runIngest(ctx context.Context, args []string, in io.Reader, out, errOut io.Writer) int {
@@ -130,9 +135,7 @@ func runIngest(ctx context.Context, args []string, in io.Reader, out, errOut io.
 
 type ruleIngestor struct{}
 
-func (ruleIngestor) Ingest(
-	ctx context.Context, e events.Event,
-) (events.Decision, error) {
+func (ruleIngestor) Ingest(ctx context.Context, e events.Event) (events.Decision, error) {
 	return pipeline.RuleHandler{}.Handle(ctx, e)
 }
 
@@ -142,21 +145,36 @@ func (readyTrue) Ready() bool { return true }
 
 func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 	addr := "127.0.0.1:8080"
+	tokensFile := ""
+	artifactRoot := "var/artifacts"
 	for i := 0; i < len(args); i++ {
-		if args[i] != "--addr" {
+		switch args[i] {
+		case "--addr", "--tokens-file", "--artifact-root":
+		default:
 			fmt.Fprintf(errOut, "unknown flag %s\n", args[i])
 			return 2
 		}
 		if i+1 >= len(args) {
-			fmt.Fprintln(errOut, "missing value for --addr")
+			fmt.Fprintf(errOut, "missing value for %s\n", args[i])
 			return 2
 		}
 		i++
-		addr = args[i]
+		switch args[i-1] {
+		case "--addr":
+			addr = args[i]
+		case "--tokens-file":
+			tokensFile = args[i]
+		case "--artifact-root":
+			artifactRoot = args[i]
+		}
 	}
 	host, _, err := net.SplitHostPort(addr)
 	if err != nil || host != "127.0.0.1" {
 		fmt.Fprintln(errOut, "serve addr must be 127.0.0.1:PORT")
+		return 2
+	}
+	if tokensFile == "" {
+		fmt.Fprintln(errOut, "serve requires --tokens-file")
 		return 2
 	}
 	cfg := config.Default()
@@ -164,8 +182,34 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 		fmt.Fprintln(errOut, "invalid config")
 		return 2
 	}
-
-	server := httpapi.NewServer(ruleIngestor{}, readyTrue{})
+	wd, err := os.Getwd()
+	if err != nil {
+		fmt.Fprintln(errOut, "cannot determine checkout root")
+		return 4
+	}
+	records, err := authn.LoadTokens(tokensFile, wd)
+	if err != nil {
+		fmt.Fprintln(errOut, "tokens configuration rejected")
+		return 4
+	}
+	artifacts, err := tools.NewArtifactReader(artifactRoot, tools.DefaultMaxArtifactBytes)
+	if err != nil {
+		fmt.Fprintln(errOut, "artifact root unavailable")
+		return 4
+	}
+	defer artifacts.Close()
+	hasher, err := tools.NewHashArtifact(artifacts, cfg.HashTimeout)
+	if err != nil {
+		fmt.Fprintln(errOut, "hash configuration invalid")
+		return 2
+	}
+	server := httpapi.NewServer(ruleIngestor{}, readyTrue{}, httpapi.Deps{
+		Records:   records,
+		Artifacts: artifacts,
+		Hasher:    hasher,
+		Approvals: authn.NewApprovalStore(),
+		Reviews:   &tools.ReviewLog{},
+	})
 	httpServer := &http.Server{
 		Addr:              addr,
 		Handler:           server.Handler(),
@@ -178,12 +222,8 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 			return ctx
 		},
 	}
-
 	errCh := make(chan error, 1)
-	go func() {
-		errCh <- httpServer.ListenAndServe()
-	}()
-
+	go func() { errCh <- httpServer.ListenAndServe() }()
 	select {
 	case err := <-errCh:
 		if errors.Is(err, http.ErrServerClosed) {
@@ -193,12 +233,45 @@ func runServe(ctx context.Context, args []string, errOut io.Writer) int {
 		return 4
 	case <-ctx.Done():
 	}
-
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 	if err := httpServer.Shutdown(shutdownCtx); err != nil {
 		fmt.Fprintln(errOut, "shutdown failed")
 		return 4
+	}
+	return 0
+}
+
+func runToken(args []string, out, errOut io.Writer) int {
+	if len(args) == 0 || args[0] != "init" {
+		fmt.Fprintln(errOut, "usage: au-guard token init --out-dir DIR")
+		return 2
+	}
+	outDir := ""
+	for i := 1; i < len(args); i++ {
+		if args[i] != "--out-dir" {
+			fmt.Fprintf(errOut, "unknown flag %s\n", args[i])
+			return 2
+		}
+		if i+1 >= len(args) {
+			fmt.Fprintln(errOut, "missing value for --out-dir")
+			return 2
+		}
+		i++
+		outDir = args[i]
+	}
+	if outDir == "" {
+		fmt.Fprintln(errOut, "missing --out-dir")
+		return 2
+	}
+	res, err := authn.InitTokens(outDir)
+	if err != nil {
+		fmt.Fprintln(errOut, "token init failed")
+		return 4
+	}
+	fmt.Fprintf(out, "tokens_json=%s\n", res.TokensJSON)
+	for actor, path := range res.Files {
+		fmt.Fprintf(out, "actor=%s token_file=%s\n", actor, path)
 	}
 	return 0
 }
