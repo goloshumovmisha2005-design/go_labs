@@ -1,0 +1,10 @@
+=== RUN   TestServerLiveCodes
+healthz=200
+readyz=200
+events_no_auth=401
+events_reader=403
+events_operator=200
+not_found=404
+--- PASS: TestServerLiveCodes (0.00s)
+PASS
+ok  	example.org/auguard/internal/httpapi	0.004s

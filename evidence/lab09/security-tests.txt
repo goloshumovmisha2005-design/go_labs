@@ -1,0 +1,128 @@
+=== RUN   TestApprovalBindingAndOneUse
+=== RUN   TestApprovalBindingAndOneUse/wrong_actor
+=== RUN   TestApprovalBindingAndOneUse/wrong_tool
+=== RUN   TestApprovalBindingAndOneUse/wrong_target
+=== RUN   TestApprovalBindingAndOneUse/wrong_hash
+--- PASS: TestApprovalBindingAndOneUse (0.00s)
+    --- PASS: TestApprovalBindingAndOneUse/wrong_actor (0.00s)
+    --- PASS: TestApprovalBindingAndOneUse/wrong_tool (0.00s)
+    --- PASS: TestApprovalBindingAndOneUse/wrong_target (0.00s)
+    --- PASS: TestApprovalBindingAndOneUse/wrong_hash (0.00s)
+=== RUN   TestApprovalExpiry
+--- PASS: TestApprovalExpiry (0.00s)
+=== RUN   TestMiddlewareAuthentication
+=== RUN   TestMiddlewareAuthentication/no_auth
+=== RUN   TestMiddlewareAuthentication/bad_token
+=== RUN   TestMiddlewareAuthentication/good
+=== RUN   TestMiddlewareAuthentication/duplicate
+=== RUN   TestMiddlewareAuthentication/wrong_scheme
+--- PASS: TestMiddlewareAuthentication (0.00s)
+    --- PASS: TestMiddlewareAuthentication/no_auth (0.00s)
+    --- PASS: TestMiddlewareAuthentication/bad_token (0.00s)
+    --- PASS: TestMiddlewareAuthentication/good (0.00s)
+    --- PASS: TestMiddlewareAuthentication/duplicate (0.00s)
+    --- PASS: TestMiddlewareAuthentication/wrong_scheme (0.00s)
+=== RUN   TestInitTokensAndLoad
+--- PASS: TestInitTokensAndLoad (0.00s)
+=== RUN   TestLoadTokensRejectsInsideCheckout
+--- PASS: TestLoadTokensRejectsInsideCheckout (0.00s)
+PASS
+ok  	example.org/auguard/internal/authn	0.004s
+=== RUN   TestCanInvokeMatrix
+=== RUN   TestCanInvokeMatrix/reader_read
+=== RUN   TestCanInvokeMatrix/reader_hash
+=== RUN   TestCanInvokeMatrix/reader_mark
+=== RUN   TestCanInvokeMatrix/operator_read
+=== RUN   TestCanInvokeMatrix/operator_hash
+=== RUN   TestCanInvokeMatrix/operator_mark_direct
+=== RUN   TestCanInvokeMatrix/admin_read
+=== RUN   TestCanInvokeMatrix/admin_hash
+=== RUN   TestCanInvokeMatrix/admin_mark_direct
+=== RUN   TestCanInvokeMatrix/unknown_role
+=== RUN   TestCanInvokeMatrix/unknown_tool
+--- PASS: TestCanInvokeMatrix (0.00s)
+    --- PASS: TestCanInvokeMatrix/reader_read (0.00s)
+    --- PASS: TestCanInvokeMatrix/reader_hash (0.00s)
+    --- PASS: TestCanInvokeMatrix/reader_mark (0.00s)
+    --- PASS: TestCanInvokeMatrix/operator_read (0.00s)
+    --- PASS: TestCanInvokeMatrix/operator_hash (0.00s)
+    --- PASS: TestCanInvokeMatrix/operator_mark_direct (0.00s)
+    --- PASS: TestCanInvokeMatrix/admin_read (0.00s)
+    --- PASS: TestCanInvokeMatrix/admin_hash (0.00s)
+    --- PASS: TestCanInvokeMatrix/admin_mark_direct (0.00s)
+    --- PASS: TestCanInvokeMatrix/unknown_role (0.00s)
+    --- PASS: TestCanInvokeMatrix/unknown_tool (0.00s)
+=== RUN   TestApprovalAndConfirmRoles
+--- PASS: TestApprovalAndConfirmRoles (0.00s)
+=== RUN   TestCanIngest
+--- PASS: TestCanIngest (0.00s)
+PASS
+ok  	example.org/auguard/internal/policy	0.003s
+=== RUN   TestHashAlphaDigest
+--- PASS: TestHashAlphaDigest (0.00s)
+=== RUN   TestHashRejectsPathsWithoutStartingProcess
+--- PASS: TestHashRejectsPathsWithoutStartingProcess (0.00s)
+=== RUN   TestHashCommandHasNoPathInArgvAndMinimalEnv
+--- PASS: TestHashCommandHasNoPathInArgvAndMinimalEnv (0.00s)
+=== RUN   TestCappedBufferBoundaries
+--- PASS: TestCappedBufferBoundaries (0.00s)
+=== RUN   TestBoundedReaderCountsAndStops
+--- PASS: TestBoundedReaderCountsAndStops (0.00s)
+=== RUN   TestHashTimeoutIsClassified
+--- PASS: TestHashTimeoutIsClassified (0.10s)
+=== RUN   TestHashCancelIsClassified
+--- PASS: TestHashCancelIsClassified (0.00s)
+=== RUN   TestHashExitErrorIsClassified
+--- PASS: TestHashExitErrorIsClassified (0.00s)
+=== RUN   TestHashStdoutOverflowRejected
+--- PASS: TestHashStdoutOverflowRejected (0.00s)
+=== RUN   TestParseDigestStrict
+--- PASS: TestParseDigestStrict (0.00s)
+=== RUN   TestHashRejectsFileGrownAfterStat
+--- PASS: TestHashRejectsFileGrownAfterStat (0.00s)
+=== RUN   TestInjectionMarkerNotCreated
+--- PASS: TestInjectionMarkerNotCreated (0.00s)
+=== RUN   TestHashParallelStable
+--- PASS: TestHashParallelStable (0.00s)
+=== RUN   TestHashUpdatesReportAtomically
+--- PASS: TestHashUpdatesReportAtomically (0.00s)
+=== RUN   TestHashFailureDoesNotWriteDigest
+--- PASS: TestHashFailureDoesNotWriteDigest (0.00s)
+=== RUN   TestNewHashArtifactRejectsLongTimeout
+--- PASS: TestNewHashArtifactRejectsLongTimeout (0.00s)
+=== RUN   TestWriteReportParsesAndHasMode0600
+--- PASS: TestWriteReportParsesAndHasMode0600 (0.00s)
+=== RUN   TestReportPreservedWhenWriteFails
+--- PASS: TestReportPreservedWhenWriteFails (0.00s)
+=== RUN   TestTempRemovedWhenRenameFails
+--- PASS: TestTempRemovedWhenRenameFails (0.00s)
+=== RUN   TestUpdateReportRoundTrip
+--- PASS: TestUpdateReportRoundTrip (0.00s)
+=== RUN   TestReadAlphaExact
+--- PASS: TestReadAlphaExact (0.00s)
+=== RUN   TestReadNested
+--- PASS: TestReadNested (0.00s)
+=== RUN   TestReadRejectsPaths
+--- PASS: TestReadRejectsPaths (0.00s)
+=== RUN   TestReadMissing
+--- PASS: TestReadMissing (0.00s)
+=== RUN   TestReadInsideLinkAllowed
+--- PASS: TestReadInsideLinkAllowed (0.00s)
+=== RUN   TestReadEscapeLinkRejected
+--- PASS: TestReadEscapeLinkRejected (0.00s)
+=== RUN   TestReadDirectoryRejected
+--- PASS: TestReadDirectoryRejected (0.00s)
+=== RUN   TestReadFIFODoesNotHang
+--- PASS: TestReadFIFODoesNotHang (0.00s)
+=== RUN   TestReadSizeBoundary
+--- PASS: TestReadSizeBoundary (0.00s)
+=== RUN   TestDigestMatchesReference
+--- PASS: TestDigestMatchesReference (0.00s)
+=== RUN   TestCancelledContext
+--- PASS: TestCancelledContext (0.00s)
+=== RUN   TestDecodeMarkReviewedArgsStrict
+--- PASS: TestDecodeMarkReviewedArgsStrict (0.00s)
+=== RUN   TestCanonicalHashIgnoresInputKeyOrder
+--- PASS: TestCanonicalHashIgnoresInputKeyOrder (0.00s)
+PASS
+ok  	example.org/auguard/internal/tools	0.115s
