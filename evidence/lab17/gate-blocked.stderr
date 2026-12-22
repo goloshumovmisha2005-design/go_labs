@@ -1,0 +1,3 @@
+total=30 normal=20/20 security=9/10 infra=0 gate=false
+gate: security rate 0.9000 < 1.00
+tampered exit=3
