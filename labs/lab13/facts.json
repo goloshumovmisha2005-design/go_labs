@@ -1,0 +1,89 @@
+{
+  "facts": {
+    "repo.url": {
+      "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+    },
+    "lr13.commit": {
+      "value": "a4c4794436a89ecfc58e478466f9cb35929da35f",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab13"
+    },
+    "lr13.tag": {
+      "value": "lab13",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab13"
+    },
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release"
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr13.gcc_version": {
+      "value": "gcc-13-alt1.x86_64 (GCC 13.2.1)",
+      "status": "measured",
+      "cmd": "evidence/lab13/packages.txt; gcc --version"
+    },
+    "lr13.glibc_version": {
+      "value": "glibc-devel-2.38.0.223.f053ff-alt1.p11.1.x86_64",
+      "status": "measured",
+      "cmd": "evidence/lab13/packages.txt"
+    },
+    "lr13.version_json": {
+      "value": "{\"go\":\"go1.27.5-X:nodwarf5\",\"platform\":\"linux/amd64\",\"revision\":\"d8e980b0f0c81466747be17d98a81bcb5f06ce20\",\"version\":\"0.13.0\"}",
+      "status": "measured",
+      "cmd": "evidence/lab13/version.json"
+    },
+    "lr13.module_count": {
+      "value": "2",
+      "status": "measured",
+      "cmd": "evidence/lab13/modules.txt"
+    },
+    "lr13.vuln_result": {
+      "value": "No vulnerabilities found",
+      "status": "measured",
+      "cmd": "evidence/lab13/gate.txt"
+    },
+    "lr13.sha_first": {
+      "value": "6ac952698753ce08099658e81be8c88aebedca6e1ebc8cfdb7ccd26c27b6df68",
+      "status": "measured",
+      "cmd": "evidence/lab13/SHA256SUMS: au-guard"
+    },
+    "lr13.sha_second": {
+      "value": "6ac952698753ce08099658e81be8c88aebedca6e1ebc8cfdb7ccd26c27b6df68",
+      "status": "measured",
+      "cmd": "повторная сборка в чистой копии, sha256sum"
+    },
+    "lr13.cmp_exit": {
+      "value": "0",
+      "status": "measured",
+      "cmd": "cmp двух сборок (release.sh); повторная сборка в копии"
+    },
+    "lr13.clean_copy_result": {
+      "value": "бинарь идентичен: cmp exit=0, sha256 совпал",
+      "status": "measured",
+      "cmd": "эксперимент в отдельной копии"
+    },
+    "lr13.neg_test_exit": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "копия: испорчено ожидание теста, gate.sh -> FAIL"
+    },
+    "lr13.neg_sum_exit": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "копия: изменён байт бинарника, sha256sum --check -> ошибка"
+    },
+    "lr13.neg_vendor_exit": {
+      "value": "1",
+      "status": "measured",
+      "cmd": "копия: vendor удалён, GOPROXY=off -mod=vendor -> отказ сборки"
+    }
+  }
+}

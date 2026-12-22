@@ -1,0 +1,38 @@
+[
+  {
+    "name": "01-modules-vendor",
+    "ok": true,
+    "rc": 0,
+    "size": 408130,
+    "sha256": "a50fcbf98e3e8909",
+    "why": "—",
+    "remote": "/home/user/orch/shots/01-modules-vendor.png"
+  },
+  {
+    "name": "02-tools-checksum",
+    "ok": true,
+    "rc": 0,
+    "size": 408049,
+    "sha256": "f8eddca5d43e9df2",
+    "why": "—",
+    "remote": "/home/user/orch/shots/02-tools-checksum.png"
+  },
+  {
+    "name": "03-gate",
+    "ok": true,
+    "rc": 0,
+    "size": 408338,
+    "sha256": "b3d83051f8b787d3",
+    "why": "—",
+    "remote": "/home/user/orch/shots/03-gate.png"
+  },
+  {
+    "name": "04-release-cmp",
+    "ok": true,
+    "rc": 0,
+    "size": 406770,
+    "sha256": "1200860b5f5d341f",
+    "why": "—",
+    "remote": "/home/user/orch/shots/04-release-cmp.png"
+  }
+]

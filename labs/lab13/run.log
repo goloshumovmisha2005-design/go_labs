@@ -1,0 +1,9 @@
+unused import removed
+[main d8e980b] lab13: fix lint findings (ST1023, dead code)
+ Date: Tue Dec 22 14:12:14 2026 +0300
+ 4 files changed, 44 insertions(+), 44 deletions(-)
+ create mode 100644 evidence/lab13/gate.txt
+EXPERIMENTS OK
+unit installed: /home/user/.config/systemd/user/au-guard.service
+go: can't compute 'all' using the vendor directory
+	(Use -mod=mod or -mod=readonly to bypass.)
