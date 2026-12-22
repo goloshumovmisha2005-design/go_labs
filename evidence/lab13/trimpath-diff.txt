@@ -1,0 +1,2 @@
+/tmp/.private/user/tmp.GbnSwK3SgY/trim /tmp/.private/user/tmp.GbnSwK3SgY/notrim differ: char 41, line 1
+cmp exit=1
