@@ -1,0 +1,13 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.050s
+ok  	example.org/auguard/internal/authn	1.012s
+ok  	example.org/auguard/internal/cli	1.026s
+ok  	example.org/auguard/internal/config	1.007s
+ok  	example.org/auguard/internal/events	1.009s
+ok  	example.org/auguard/internal/httpapi	1.267s
+ok  	example.org/auguard/internal/observe	1.011s
+ok  	example.org/auguard/internal/pipeline	1.018s
+ok  	example.org/auguard/internal/policy	1.009s
+ok  	example.org/auguard/internal/store	1.046s
+ok  	example.org/auguard/internal/tools	1.130s
+?   	example.org/auguard/scripts	[no test files]

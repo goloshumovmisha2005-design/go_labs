@@ -69,6 +69,10 @@ import (
 // DebugAddr — единственный разрешённый адрес диагностики.
 const DebugAddr = "127.0.0.1:6060"
 
+// Импорт net/http/pprof регистрирует обработчики на DefaultServeMux через init;
+// сбрасываем его, чтобы диагностика существовала только на приватном mux.
+func init() { http.DefaultServeMux = http.NewServeMux() }
+
 var ErrDebugAddr = errors.New("debug addr must be 127.0.0.1:6060 or empty")
 
 func ValidateDebugAddr(addr string) error {
@@ -301,8 +305,11 @@ package httpapi
 
 import (
 	"bytes"
+	"errors"
 	"strings"
 	"testing"
+
+	"example.org/auguard/internal/events"
 )
 
 func oversizedSeed() []byte {
@@ -328,7 +335,13 @@ func FuzzEventDecode(f *testing.F) {
 			return
 		}
 		if err := ev.Validate(); err != nil {
-			t.Fatalf("accepted invalid event: %v", err)
+			// Политика ЛР8 (TestDecodeEventSizeLimit): длину message проверяет
+			// ingestor (422), декодер принимает тело до 1 MiB. Оракул fuzz
+			// исключает только поле message; остальные поля строго валидны.
+			var fieldErr *events.ValidationError
+			if !errors.As(err, &fieldErr) || fieldErr.Field != "message" {
+				t.Fatalf("accepted invalid event: %v", err)
+			}
 		}
 		if int64(len(data)) > MaxBodyBytes {
 			t.Fatal("accepted oversized body")
@@ -872,9 +885,8 @@ EOF
 chmod +x scripts/lab12-fuzz.sh
 
 gofmt -w internal cmd
-bash scripts/check.sh > /dev/null
 
-# baseline ДО оптимизации
+# baseline ДО оптимизации (bench c -run '^$' не запускает fuzz-семена)
 bash scripts/lab12-bench.sh before
 
 python3 - <<'PY'
@@ -904,7 +916,10 @@ old = '''	dec := json.NewDecoder(bytes.NewReader(raw))
 		return events.Event{}, fmt.Errorf("%w", errTrailing)
 	}
 	if err := event.Validate(); err != nil {
-		return events.Event{}, fmt.Errorf("event: %w", err)
+		var fieldErr *events.ValidationError
+		if !errors.As(err, &fieldErr) || fieldErr.Field != "message" {
+			return events.Event{}, fmt.Errorf("event: %w", err)
+		}
 	}
 	return event, nil
 }'''
@@ -930,7 +945,10 @@ s = s.replace(old, '''	reader := readerPool.Get().(*bytes.Reader)
 		return events.Event{}, fmt.Errorf("%w", errTrailing)
 	}
 	if err := event.Validate(); err != nil {
-		return events.Event{}, fmt.Errorf("event: %w", err)
+		var fieldErr *events.ValidationError
+		if !errors.As(err, &fieldErr) || fieldErr.Field != "message" {
+			return events.Event{}, fmt.Errorf("event: %w", err)
+		}
 	}
 	return event, nil
 }''', 1)
@@ -939,6 +957,7 @@ print("decode.go optimized")
 PY
 
 gofmt -w internal
+bash scripts/check.sh > /dev/null
 bash scripts/lab12-bench.sh after
 bash scripts/lab12-fuzz.sh
 bash scripts/check.sh

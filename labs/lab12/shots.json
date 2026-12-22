@@ -1,0 +1,38 @@
+[
+  {
+    "name": "01-fuzz-runs",
+    "ok": true,
+    "rc": 0,
+    "size": 390315,
+    "sha256": "9541760af03c0653",
+    "why": "—",
+    "remote": "/home/user/orch/shots/01-fuzz-runs.png"
+  },
+  {
+    "name": "02-benchmark",
+    "ok": true,
+    "rc": 0,
+    "size": 399468,
+    "sha256": "d742e4aab6169bdb",
+    "why": "—",
+    "remote": "/home/user/orch/shots/02-benchmark.png"
+  },
+  {
+    "name": "03-profile-top",
+    "ok": true,
+    "rc": 0,
+    "size": 408419,
+    "sha256": "42108de2065ae9b3",
+    "why": "—",
+    "remote": "/home/user/orch/shots/03-profile-top.png"
+  },
+  {
+    "name": "04-observe-pprof",
+    "ok": true,
+    "rc": 0,
+    "size": 409164,
+    "sha256": "2e65f8550b9718d5",
+    "why": "—",
+    "remote": "/home/user/orch/shots/04-observe-pprof.png"
+  }
+]

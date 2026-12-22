@@ -1,0 +1,8 @@
+== after: go version ==
+go version go1.27.5-X:nodwarf5 linux/amd64
+== after: median of 5 (ns/op, B/op, allocs/op) ==
+BenchmarkDecodeEvent-4   	  699712	      1637 ns/op	    1962 B/op	      11 allocs/op
+BenchmarkDecodeEvent-4   	  690555	      1627 ns/op	    1962 B/op	      11 allocs/op
+BenchmarkDecodeEvent-4   	  688561	      1644 ns/op	    1962 B/op	      11 allocs/op
+BenchmarkDecodeEvent-4   	  653527	      1643 ns/op	    1962 B/op	      11 allocs/op
+BenchmarkDecodeEvent-4   	  657318	      1659 ns/op	    1962 B/op	      11 allocs/op

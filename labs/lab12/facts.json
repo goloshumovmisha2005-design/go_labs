@@ -1,0 +1,84 @@
+{
+  "facts": {
+    "repo.url": {
+      "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+    },
+    "lr12.commit": {
+      "value": "2de79068ec1385c62504be28cfa788436d075466",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab12"
+    },
+    "lr12.tag": {
+      "value": "lab12",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab12"
+    },
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release"
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr12.fuzz_execs": {
+      "value": "FuzzEventDecode 43568; FuzzMarkReviewedArgs 653078; FuzzReadArtifactPath 1952480",
+      "status": "measured",
+      "cmd": "evidence/lab12/fuzz-*.txt: финальные execs"
+    },
+    "lr12.fuzz_findings": {
+      "value": "1 вход: FuzzEventDecode/69767febc890886d (message > 4096 при теле <= 1 MiB; по политике ЛР8 длину message проверяет ingestor)",
+      "status": "measured",
+      "cmd": "internal/httpapi/testdata/fuzz/FuzzEventDecode/"
+    },
+    "lr12.ns_before": {
+      "value": "1686.0",
+      "status": "measured",
+      "cmd": "evidence/lab12/bench-comparison.md"
+    },
+    "lr12.ns_after": {
+      "value": "1643.0",
+      "status": "measured",
+      "cmd": "evidence/lab12/bench-comparison.md"
+    },
+    "lr12.bytes_before": {
+      "value": "2009",
+      "status": "measured",
+      "cmd": "evidence/lab12/bench-comparison.md"
+    },
+    "lr12.bytes_after": {
+      "value": "1962",
+      "status": "measured",
+      "cmd": "evidence/lab12/bench-comparison.md"
+    },
+    "lr12.allocs_before": {
+      "value": "12",
+      "status": "measured",
+      "cmd": "evidence/lab12/bench-comparison.md"
+    },
+    "lr12.allocs_after": {
+      "value": "11",
+      "status": "measured",
+      "cmd": "evidence/lab12/bench-comparison.md"
+    },
+    "lr12.bench_verdict": {
+      "value": "ns/op -2.6%, B/op -2.3%, allocs/op -8.3%; разница близка к разбросу прогонов, надёжное улучшение не заявляется (медиана 5, один стенд)",
+      "status": "measured",
+      "cmd": "evidence/lab12/bench-comparison.md"
+    },
+    "lr12.top_function": {
+      "value": "heap: encoding/json/jsontext.(*decoderState).fetch (50.61%); CPU: encoding/json/internal/jsonwire.ConsumeSimpleString (15.13%)",
+      "status": "measured",
+      "cmd": "evidence/lab12/heap-top-after.txt; cpu-top-after.txt"
+    },
+    "lr12.profile_verdict": {
+      "value": "аллокации и CPU сосредоточены в encoding/json, а не в коде обработчика; пул bytes.Reader убрал одну аллокацию (12 -> 11)",
+      "status": "measured",
+      "cmd": "evidence/lab12/heap-top-after.txt; cpu-top-after.txt; bench-comparison.md"
+    }
+  }
+}

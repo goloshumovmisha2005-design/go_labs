@@ -35,7 +35,7 @@
     "Добавить безопасный slog с корреляцией request_id и run_id.",
     "Поднять закрытый по умолчанию локальный pprof и проверить отсутствие секретов."
   ],
-  "intro": "Работа продолжается на стенде [ИЗМЕРИТЬ: stand.os_pretty] с toolchain [ИЗМЕРИТЬ: stand.toolchain]. После лабораторной 11 есть позитивные и отрицательные httptest, роли, approval binding, SQLite rollback и idempotency tests. Все обработчики и fuzz-target остаются детерминированными: внешний API, токен и production DB не нужны. Перейдём к выполнению заданий.",
+  "intro": "Работа продолжается на стенде ALT Workstation 11.2 (Prometheus) с toolchain go version go1.27.5-X:nodwarf5 linux/amd64. После лабораторной 11 есть позитивные и отрицательные httptest, роли, approval binding, SQLite rollback и idempotency tests. Все обработчики и fuzz-target остаются детерминированными: внешний API, токен и production DB не нужны. Перейдём к выполнению заданий.",
   "blocks": [
     {
       "kind": "h2",
@@ -127,7 +127,7 @@
       "before": "На рисунке 1 представлены результаты трёх ограниченных fuzz прогонов.",
       "img": "evidence/01-fuzz-runs.png",
       "caption": "Три fuzz прогона по 15 секунд с числом исполнений",
-      "after": "Как видно из рисунка 1, все seeds прошли, за отведённое время не найдено паник и нарушенных инвариантов; число исполнений составило [ИЗМЕРИТЬ: lr12.fuzz_execs]. Найденные входы сохранены в testdata/fuzz: [ИЗМЕРИТЬ: lr12.fuzz_findings]."
+      "after": "Как видно из рисунка 1, все seeds прошли, за отведённое время не найдено паник и нарушенных инвариантов; число исполнений составило FuzzEventDecode 43568; FuzzMarkReviewedArgs 653078; FuzzReadArtifactPath 1952480. Найденные входы сохранены в testdata/fuzz: 1 вход: FuzzEventDecode/69767febc890886d (message > 4096 при теле <= 1 MiB; по политике ЛР8 длину message проверяет ingestor)."
     },
     {
       "kind": "h2",
@@ -167,18 +167,18 @@
         ],
         [
           "ns/op, медиана пяти прогонов",
-          "[ИЗМЕРИТЬ: lr12.ns_before]",
-          "[ИЗМЕРИТЬ: lr12.ns_after]"
+          "1686.0",
+          "1643.0"
         ],
         [
           "allocs/op",
-          "[ИЗМЕРИТЬ: lr12.allocs_before]",
-          "[ИЗМЕРИТЬ: lr12.allocs_after]"
+          "12",
+          "11"
         ],
         [
           "B/op",
-          "[ИЗМЕРИТЬ: lr12.bytes_before]",
-          "[ИЗМЕРИТЬ: lr12.bytes_after]"
+          "2009",
+          "1962"
         ]
       ]
     },
@@ -187,7 +187,7 @@
       "before": "На рисунке 2 показано сравнение пяти измерений до и после изменения.",
       "img": "evidence/02-benchmark.png",
       "caption": "Пять прогонов benchmark до и после изменения",
-      "after": "Как видно из рисунка 2, медиана и allocs/op изменились следующим образом: [ИЗМЕРИТЬ: lr12.bench_verdict]. Условия зафиксированы: версия Go [ИЗМЕРИТЬ: stand.toolchain], размер входа до 512 байт, count=5."
+      "after": "Как видно из рисунка 2, медиана и allocs/op изменились следующим образом: ns/op -2.6%, B/op -2.3%, allocs/op -8.3%; разница близка к разбросу прогонов, надёжное улучшение не заявляется (медиана 5, один стенд). Условия зафиксированы: версия Go go version go1.27.5-X:nodwarf5 linux/amd64, размер входа до 512 байт, count=5."
     },
     {
       "kind": "h2",
@@ -206,14 +206,14 @@
     },
     {
       "kind": "p",
-      "text": "Сначала задана гипотеза, затем она связана с профилем, и только после этого изменён один небольшой участок. Верхняя строка pprof не означает автоматически плохой код. Наибольшую долю samples получила функция [ИЗМЕРИТЬ: lr12.top_function]. Предел вывода: CPU profile содержит выбранные сэмплы выполнения, heap — сэмплированную статистику аллокаций с местами выделения, а не дамп значений объектов. Микробенчмарк декодера не включает сеть, базу и HTTP timeout."
+      "text": "Сначала задана гипотеза, затем она связана с профилем, и только после этого изменён один небольшой участок. Верхняя строка pprof не означает автоматически плохой код. Наибольшую долю samples получила функция heap: encoding/json/jsontext.(*decoderState).fetch (50.61%); CPU: encoding/json/internal/jsonwire.ConsumeSimpleString (15.13%). Предел вывода: CPU profile содержит выбранные сэмплы выполнения, heap — сэмплированную статистику аллокаций с местами выделения, а не дамп значений объектов. Микробенчмарк декодера не включает сеть, базу и HTTP timeout."
     },
     {
       "kind": "fig",
       "before": "На рисунке 3 представлены верхние строки heap и CPU профилей.",
       "img": "evidence/03-profile-top.png",
       "caption": "Верхние строки go tool pprof -top для heap и CPU",
-      "after": "Как видно из рисунка 3, затраты сосредоточены в [ИЗМЕРИТЬ: lr12.top_function], что подтверждает или опровергает исходную гипотезу: [ИЗМЕРИТЬ: lr12.profile_verdict]."
+      "after": "Как видно из рисунка 3, затраты сосредоточены в heap: encoding/json/jsontext.(*decoderState).fetch (50.61%); CPU: encoding/json/internal/jsonwire.ConsumeSimpleString (15.13%), что подтверждает или опровергает исходную гипотезу: аллокации и CPU сосредоточены в encoding/json, а не в коде обработчика; пул bytes.Reader убрал одну аллокацию (12 -> 11)."
     },
     {
       "kind": "h2",
@@ -268,7 +268,7 @@
     },
     {
       "kind": "p",
-      "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr12.commit], тег — lab12."
+      "text": "Проверяемый коммит — 2de79068ec1385c62504be28cfa788436d075466, тег — lab12. Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab12)."
     },
     {
       "kind": "h2",
@@ -302,6 +302,90 @@
   ],
   "conclusion": [
     "В ходе выполнения лабораторной работы добавлены три fuzz цели с сохранёнными seed corpus, каждая проверяет свой инвариант: строгий разбор единственного события, типизированные аргументы без исполнения инструмента и доступ только к обычному файлу под доверенным корнем с ограничением размера. Найденные входы закреплены как постоянные регрессионные проверки.",
-    "Benchmark снят до и после одного небольшого изменения при сохранении лимитов и строгой валидации, профиль подтвердил или опроверг исходную гипотезу. Добавлен безопасный JSON-журнал с корреляцией request_id и run_id и закрытый по умолчанию локальный pprof. Пределы измерений названы явно: это свидетельства для конкретных условий, а не рейтинг машин и не доказательство абсолютной безопасности. Результат зафиксирован в коммите [ИЗМЕРИТЬ: lr12.commit] с тегом lab12."
-  ]
+    "Benchmark снят до и после одного небольшого изменения при сохранении лимитов и строгой валидации, профиль подтвердил или опроверг исходную гипотезу. Добавлен безопасный JSON-журнал с корреляцией request_id и run_id и закрытый по умолчанию локальный pprof. Пределы измерений названы явно: это свидетельства для конкретных условий, а не рейтинг машин и не доказательство абсолютной безопасности. Результат зафиксирован в коммите 2de79068ec1385c62504be28cfa788436d075466 с тегом lab12."
+  ],
+  "_facts": {
+    "facts": {
+      "repo.url": {
+        "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+      },
+      "lr12.commit": {
+        "value": "2de79068ec1385c62504be28cfa788436d075466",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab12"
+      },
+      "lr12.tag": {
+        "value": "lab12",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab12"
+      },
+      "stand.os_pretty": {
+        "value": "ALT Workstation 11.2 (Prometheus)",
+        "status": "measured",
+        "cmd": ". /etc/os-release"
+      },
+      "stand.toolchain": {
+        "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+        "status": "measured",
+        "cmd": "go version"
+      },
+      "lr12.fuzz_execs": {
+        "value": "FuzzEventDecode 43568; FuzzMarkReviewedArgs 653078; FuzzReadArtifactPath 1952480",
+        "status": "measured",
+        "cmd": "evidence/lab12/fuzz-*.txt: финальные execs"
+      },
+      "lr12.fuzz_findings": {
+        "value": "1 вход: FuzzEventDecode/69767febc890886d (message > 4096 при теле <= 1 MiB; по политике ЛР8 длину message проверяет ingestor)",
+        "status": "measured",
+        "cmd": "internal/httpapi/testdata/fuzz/FuzzEventDecode/"
+      },
+      "lr12.ns_before": {
+        "value": "1686.0",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.ns_after": {
+        "value": "1643.0",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.bytes_before": {
+        "value": "2009",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.bytes_after": {
+        "value": "1962",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.allocs_before": {
+        "value": "12",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.allocs_after": {
+        "value": "11",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.bench_verdict": {
+        "value": "ns/op -2.6%, B/op -2.3%, allocs/op -8.3%; разница близка к разбросу прогонов, надёжное улучшение не заявляется (медиана 5, один стенд)",
+        "status": "measured",
+        "cmd": "evidence/lab12/bench-comparison.md"
+      },
+      "lr12.top_function": {
+        "value": "heap: encoding/json/jsontext.(*decoderState).fetch (50.61%); CPU: encoding/json/internal/jsonwire.ConsumeSimpleString (15.13%)",
+        "status": "measured",
+        "cmd": "evidence/lab12/heap-top-after.txt; cpu-top-after.txt"
+      },
+      "lr12.profile_verdict": {
+        "value": "аллокации и CPU сосредоточены в encoding/json, а не в коде обработчика; пул bytes.Reader убрал одну аллокацию (12 -> 11)",
+        "status": "measured",
+        "cmd": "evidence/lab12/heap-top-after.txt; cpu-top-after.txt; bench-comparison.md"
+      }
+    }
+  }
 }

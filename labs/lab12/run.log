@@ -1,0 +1,116 @@
+server.go patched
+cli/run.go patched
+== before: go version ==
+go version go1.27.5-X:nodwarf5 linux/amd64
+== before: median of 5 (ns/op, B/op, allocs/op) ==
+BenchmarkDecodeEvent-4   	  695610	      1703 ns/op	    2009 B/op	      12 allocs/op
+BenchmarkDecodeEvent-4   	  673526	      1686 ns/op	    2009 B/op	      12 allocs/op
+BenchmarkDecodeEvent-4   	  628431	      1688 ns/op	    2009 B/op	      12 allocs/op
+BenchmarkDecodeEvent-4   	  672658	      1667 ns/op	    2009 B/op	      12 allocs/op
+BenchmarkDecodeEvent-4   	  687075	      1675 ns/op	    2009 B/op	      12 allocs/op
+decode.go optimized
+read=2 succeeded=2 rejected=0 failed=0
+== after: go version ==
+go version go1.27.5-X:nodwarf5 linux/amd64
+== after: median of 5 (ns/op, B/op, allocs/op) ==
+BenchmarkDecodeEvent-4   	  699712	      1637 ns/op	    1962 B/op	      11 allocs/op
+BenchmarkDecodeEvent-4   	  690555	      1627 ns/op	    1962 B/op	      11 allocs/op
+BenchmarkDecodeEvent-4   	  688561	      1644 ns/op	    1962 B/op	      11 allocs/op
+BenchmarkDecodeEvent-4   	  653527	      1643 ns/op	    1962 B/op	      11 allocs/op
+BenchmarkDecodeEvent-4   	  657318	      1659 ns/op	    1962 B/op	      11 allocs/op
+fuzz: elapsed: 9s, execs: 1106271 (140216/sec), new interesting: 30 (total: 37)
+fuzz: elapsed: 12s, execs: 1529914 (141220/sec), new interesting: 35 (total: 42)
+fuzz: elapsed: 15s, execs: 1952480 (140869/sec), new interesting: 36 (total: 43)
+fuzz: elapsed: 15s, execs: 1952480 (0/sec), new interesting: 36 (total: 43)
+fuzz: elapsed: 0s, gathering baseline coverage: 0/13 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 13/13 completed, now fuzzing with 4 workers
+fuzz: elapsed: 3s, execs: 43568 (14518/sec), new interesting: 76 (total: 89)
+fuzz: elapsed: 6s, execs: 43568 (0/sec), new interesting: 76 (total: 89)
+fuzz: elapsed: 9s, execs: 43568 (0/sec), new interesting: 76 (total: 89)
+fuzz: elapsed: 12s, execs: 43568 (0/sec), new interesting: 76 (total: 89)
+fuzz: elapsed: 15s, execs: 43568 (0/sec), new interesting: 76 (total: 89)
+fuzz: elapsed: 16s, execs: 43568 (0/sec), new interesting: 76 (total: 89)
+fuzz: elapsed: 0s, gathering baseline coverage: 0/7 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 7/7 completed, now fuzzing with 4 workers
+fuzz: elapsed: 3s, execs: 280268 (93392/sec), new interesting: 175 (total: 182)
+fuzz: elapsed: 6s, execs: 439013 (52921/sec), new interesting: 217 (total: 224)
+fuzz: elapsed: 9s, execs: 446765 (2583/sec), new interesting: 217 (total: 224)
+fuzz: elapsed: 12s, execs: 446765 (0/sec), new interesting: 217 (total: 224)
+fuzz: elapsed: 15s, execs: 653078 (68796/sec), new interesting: 218 (total: 225)
+fuzz: elapsed: 16s, execs: 653078 (0/sec), new interesting: 218 (total: 225)
+FUZZ OK
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.024s
+ok  	example.org/auguard/internal/authn	0.005s
+ok  	example.org/auguard/internal/cli	0.004s
+ok  	example.org/auguard/internal/config	0.002s
+ok  	example.org/auguard/internal/events	0.002s
+ok  	example.org/auguard/internal/httpapi	0.078s
+ok  	example.org/auguard/internal/observe	0.007s
+ok  	example.org/auguard/internal/pipeline	0.006s
+ok  	example.org/auguard/internal/policy	0.003s
+ok  	example.org/auguard/internal/store	0.026s
+ok  	example.org/auguard/internal/tools	0.112s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.045s
+ok  	example.org/auguard/internal/authn	1.013s
+ok  	example.org/auguard/internal/cli	1.023s
+ok  	example.org/auguard/internal/config	1.008s
+ok  	example.org/auguard/internal/events	1.011s
+ok  	example.org/auguard/internal/httpapi	1.274s
+ok  	example.org/auguard/internal/observe	1.010s
+ok  	example.org/auguard/internal/pipeline	1.017s
+ok  	example.org/auguard/internal/policy	1.011s
+ok  	example.org/auguard/internal/store	1.047s
+ok  	example.org/auguard/internal/tools	1.129s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+# Benchmark: медиана 5 прогонов
+
+- ns/op: before=1686.0 after=1643.0 delta=-2.6%
+- B/op: before=2009 after=1962 delta=-2.3%
+- allocs/op: before=12 after=11 delta=-8.3%
+
+Вывод: сравнение относится только к этому стенду, версии Go и фикстуре ≤512 байт.
+Если разница укладывается в разброс прогонов, надёжного улучшения не зафиксировано.
+[main 2de7906] lab12: add fuzzing profiling and safe observability
+ 37 files changed, 1059 insertions(+), 22 deletions(-)
+ create mode 100644 docs/lab12-observability.md
+ create mode 100644 evidence/lab12/bench-after.txt
+ create mode 100644 evidence/lab12/bench-before.txt
+ create mode 100644 evidence/lab12/bench-comparison.md
+ create mode 100644 evidence/lab12/bench-cpuprofile-after.txt
+ create mode 100644 evidence/lab12/bench-cpuprofile-before.txt
+ create mode 100644 evidence/lab12/bench-memprofile-after.txt
+ create mode 100644 evidence/lab12/bench-memprofile-before.txt
+ create mode 100644 evidence/lab12/bench-summary-after.txt
+ create mode 100644 evidence/lab12/bench-summary-before.txt
+ create mode 100644 evidence/lab12/check.txt
+ create mode 100644 evidence/lab12/cpu-top-after.txt
+ create mode 100644 evidence/lab12/cpu-top-before.txt
+ create mode 100644 evidence/lab12/debug-tests.txt
+ create mode 100644 evidence/lab12/fuzz-artifact-path.txt
+ create mode 100644 evidence/lab12/fuzz-event-decode.txt
+ create mode 100644 evidence/lab12/fuzz-mark-reviewed.txt
+ create mode 100644 evidence/lab12/fuzz-seeds.txt
+ create mode 100644 evidence/lab12/heap-top-after.txt
+ create mode 100644 evidence/lab12/heap-top-before.txt
+ create mode 100644 evidence/lab12/observability-tests.txt
+ create mode 100644 evidence/lab12/race.txt
+ create mode 100755 httpapi.test
+ create mode 100644 internal/cli/debug_addr_test.go
+ create mode 100644 internal/httpapi/json_fuzz_test.go
+ create mode 100644 internal/httpapi/logging_test.go
+ create mode 100644 internal/httpapi/testdata/fuzz/FuzzEventDecode/69767febc890886d
+ create mode 100644 internal/observe/debug.go
+ create mode 100644 internal/observe/debug_test.go
+ create mode 100644 internal/observe/log.go
+ create mode 100644 internal/tools/artifacts_fuzz_test.go
+ create mode 100644 internal/tools/mark_reviewed_fuzz_test.go
+ create mode 100755 scripts/lab12-bench.sh
+ create mode 100755 scripts/lab12-fuzz.sh
+ЛР12 готова: тег lab12

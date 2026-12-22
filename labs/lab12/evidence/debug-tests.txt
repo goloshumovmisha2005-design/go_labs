@@ -1,0 +1,22 @@
+=== RUN   TestValidateDebugAddr
+=== RUN   TestValidateDebugAddr/#00
+=== RUN   TestValidateDebugAddr/127.0.0.1:6060
+=== RUN   TestValidateDebugAddr/0.0.0.0:6060
+=== RUN   TestValidateDebugAddr/127.0.0.1:8080
+=== RUN   TestValidateDebugAddr/192.168.1.5:6060
+=== RUN   TestValidateDebugAddr/[::]:6060
+=== RUN   TestValidateDebugAddr/localhost:6060
+--- PASS: TestValidateDebugAddr (0.00s)
+    --- PASS: TestValidateDebugAddr/#00 (0.00s)
+    --- PASS: TestValidateDebugAddr/127.0.0.1:6060 (0.00s)
+    --- PASS: TestValidateDebugAddr/0.0.0.0:6060 (0.00s)
+    --- PASS: TestValidateDebugAddr/127.0.0.1:8080 (0.00s)
+    --- PASS: TestValidateDebugAddr/192.168.1.5:6060 (0.00s)
+    --- PASS: TestValidateDebugAddr/[::]:6060 (0.00s)
+    --- PASS: TestValidateDebugAddr/localhost:6060 (0.00s)
+=== RUN   TestDebugHandlerServesPprofIndex
+--- PASS: TestDebugHandlerServesPprofIndex (0.00s)
+=== RUN   TestDefaultMuxHasNoPprof
+--- PASS: TestDefaultMuxHasNoPprof (0.00s)
+PASS
+ok  	example.org/auguard/internal/observe	0.004s

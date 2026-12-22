@@ -370,6 +370,70 @@ def add_figure(doc, num, blk, base):
 
 
 # ---------------- сборка ----------------
+REPO_URL = "https://github.com/goloshumovmisha2005-design/go_labs"
+
+
+def add_hyperlink(paragraph, url, text=None):
+    """Настоящий hyperlink в docx, чёрный, без подчёркивания (ГОСТ: цвет чёрный)."""
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+    rid = paragraph.part.relate_to(
+        url,
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        is_external=True)
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), rid)
+    run = OxmlElement("w:r")
+    rpr = OxmlElement("w:rPr")
+    fonts = OxmlElement("w:rFonts")
+    for a in ("w:ascii", "w:hAnsi", "w:cs"):
+        fonts.set(qn(a), "Times New Roman")
+    rpr.append(fonts)
+    sz = OxmlElement("w:sz"); sz.set(qn("w:val"), "28"); rpr.append(sz)
+    color = OxmlElement("w:color"); color.set(qn("w:val"), "000000"); rpr.append(color)
+    run.append(rpr)
+    t = OxmlElement("w:t"); t.text = text or url
+    run.append(t)
+    link.append(run)
+    paragraph._p.append(link)
+
+
+def append_repo_links(doc, facts, lab):
+    """Раздел со ссылками. Вызывать после тела ХОД РАБОТЫ, до ВЫВОДА."""
+    n = f"{lab:02d}"
+    get = lambda k: (facts.get(k) or {}).get("value")
+    repo = get("repo.url") or REPO_URL
+    commit = get(f"lr{n}.commit")
+    tag = get(f"lr{n}.tag") or f"lab{n}"
+
+    h = doc.add_paragraph("Ссылки на репозиторий")
+    h.style = doc.styles["Heading 2"]
+
+    rows = [("Репозиторий", repo)]
+    if commit:
+        rows.append((f"Коммит {commit[:12]}", f"{repo}/commit/{commit}"))
+    rows.append((f"Тег {tag}", f"{repo}/tree/{tag}"))
+    rows.append(("Все теги", f"{repo}/tags"))
+
+    for label, url in rows:
+        p = doc.add_paragraph()
+        p.paragraph_format.first_line_indent = Cm(1.25)
+        p.paragraph_format.line_spacing = 1.5
+        r = p.add_run(label + ": ")
+        r.font.name = "Times New Roman"
+        r.font.size = Pt(14)
+        add_hyperlink(p, url)
+
+    if not commit:
+        w = doc.add_paragraph()
+        w.paragraph_format.first_line_indent = Cm(1.25)
+        rw = w.add_run("[ИЗМЕРИТЬ: lr%s.commit] — хеш коммита не получен" % n)
+        rw.font.name = "Times New Roman"
+        rw.font.size = Pt(14)
+
+    return {"repo_links": True, "commit_link": bool(commit)}
+
+
 def build(spec, ref_path, out_dir):
     ref_path = Path(ref_path)
     if not ref_path.exists():
@@ -444,6 +508,8 @@ def build(spec, ref_path, out_dir):
                 para(doc, a)
         else:
             raise SystemExit(f"Неизвестный тип блока: {k}")
+
+    append_repo_links(doc, (spec.get("_facts") or {}).get("facts", {}), lab)
 
     h = doc.add_heading("ВЫВОД", level=1)
     toc_entry(h, "ВЫВОД")
@@ -533,6 +599,8 @@ def verify(path, nfig, ntbl):
         "колонтитул_титула_убран": "footerReference" not in s0xml,
         "Calibri_в_стилях": "Calibri" in d.styles.element.xml,
         "точка_в_подписи_рисунка": any(c.rstrip().endswith(".") for c in caps),
+        "repo_links": "Ссылки на репозиторий" in txt,
+        "commit_link": "/commit/" in body_xml,
         "незаполненных_маркеров": len(MARK.findall(txt)),
         "плейсхолдеров_скриншотов": txt.count("[СКРИНШОТ:"),
         "секций": len(d.sections),
@@ -570,6 +638,7 @@ def build_all(ref, out_dir, facts_path=None, only=None):
             spec = importlib.import_module(modname).SPEC
             if facts:
                 spec = walk_spec(spec, facts)
+            spec["_facts"] = facts or {}
             sp = Path(spec.get("base", f"labs/lab{lab:02d}")) / "spec.json"
             sp.parent.mkdir(parents=True, exist_ok=True)
             sp.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -578,7 +647,7 @@ def build_all(ref, out_dir, facts_path=None, only=None):
             bad = [k for k in ("порядок_верный", "нумерация_сквозная",
                                "подписи_таблиц_справа_над", "ссылка_до_и_вывод_после",
                                "поле_TOC", "автообновление_полей",
-                               "колонтитул_титула_убран")
+                               "колонтитул_титула_убран", "repo_links", "commit_link")
                    if v.get(k) is False]
             if v.get("дублей_заголовков") or v.get("Calibri_в_стилях") \
                     or v.get("точка_в_подписи_рисунка"):
@@ -652,6 +721,7 @@ if __name__ == "__main__":
         spec = json.loads(Path(a.spec).read_text(encoding="utf-8"))
         if a.facts:
             spec = walk_spec(spec, json.loads(Path(a.facts).read_text(encoding="utf-8")))
+            spec["_facts"] = json.loads(Path(a.facts).read_text(encoding="utf-8"))
         t, nf, nt, miss = build(spec, a.ref, a.out_dir)
         print("FILE:", t)
         print(json.dumps(verify(t, nf, nt), ensure_ascii=False, indent=2))

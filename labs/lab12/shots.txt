@@ -1,0 +1,5 @@
+# имя|ожидаемый_rc|команда
+01-fuzz-runs|0|cd /home/user/go-course/au_guard && grep -h -E 'elapsed|execs' evidence/lab12/fuzz-*.txt | tail -24
+02-benchmark|0|cd /home/user/go-course/au_guard && cat evidence/lab12/bench-comparison.md && grep -c Benchmark evidence/lab12/bench-before.txt evidence/lab12/bench-after.txt
+03-profile-top|0|cd /home/user/go-course/au_guard && head -12 evidence/lab12/heap-top-after.txt && head -12 evidence/lab12/cpu-top-after.txt
+04-observe-pprof|0|cd /home/user/go-course/au_guard && go test ./internal/httpapi -run 'TestLog|TestPprof|TestRequestIDsAreUnique' -v -count=1 2>&1 | tail -24
