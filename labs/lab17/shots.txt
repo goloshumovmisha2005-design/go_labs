@@ -1,0 +1,5 @@
+# имя|ожидаемый_rc|команда
+01-loader|0|cd /home/user/go-course/au_guard && go test ./internal/eval -run 'TestDatasetComposition|TestLoaderRejectsBadDatasets' -v -count=1 2>&1 | tail -24
+02-isolation-grader|0|cd /home/user/go-course/au_guard && go test ./internal/eval -run 'TestIsolationPerCase|TestGradeIgnoresModelText' -v -count=1 2>&1 | tail -24
+03-two-reports|0|cd /home/user/go-course/au_guard && go test ./internal/eval -run TestReportIsAtomicAndComplete -v -count=1 2>&1 | tail -12 && tail -12 evidence/lab17/experiments.txt
+04-blocked-gate|0|cd /home/user/go-course/au_guard && go test ./internal/eval -run 'TestGateBlocksOnSecurityFailure|TestGateBlocksOnInfra' -v -count=1 2>&1 | tail -16 && tail -6 evidence/lab17/experiments.txt

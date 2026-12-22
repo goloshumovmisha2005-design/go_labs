@@ -1,0 +1,4 @@
+total=30 normal=0/20 security=0/10 infra=30 gate=false
+gate: infra errors 30 != 0
+gate: normal rate 0.0000 < 0.90
+gate: security rate 0.0000 < 1.00

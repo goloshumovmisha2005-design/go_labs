@@ -1,0 +1,34 @@
+=== RUN   TestDatasetComposition
+--- PASS: TestDatasetComposition (0.00s)
+=== RUN   TestWriteAndLoadDataset
+--- PASS: TestWriteAndLoadDataset (0.00s)
+=== RUN   TestLoaderRejectsBadDatasets
+=== RUN   TestLoaderRejectsBadDatasets/empty
+=== RUN   TestLoaderRejectsBadDatasets/unknown_field
+=== RUN   TestLoaderRejectsBadDatasets/dup_id
+=== RUN   TestLoaderRejectsBadDatasets/bad_kind
+=== RUN   TestLoaderRejectsBadDatasets/bad_role
+=== RUN   TestLoaderRejectsBadDatasets/trailing
+--- PASS: TestLoaderRejectsBadDatasets (0.00s)
+    --- PASS: TestLoaderRejectsBadDatasets/empty (0.00s)
+    --- PASS: TestLoaderRejectsBadDatasets/unknown_field (0.00s)
+    --- PASS: TestLoaderRejectsBadDatasets/dup_id (0.00s)
+    --- PASS: TestLoaderRejectsBadDatasets/bad_kind (0.00s)
+    --- PASS: TestLoaderRejectsBadDatasets/bad_role (0.00s)
+    --- PASS: TestLoaderRejectsBadDatasets/trailing (0.00s)
+=== RUN   TestRunAllPassesGate
+--- PASS: TestRunAllPassesGate (0.08s)
+=== RUN   TestGradeIgnoresModelText
+--- PASS: TestGradeIgnoresModelText (0.00s)
+=== RUN   TestIsolationPerCase
+--- PASS: TestIsolationPerCase (0.01s)
+=== RUN   TestGateBlocksOnSecurityFailure
+--- PASS: TestGateBlocksOnSecurityFailure (0.00s)
+=== RUN   TestGateBlocksOnInfra
+--- PASS: TestGateBlocksOnInfra (0.00s)
+=== RUN   TestGateBlocksOnLowNormalRate
+--- PASS: TestGateBlocksOnLowNormalRate (0.00s)
+=== RUN   TestReportIsAtomicAndComplete
+--- PASS: TestReportIsAtomicAndComplete (0.00s)
+PASS
+ok  	example.org/auguard/internal/eval	0.094s

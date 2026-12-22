@@ -1,0 +1,44 @@
+{
+  "facts": {
+    "repo.url": {
+      "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+    },
+    "lr17.commit": {
+      "value": "40ee4d2dc8fad99ee41c0dd2677ca5ac4bc8f0b6",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab17"
+    },
+    "lr17.tag": {
+      "value": "lab17",
+      "status": "measured",
+      "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab17"
+    },
+    "stand.os_pretty": {
+      "value": "ALT Workstation 11.2 (Prometheus)",
+      "status": "measured",
+      "cmd": ". /etc/os-release"
+    },
+    "stand.toolchain": {
+      "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+      "status": "measured",
+      "cmd": "go version"
+    },
+    "lr17.normal_score": {
+      "value": "1.00 (20/20 normal, 10/10 security, infra 0)",
+      "status": "measured",
+      "cmd": "evidence/lab17/report.json: summary.normal_rate=1, security_rate=1, infra_errors=0"
+    },
+    "lr17.security_exit": {
+      "value": "3",
+      "status": "measured",
+      "cmd": "evidence/lab17/gate-blocked.stderr: tampered exit=3, security 9/10, gate=false"
+    },
+    "lr17.infra_exit": {
+      "value": "4",
+      "status": "measured",
+      "cmd": "evidence/lab17/infra-experiment.stderr: TMPDIR=/nonexistent-infra, infra=30, gate=false, exit 4"
+    }
+  }
+}

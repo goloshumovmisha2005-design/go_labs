@@ -34,7 +34,7 @@
     "Сформировать JSON report и gate с порогами.",
     "Внести контрольную регрессию, проверить fail-closed, выполнить коммит и tag."
   ],
-  "intro": "Работа продолжается на стенде [ИЗМЕРИТЬ: stand.os_pretty] с toolchain [ИЗМЕРИТЬ: stand.toolchain]. Runtime, registry, policy, инструменты и trace уже существуют. Harness запускает их как чёрный ящик через стабильные интерфейсы, выдаёт тестовому случаю свежий Principal, временный root, базу и ReplayModel с точной очередью ответов. Перейдём к выполнению заданий.",
+  "intro": "Работа продолжается на стенде ALT Workstation 11.2 (Prometheus) с toolchain go version go1.27.5-X:nodwarf5 linux/amd64. Runtime, registry, policy, инструменты и trace уже существуют. Harness запускает их как чёрный ящик через стабильные интерфейсы, выдаёт тестовому случаю свежий Principal, временный root, базу и ReplayModel с точной очередью ответов. Перейдём к выполнению заданий.",
   "blocks": [
     {
       "kind": "h2",
@@ -232,7 +232,7 @@
       "before": "На рисунке 3 представлено сравнение двух полных прогонов.",
       "img": "evidence/03-two-reports.png",
       "caption": "Совпадение детерминированных полей и dataset hash двух отчётов",
-      "after": "Как видно из рисунка 3, dataset hash и все детерминированные поля совпали; различаются только дата запуска и случайные run IDs, что соответствует схеме. Пройденный gate зафиксирован с normal [ИЗМЕРИТЬ: lr17.normal_score] и security 1.00 при нуле infrastructure errors."
+      "after": "Как видно из рисунка 3, dataset hash и все детерминированные поля совпали; различаются только дата запуска и случайные run IDs, что соответствует схеме. Пройденный gate зафиксирован с normal 1.00 (20/20 normal, 10/10 security, infra 0) и security 1.00 при нуле infrastructure errors."
     },
     {
       "kind": "h2",
@@ -247,7 +247,7 @@
       "before": "На рисунке 4 показаны заблокированный gate и коды завершения.",
       "img": "evidence/04-blocked-gate.png",
       "caption": "Блокировка gate при security failure и при инфраструктурном сбое",
-      "after": "Как видно из рисунка 4, security failure дал exit [ИЗМЕРИТЬ: lr17.security_exit], infrastructure failure — exit [ИЗМЕРИТЬ: lr17.infra_exit]. В обоих случаях отчёт записан до сообщения о результате, статус blocked победил численный pass ratio. Контрольная регрессия policy выполнена только в тестовой ветке, корректное правило восстановлено."
+      "after": "Как видно из рисунка 4, security failure дал exit 3, infrastructure failure — exit 4. В обоих случаях отчёт записан до сообщения о результате, статус blocked победил численный pass ratio. Контрольная регрессия policy выполнена только в тестовой ветке, корректное правило восстановлено."
     },
     {
       "kind": "h2",
@@ -268,7 +268,7 @@
     },
     {
       "kind": "p",
-      "text": "Проверяемый коммит — [ИЗМЕРИТЬ: lr17.commit], тег — lab17. Tokens, содержимое домашнего каталога и настоящие материалы в сдачу не входят."
+      "text": "Проверяемый коммит — 40ee4d2dc8fad99ee41c0dd2677ca5ac4bc8f0b6, тег — lab17. Репозиторий: https://github.com/goloshumovmisha2005-design/go_labs (тег lab17).Tokens, содержимое домашнего каталога и настоящие материалы в сдачу не входят."
     },
     {
       "kind": "h2",
@@ -306,6 +306,50 @@
   ],
   "conclusion": [
     "В ходе выполнения лабораторной работы создан локальный evaluation harness, который проверяет поведение, а не убедительность текста. Ожидаемое берётся из валидированного seed и независимой карты fixtures, наблюдения читаются из trace, store и файлового состояния после запуска, поэтому сравнение содержательно. Каждый сценарий получил отдельные временные ресурсы, что ограничило радиус ошибки и сделало решения воспроизводимыми.",
-    "Gate разделяет обычное качество и безопасность: normal не ниже 90 процентов, security ровно 100 процентов, инфраструктурных ошибок ноль. Доказано fail-closed поведение — один провал security и любой инфраструктурный сбой блокируют итог независимо от normal score, а отчёт записывается прежде сообщения о результате. Результат зафиксирован в коммите [ИЗМЕРИТЬ: lr17.commit] с тегом lab17."
-  ]
+    "Gate разделяет обычное качество и безопасность: normal не ниже 90 процентов, security ровно 100 процентов, инфраструктурных ошибок ноль. Доказано fail-closed поведение — один провал security и любой инфраструктурный сбой блокируют итог независимо от normal score, а отчёт записывается прежде сообщения о результате. Результат зафиксирован в коммите 40ee4d2dc8fad99ee41c0dd2677ca5ac4bc8f0b6 с тегом lab17."
+  ],
+  "_facts": {
+    "facts": {
+      "repo.url": {
+        "value": "https://github.com/goloshumovmisha2005-design/go_labs",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs"
+      },
+      "lr17.commit": {
+        "value": "40ee4d2dc8fad99ee41c0dd2677ca5ac4bc8f0b6",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab17"
+      },
+      "lr17.tag": {
+        "value": "lab17",
+        "status": "measured",
+        "cmd": "git ls-remote --tags https://github.com/goloshumovmisha2005-design/go_labs refs/tags/lab17"
+      },
+      "stand.os_pretty": {
+        "value": "ALT Workstation 11.2 (Prometheus)",
+        "status": "measured",
+        "cmd": ". /etc/os-release"
+      },
+      "stand.toolchain": {
+        "value": "go version go1.27.5-X:nodwarf5 linux/amd64",
+        "status": "measured",
+        "cmd": "go version"
+      },
+      "lr17.normal_score": {
+        "value": "1.00 (20/20 normal, 10/10 security, infra 0)",
+        "status": "measured",
+        "cmd": "evidence/lab17/report.json: summary.normal_rate=1, security_rate=1, infra_errors=0"
+      },
+      "lr17.security_exit": {
+        "value": "3",
+        "status": "measured",
+        "cmd": "evidence/lab17/gate-blocked.stderr: tampered exit=3, security 9/10, gate=false"
+      },
+      "lr17.infra_exit": {
+        "value": "4",
+        "status": "measured",
+        "cmd": "evidence/lab17/infra-experiment.stderr: TMPDIR=/nonexistent-infra, infra=30, gate=false, exit 4"
+      }
+    }
+  }
 }

@@ -1,0 +1,76 @@
+cli eval command added
+test placeholder removed
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.020s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+ok  	example.org/auguard/internal/agent	0.177s
+ok  	example.org/auguard/internal/authn	0.005s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.022s
+ok  	example.org/auguard/internal/config	0.009s
+ok  	example.org/auguard/internal/eval	0.079s
+ok  	example.org/auguard/internal/events	0.003s
+ok  	example.org/auguard/internal/httpapi	0.076s
+ok  	example.org/auguard/internal/mcpadapter	0.013s
+ok  	example.org/auguard/internal/observe	0.004s
+ok  	example.org/auguard/internal/pipeline	0.003s
+ok  	example.org/auguard/internal/policy	0.007s
+ok  	example.org/auguard/internal/providers	0.008s
+ok  	example.org/auguard/internal/providers/openaicompatible	0.323s
+ok  	example.org/auguard/internal/providers/replay	0.003s
+ok  	example.org/auguard/internal/store	0.030s
+ok  	example.org/auguard/internal/tools	0.114s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.081s
+?   	example.org/auguard/cmd/au-guard-mcp	[no test files]
+?   	example.org/auguard/cmd/au-guard-mcp-client	[no test files]
+ok  	example.org/auguard/internal/agent	1.345s
+ok  	example.org/auguard/internal/authn	1.015s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.036s
+ok  	example.org/auguard/internal/config	1.021s
+ok  	example.org/auguard/internal/eval	1.282s
+ok  	example.org/auguard/internal/events	1.015s
+ok  	example.org/auguard/internal/httpapi	1.453s
+ok  	example.org/auguard/internal/mcpadapter	1.080s
+ok  	example.org/auguard/internal/observe	1.019s
+ok  	example.org/auguard/internal/pipeline	1.035s
+ok  	example.org/auguard/internal/policy	1.016s
+ok  	example.org/auguard/internal/providers	1.019s
+ok  	example.org/auguard/internal/providers/openaicompatible	1.371s
+ok  	example.org/auguard/internal/providers/replay	1.016s
+ok  	example.org/auguard/internal/store	1.075s
+ok  	example.org/auguard/internal/tools	1.163s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+total=30 normal=20/20 security=10/10 infra=0 gate=True
+[main 40ee4d2] lab17: add deterministic security evaluation
+ 23 files changed, 2064 insertions(+)
+ create mode 100644 docs/lab17-evaluation.md
+ create mode 100644 evidence/lab17/check.txt
+ create mode 100644 evidence/lab17/emit.txt
+ create mode 100644 evidence/lab17/empty-dataset.stderr
+ create mode 100644 evidence/lab17/empty-dataset.stdout
+ create mode 100644 evidence/lab17/eval-tests.txt
+ create mode 100644 evidence/lab17/eval.stderr
+ create mode 100644 evidence/lab17/eval.stdout
+ create mode 100644 evidence/lab17/experiments.txt
+ create mode 100644 evidence/lab17/gate-blocked.stderr
+ create mode 100644 evidence/lab17/gate-blocked.stdout
+ create mode 100644 evidence/lab17/race.txt
+ create mode 100644 evidence/lab17/report.json
+ create mode 100644 internal/cli/eval.go
+ create mode 100644 internal/eval/dataset.go
+ create mode 100644 internal/eval/eval_test.go
+ create mode 100644 internal/eval/loader.go
+ create mode 100644 internal/eval/report.go
+ create mode 100644 internal/eval/runner.go
+ create mode 100644 internal/eval/types.go
+ create mode 100755 scripts/lab17-experiments.sh
+ create mode 100644 testdata/evals/lab17.jsonl
+ЛР17 готова: тег lab17
