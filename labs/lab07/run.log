@@ -1,0 +1,40 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.012s
+ok  	example.org/auguard/internal/cli	0.004s
+ok  	example.org/auguard/internal/config	0.003s
+ok  	example.org/auguard/internal/events	0.011s
+ok  	example.org/auguard/internal/pipeline	0.004s
+ok  	example.org/auguard/internal/tools	0.110s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.036s
+ok  	example.org/auguard/internal/cli	1.031s
+ok  	example.org/auguard/internal/config	1.016s
+ok  	example.org/auguard/internal/events	1.008s
+ok  	example.org/auguard/internal/pipeline	1.019s
+ok  	example.org/auguard/internal/tools	1.125s
+?   	example.org/auguard/scripts	[no test files]
+read=2 succeeded=2 rejected=0 failed=0
+{"event_id":"demo_1","action":"observe","reason":"low_severity"}
+{"event_id":"demo_2","action":"review","reason":"high_severity"}
+CHECK OK
+{"path":"alpha.txt","bytes":20,"sha256":"a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b"}
+{"event_id":"demo_1","artifact":"alpha.txt","bytes":20,"sha256":"a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b","status":"read"}
+{"path":"alpha.txt","sha256":"a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b","bytes":20}
+{"event_id":"demo_1","artifact":"alpha.txt","bytes":20,"sha256":"a5063a52898ce0d67a3ebed2dc17398783a76f42143c68a0466c22ef1c3c258b","status":"hashed"}
+[main c4dd5af] lab07: add bounded sha256 artifact tool
+ 16 files changed, 823 insertions(+), 2 deletions(-)
+ create mode 100644 evidence/lab07/check.txt
+ create mode 100644 evidence/lab07/config-boundaries.txt
+ create mode 100644 evidence/lab07/demo.jsonl
+ create mode 100644 evidence/lab07/demo.stderr
+ create mode 100644 evidence/lab07/hash-tests.txt
+ create mode 100644 evidence/lab07/race-tools.txt
+ create mode 100644 evidence/lab07/reference-digest.txt
+ create mode 100644 internal/cli/hash_timeout_test.go
+ create mode 100644 internal/config/hash_timeout.go
+ create mode 100644 internal/config/hash_timeout_test.go
+ create mode 100644 internal/tools/artifacts_open.go
+ create mode 100644 internal/tools/hash_artifact.go
+ create mode 100644 internal/tools/hash_artifact_test.go
+ЛР7 готова: тег lab07

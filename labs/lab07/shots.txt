@@ -1,0 +1,4 @@
+# имя|ожидаемый_rc|обязательный_текст|команда
+01-capped-writer|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run "TestCappedBufferBoundaries|TestBoundedReaderCountsAndStops|TestHashStdoutOverflowRejected" -v
+02-digest|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run "TestHashAlphaDigest|TestParseDigestStrict|TestHashParallelStable" -v
+03-injection|0|PASS|cd /home/user/go-course/au_guard && go test ./internal/tools -run "TestInjectionMarkerNotCreated|TestHashRejectsPathsWithoutStartingProcess|TestHashCommandHasNoPathInArgvAndMinimalEnv" -v

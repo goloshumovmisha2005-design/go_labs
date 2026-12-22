@@ -1,0 +1,29 @@
+[
+  {
+    "name": "01-capped-writer",
+    "ok": true,
+    "rc": 0,
+    "size": 224575,
+    "sha256": "2f7fa7d5316e97e2",
+    "why": "—",
+    "remote": "/home/user/orch/shots/01-capped-writer.png"
+  },
+  {
+    "name": "02-digest",
+    "ok": false,
+    "rc": 0,
+    "size": 224575,
+    "sha256": "2f7fa7d5316e97e2",
+    "why": "—; дубль кадра 01-capped-writer",
+    "remote": "/home/user/orch/shots/02-digest.png"
+  },
+  {
+    "name": "03-injection",
+    "ok": true,
+    "rc": 0,
+    "size": 224835,
+    "sha256": "0af96f4a28b59573",
+    "why": "—",
+    "remote": "/home/user/orch/shots/03-injection.png"
+  }
+]
