@@ -1,0 +1,43 @@
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	0.022s
+ok  	example.org/auguard/internal/authn	0.003s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	0.009s
+ok  	example.org/auguard/internal/config	0.005s
+ok  	example.org/auguard/internal/events	0.002s
+ok  	example.org/auguard/internal/httpapi	0.043s
+ok  	example.org/auguard/internal/observe	0.006s
+ok  	example.org/auguard/internal/pipeline	0.004s
+ok  	example.org/auguard/internal/policy	0.003s
+ok  	example.org/auguard/internal/store	0.027s
+ok  	example.org/auguard/internal/tools	0.111s
+?   	example.org/auguard/scripts	[no test files]
+?   	example.org/auguard/cmd/artifact-demo	[no test files]
+ok  	example.org/auguard/cmd/au-guard	1.030s
+ok  	example.org/auguard/internal/authn	1.009s
+?   	example.org/auguard/internal/buildinfo	[no test files]
+ok  	example.org/auguard/internal/cli	1.025s
+ok  	example.org/auguard/internal/config	1.009s
+ok  	example.org/auguard/internal/events	1.010s
+ok  	example.org/auguard/internal/httpapi	1.267s
+ok  	example.org/auguard/internal/observe	1.011s
+ok  	example.org/auguard/internal/pipeline	1.020s
+ok  	example.org/auguard/internal/policy	1.011s
+ok  	example.org/auguard/internal/store	1.047s
+ok  	example.org/auguard/internal/tools	1.130s
+?   	example.org/auguard/scripts	[no test files]
+internal/cli/run.go:132:13: ST1023: should omit type io.Reader from declaration; it will be inferred from the right-hand side (staticcheck)
+	var source io.Reader = in
+	           ^
+internal/store/approval_test.go:40:6: func markApply is unused (unused)
+func markApply(target, code string) func(context.Context, *sql.Tx) ([]byte, error) {
+     ^
+internal/store/store.go:306:17: func (*Store).markExpired is unused (unused)
+func (s *Store) markExpired(ctx context.Context, id string) {
+                ^
+internal/store/store.go:322:17: func (*Store).classifyApproval is unused (unused)
+func (s *Store) classifyApproval(ctx context.Context, tx *sql.Tx, id, actorID string) error {
+                ^
+4 issues:
+* staticcheck: 1
+* unused: 3

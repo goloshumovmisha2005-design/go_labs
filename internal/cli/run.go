@@ -129,7 +129,7 @@ func runIngest(ctx context.Context, args []string, in io.Reader, out, errOut io.
 	runCtx, cancel := context.WithTimeout(ctx, cfg.Timeout)
 	defer cancel()
 
-	var source io.Reader = in
+	source := in
 	if input != "-" {
 		f, err := os.Open(input)
 		if err != nil {

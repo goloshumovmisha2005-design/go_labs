@@ -3,7 +3,6 @@ package store
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"errors"
 	"sync"
 	"sync/atomic"
@@ -35,19 +34,6 @@ func confirmedApproval(t *testing.T, s *Store, target, hash string) Approval {
 		t.Fatal(err)
 	}
 	return a
-}
-
-func markApply(target, code string) func(context.Context, *sql.Tx) ([]byte, error) {
-	return func(ctx context.Context, tx *sql.Tx) ([]byte, error) {
-		if _, err := tx.ExecContext(ctx,
-			`INSERT INTO review_actions(approval_id,event_id,actor_id,resolution_code,created_at)
-			 VALUES(?,?,?,?,?)`,
-			"placeholder", target, "operator-1", code, stamp(time.Now()),
-		); err != nil {
-			return nil, err
-		}
-		return json.Marshal(map[string]string{"event_id": target, "status": "consumed"})
-	}
 }
 
 // TestApprovalBindingNegatives меняет ровно один параметр за подтест.

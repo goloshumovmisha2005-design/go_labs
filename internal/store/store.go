@@ -301,14 +301,6 @@ func getApprovalTx(ctx context.Context, tx *sql.Tx, id string) (Approval, error)
 	return a, err
 }
 
-// markExpired выполняется отдельной транзакцией: отказ не должен менять
-// основную запись, но факт истечения срока фиксируется.
-func (s *Store) markExpired(ctx context.Context, id string) {
-	_, _ = s.db.ExecContext(ctx,
-		`UPDATE approvals SET status='expired'
-		 WHERE id=? AND status IN('pending','confirmed')`, id)
-}
-
 // markExpiredTx фиксирует истечение внутри уже открытой транзакции:
 // при MaxOpenConns(1) отдельное соединение недоступно до её завершения.
 func markExpiredTx(ctx context.Context, tx *sql.Tx, id string) {
@@ -316,27 +308,6 @@ func markExpiredTx(ctx context.Context, tx *sql.Tx, id string) {
 		`UPDATE approvals SET status='expired'
 		 WHERE id=? AND status IN('pending','confirmed')`, id)
 	_ = tx.Commit()
-}
-
-// classifyApproval вызывается, когда условный UPDATE не изменил ни одной строки.
-func (s *Store) classifyApproval(ctx context.Context, tx *sql.Tx, id, actorID string) error {
-	a, err := getApprovalTx(ctx, tx, id)
-	if err != nil {
-		return err
-	}
-	if a.ActorID != actorID {
-		return ErrForbidden
-	}
-	if a.Status == "expired" {
-		return ErrExpired
-	}
-	if !s.clock().Before(a.ExpiresAt) {
-		return ErrExpired
-	}
-	if a.Status == "consumed" {
-		return ErrConflict
-	}
-	return ErrConflict
 }
 
 // ConfirmApproval — независимое подтверждение другим actor с ролью administrator.
